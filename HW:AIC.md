@@ -11,7 +11,7 @@ Appleは特定のSET/CLRレジスタペアのスタイルを好んで使用し�
 ## レジスタ
 
 ```
-0000~ global stuff
+0000~ グローバルなもの
   0004: NR_IRQ?
   0010: GLOBAL_CFG? (impl bits: f8fffff1)
 2000~ 割り込み acks, IPIs等

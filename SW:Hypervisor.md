@@ -1,0 +1,65 @@
+2021/9/25時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+
+---
+# m1n1ハイパーバイザーでのmacOSの実行
+
+m1n1 ハイパーバイザー下での macOS の実行 Apple から入手した開発用カーネルを実行することができ、この場合デバッグシンボルを得ることができますし、macOS インストール内の純正カーネルを使用することもできます。
+
+## macOS の開発用カーネルの取得と kernelcache の作成
+
+1. macOS開発者アカウントを作成（icloudアカウントが必要)。
+2. AppleからMac OS Kernel Debug Kit (KDK)をダウンロード。https://developer.apple.com/download/more/。使用中のMac OSのバージョンに合わせてダウンロード
+3. KDKをMac OSにインストール。KDKは `/Library/Developer/KDKs/KDK_<MACOS_VERSION>_<KDK_VERSION>.kdk` にインストールされる
+4. kernelsディレクトリに移動： `cd /Library/Developer/KDKs/KDK_<MACOS_VERSION>_<KDK_VERSION>.kdk/System/Library/Kernels`.
+5. KDKフォルダに切り替えて、以下のコマンドを実行:
+
+```
+kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
+-k kernel.development.t8101 \
+-r /System/Library/Extensions/ \
+-r /System/Library/DriverExtensions \
+-x $(kmutil inspect -V release --no-header | grep -v "SEPHiber" | awk '{print " -b "$1; }')
+```
+`-B`は出力ファイルを示し、カーネルキャッシュはホームディレクトリの`dev.kc.macho`に書き込まれます。
+
+## m1n1 ハイパーバイザー下での開発用カーネルの起動
+
+1. kernelcache を開発マシンにコピー
+2. デバッグ用 DWARF を `/Library/Developer/KDKs/KDK_<MACOS_VERSION>_<KDK_VERSION>.kdk/System/Library/Kernels/kernel.development.t8101.dSYM/Contents/Resources/DWARF/kernel.development.t8101` からコピー
+3. 実行 
+``python3 proxyclient/tools/run_guest.py -s <PATH_TO_DEBUG_DWARF> <PATH_TO_DEVELOPMENT_KERNEL_CACHE> -- "debug=0x14e serial=3 apcie=0xfffffe -enable-kprintf-spam wdt=-1" ```
+m1n1 ハイパーバイザー下でmacOS が起動
+
+メモ: KDK for macOS 11.3からはt8101ファイル（カーネルシンボルとドワーフシンボルの両方）が利用できます。ハイパーバイザーでのmacOSの起動に関するMarcanのストリームは11.3で行われました。これらのノートは、macOS 11.5.2でも検証されており、MacBookAirのwifiネットワークでログインできるようになっています:
+* カーネルバージョン: uname -a => Darwin MacBook-Air.home 20.6.0 Darwin Kernel Version 20.6.0: Wed Jun 23 00:26:27 PDT 2021; root:xnu-7195.141.2~5/RELEASE_ARM64_T8101 arm64 
+* macOSのバージョン：sw_vers => ProductName: macOS / ProductVersion: 11.5.2 / BuildVersion: 20G95
+
+アップルロゴ（レインボーバージョン）が表示されるがプログレスバーが表示されない場合は、ブートプロセスの初期段階でmacOSがパニックを起こしている可能性があります。
+これは、kernel cache（kernel+extensions）とmacOSのroot fsの間でmacOSのバージョンが一致していないことが原因です。
+ブートプロセスがどこで止まっているかを調べるには、minicom/picocom などのシリアルユーティリティーを 115200 ボーレートで起動します（picocom -b 115200 /dev/ttyACM1 のように）。
+起動時には、1つのCPUとハイパーバイザで我慢してください。トレースしている内容によっては通常よりも遅くなりますが予想通りです。
+
+以下は、macOS 11.5.2 と m1n1 バージョンのコミット bd5211909e36944cb376d66c909544ad23c203bc を使って実験した結果です:
+* run_guestコマンド launch(t0)からカーネルのロード開始まで: 9秒
+* t0からログイン画面まで（キーボードやマウスカーソルが最初から動いていない状態）：約2分
+* キーボードとマウスのカーソルが動いた状態: 約2分35秒
+* パスワードを入力してからデスクトップとメニューバーが表示されるまで：約2分
+
+## インストールしたmacOSからmacOS純正カーネルを実行
+
+1. macOSを起動
+2. `kernelcache` を``/System/Volumes/Preboot/(UUID)/boot/(long hash)/System/Library/Caches/com.apple.kernelcaches/kernelcache`` から探す
+3. このファイルのコピーをどこかに作成
+4. img4tool (https://github.com/tihmstar/img4tool) のコピーを入手 (またはビルド)
+5. im4p イメージを抽出:
+``img4tool -e -p out.im4p kernelcache```
+6. im4p から machO を抽出:
+``img4tool -e -o kernel.macho out.im4p``
+7. これで上記と同様の方法でmacOSを実行可能(デバッグDWARFはなし)
+``python3 proxyclient/tools/run_guest.py <PATH_TO_EXTRACTED_MACHO> -- "debug=0x14e serial=3 apcie=0xfffffe -enable-kprintf-spam wdt=-1"```
+
+## メモ
+ * ブート引数（``debug=0x14e``で始まる文字列）に``cpus=1``を入れると、macOSを1つのCPUに制限することができます。cpus=8``を入れると、macOSがクラッシュすることが報告されているので、macOSを全コアで動作させたい場合は、``cpus=```を指定しないでください。
+
+# ソース
+kernelcache作成のソース: https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html

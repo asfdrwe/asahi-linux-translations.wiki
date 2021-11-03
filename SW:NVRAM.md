@@ -21,7 +21,7 @@
 * `boot-info-payload`: `binary`: 不透明で高エントロピーのペイロード
 * `boot-note`: `binary`: 不明。例: `%00%00%00%00%00%00%00%bb%0ez%e5%00%00%00%00%a0q%d4%07%08%00%00%00`
 * `boot-volume`: `volume`: デフォルトのブートボリューム
-* `failboot-breadcrumbs`: `string`: ブートプログレスの様々な部分で生成されるスペースで区切られたコード。例: `3000c(706d7066) 3000d 30010 f0200 f0007(706d7066) 3000c(0) 3000d 40038(958000) 40039(1530000) 4003a(0) 3000f(64747265) 3000c(64747265) 40029 3000d 30010 3000f(69626474) 3000c(69626474) 40029 3000d 30010 3000f(69737973) 3000c(69737973) 3000d 30010 3000f(63737973) 3000c(63737973) 3000d 30010 3000f(62737463) 3000c(62737463) 3000d 30010 3000f(74727374) 3000c(74727374) 3000d 30010 3000f(66756f73) 40060004 30011 30007 <COMMIT> 401d000c <COMMIT> <BOOT> 1c002b(2006300) 3000f(0) 3000c(0) 3000d 30010 3000f(69626f74) 3000c(69626f74) 40040204 40040023 4003000e 30011 30007 401d000f(ffffffff) <COMMIT> `.
+* `failboot-breadcrumbs`: `string`: ブートプログレスの様々な部分で生成されるスペースで区切られたコード。例: `3000c(706d7066) 3000d 30010 f0200 f0007(706d7066) 3000c(0) 3000d 40038(958000) 40039(1530000) 4003a(0) 3000f(64747265) 3000c(64747265) 40029 3000d 30010 3000f(69626474) 3000c(69626474) 40029 3000d 30010 3000f(69737973) 3000c(69737973) 3000d 30010 3000f(63737973) 3000c(63737973) 3000d 30010 3000f(62737463) 3000c(62737463) 3000d 30010 3000f(74727374) 3000c(74727374) 3000d 30010 3000f(66756f73) 40060004 30011 30007 <COMMIT> 401d000c <COMMIT> <BOOT> 1c002b(2006300) 3000f(0) 3000c(0) 3000d 30010 3000f(69626f74) 3000c(69626f74) 40040204 40040023 4003000e 30011 30007 401d000f(ffffffff) <COMMIT> `
 * `nonce-seeds`: `binary`
 * `panicmedic-timestamps`: `hex-int`: ナノ秒精度の UNIX タイムスタンプでおそらく最後にパニックが発生時のもの
 * `policy-nonce-digests`: `binary`
@@ -30,7 +30,7 @@
 ## アップデート
 
 * `IDInstallerDataV1`: `binary:lzvn:bin-plist`: 最新のインストーラの動作に関する情報を含む圧縮されたバイナリのplist。macOS 10.12 と 11.0間のどこかから欠落
-* `IDInstallerDataV2`: `binary:lzvn:bin-plist`: IDInstallerDataV1` と同形式の情報項目の配列を含む圧縮されたバイナリ plist
+* `IDInstallerDataV2`: `binary:lzvn:bin-plist`: `IDInstallerDataV1` と同形式の情報項目の配列を含む圧縮されたバイナリ plist
 * `ota-updateType`: `string`: 適用するover-the-airアップデートの種類。例: `incremental`
 * `update-volume`: `volume`
 
@@ -47,26 +47,24 @@
 * `current-network`: `binary`: 直近で接続したWi-Fiネットワーク
 * `fmm-computer-name`: `string`: コンピュータ名
 * `good-samaritan-message`: `string`: デバイスを紛失したときに起動/パスワード画面に表示するメッセージ
-* `preferred-networks`: `binary`: 保存されているWi-Fiネットワークのリストです。
-* `preferred-count`: `int`: Preferred-networks` に含まれるネットワークの数です（1ではない場合）。
-* `prev-lang:kbd`: `string`: キーボードレイアウトのフォーマットです。<lang>:<locale-id>`, [reference](https://github.com/acidanthera/OpenCorePkg/blob/master/Utilities/AppleKeyboardLayouts/AppleKeyboardLayouts.txt)。例: `en-GB:26`.
-* `prev-lang-diags:kbd`: `string`: 診断時のキーボードレイアウトです。例: `en-GB`.
-* `SystemAudioVolume`: `bin-int(8)`: ボリュームです。例: `%80` (128).
-* `SystemAudioVolumeExtension`: `bin-int(16)`: 音量。例: `%ff%7f` (32767)。
+* `preferred-networks`: `binary`: 保存されているWi-Fiネットワークのリスト
+* `preferred-count`: `int`: `preferred-networks` に含まれるネットワークの数（1ではない場合）
+* `prev-lang:kbd`: `string`: キーボードレイアウト。フォーマット: `<lang>:<locale-id>`, [参照](https://github.com/acidanthera/OpenCorePkg/blob/master/Utilities/AppleKeyboardLayouts/AppleKeyboardLayouts.txt)。例: `en-GB:26`
+* `prev-lang-diags:kbd`: `string`: 診断時のキーボードレイアウト。例: `en-GB`
+* `SystemAudioVolume`: `bin-int(8)`: ボリューム。例: `%80` (128)
+* `SystemAudioVolumeExtension`: `bin-int(16)`: 音量。例: `%ff%7f` (32767)
 
 ## Misc
 
-* `_kdp_ipstr`: `string`: 現在割り当てられているIPv4。
-* `lts-persistance`: `binary` (バイナリ)
-
-
+* `_kdp_ipstr`: `string`: 現在割り当てられているIPv4
+* `lts-persistance`: `binary`
 
 # 例
 
 ## `IDInstallerDataV2`
 
 <details>
-<summary>Big Sur 11.2 beta 1 (20D5029f) のアップグレードに成功した例</summary>
+<summary>Big Sur 11.2 beta 1 (20D5029f) にアップグレードが成功した例</summary>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -126,7 +124,7 @@
 </details>
 
 <details>
-  <summary>Example with crashed upgrade</summary>
+  <summary>アップグレードがクラッシュした例</summary>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -150,7 +148,7 @@
 </details>
 
 <details>
-  <summary>Example with successful Sierra 10.12.2 (16C67) upgrade</summary>
+  <summary>Sierra 10.12.2 (16C67)にアップグレードが成功した例</summary>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>

@@ -27,7 +27,7 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 1. kernelcache を開発マシンにコピー
 2. デバッグ用 DWARF を `/Library/Developer/KDKs/KDK_<MACOS_VERSION>_<KDK_VERSION>.kdk/System/Library/Kernels/kernel.development.t8101.dSYM/Contents/Resources/DWARF/kernel.development.t8101` からコピー
 3. 実行 
-``python3 proxyclient/tools/run_guest.py -s <PATH_TO_DEBUG_DWARF> <PATH_TO_DEVELOPMENT_KERNEL_CACHE> -- "debug=0x14e serial=3 apcie=0xfffffe -enable-kprintf-spam wdt=-1" ```
+```python3 proxyclient/tools/run_guest.py -s <PATH_TO_DEBUG_DWARF> <PATH_TO_DEVELOPMENT_KERNEL_CACHE> -- "debug=0x14e serial=3 apcie=0xfffffe -enable-kprintf-spam wdt=-1" ```
 m1n1 ハイパーバイザー下でmacOS が起動
 
 メモ: KDK for macOS 11.3からはt8101ファイル（カーネルシンボルとドワーフシンボルの両方）が利用できます。ハイパーバイザーでのmacOSの起動に関するMarcanのストリームは11.3で行われました。これらのノートは、macOS 11.5.2でも検証されており、MacBookAirのwifiネットワークでログインできるようになっています:

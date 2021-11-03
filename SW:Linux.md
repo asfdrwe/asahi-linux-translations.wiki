@@ -45,7 +45,7 @@ python3.9 proxyclient/tools/chainload.py build/m1n1.macho
 ```
 
 # USBケーブルでLinuxを実行
-  * M1 Macに[USB Type-C to Type A/Cケーブル](https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#標準的なUSBケーブルを使ったUSBガジェットモード)を接続すると、もう一方のコンピュータに2つのUSBシリアルインターフェースが提供される！[M1 MacBookAirと2012 MacBootAir Proを接続するUSB Type-C to Type Aケーブル](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/usb-setup.png)
+  * M1 Macに[USB Type-C to Type A/Cケーブル](https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#標準的なUSBケーブルを使ったUSBガジェットモード)を接続すると、もう一方のコンピュータに2つのUSBシリアルインターフェースが提供される![M1 MacBookAirと2012 MacBootAir Proを接続するUSB Type-C to Type Aケーブル](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/usb-setup.png)
   * pythonのプロキシツールで接続し、Linuxを直接起動したり、m1n1のアップデート版などのmachoなバイナリをロードしたり、Linuxイメージと組み合わせたりすることが可能
 * debian arm64 インストーラから 27Mb の initrd を取得
 

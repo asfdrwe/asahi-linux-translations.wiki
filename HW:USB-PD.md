@@ -260,9 +260,6 @@ DFUをもう一方のD+/D-セットに移動させるには:
 <details>
 <summary>lsusb</summary>
 
-<詳細
-<summary>lsusb</summary>
-
 ```
 Bus 001 Device 097: ID 05ac:1881 Apple, Inc. Debug USB
 Device Descriptor:

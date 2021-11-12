@@ -37,7 +37,9 @@ cp .../linux/arch/arm64/boot/dts/apple/t8103-j274.dtb t8103-j274.dtb
 ```
 
 ## USBケーブルを挿したままの起動
-  * m1n1/linux は USB の低レベル PHY のセットアップをまだ行っていないので、Mac を起動する前に USB ケーブル/ハブ/アダプタを **接続** する。[m1n1のブートのセットアップ]（https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#セットアップ）でインストールしたm1n1を起動する際にiBootに実行させる
+  * m1n1/linux は USB の低レベル PHY のセットアップをまだ行っていないので、Mac を起動する前に USB ケーブル/ハブ/アダプタを **接続** する。
+[m1n1のブートのセットアップ]（https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#セットアップ)
+でインストールしたm1n1を起動する際にiBootに実行させる
   * セットアップ後に m1n1 の C コードが更新された場合は、新しい .macho イメージをチェーンロードする必要があり
 
 ```

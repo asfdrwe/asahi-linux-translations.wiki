@@ -1,4 +1,4 @@
-2021/6/21時点の[SW%3Am1n1](https://github.com/AsahiLinux/docs/wiki/SW%3Am1n1)の翻訳
+2021/6/21時点の[SW:m1n1](https://github.com/AsahiLinux/docs/wiki/SW%3Am1n1)の翻訳
 
 ---
 # m1n1 - M1用デバッグブートローダ
@@ -26,13 +26,13 @@ cd build
 make
 ```
 
-* **m1n1.macho** ビルドのロードを実行するとVMへの接続方法の詳細が表示される
+* **m1n1.macho** ビルドのロードを実行するとVMへの接続方法の詳細を表示
 ```
 ./qemu-system-aarch64 -M apple-m1 -bios ../../m1n1/build/m1n1.macho -serial pty
 ```
   * 次に指定された VNC ポートに接続 `vncviewer :5900`
   * **注意**: シリアルポート `picocom /dev/pts/8` に直接接続してもあまりうまくいかない
-* しかしm1n1/proxyclientにあるpythonのproxyclientスクリプトを経由すると動作する
+* しかしm1n1/proxyclientにあるpythonのproxyclientスクリプトを経由すると動作
 * 最初にスクリプトがシリアルポートを知るために環境変数 M1N1DEVICE を設定
 
 ```
@@ -40,7 +40,7 @@ export M1N1DEVICE
 M1N1DEVICE=/dev/pts/8
 ```
 
-* m1n1バイナリを自分でロードすることが可能になる
+* m1n1バイナリを自分でロードすることが可能
 
 ```
 python3 proxyclient/chainload.py build/m1n1.macho
@@ -89,7 +89,7 @@ python3 proxyclient/linux.py Image.gz build/dtb/t8103-j274.dtb
 wget https://deb.debian.org/debian/dists/buster/main/installer-arm64/current/images/netboot/debian-installer/arm64/initrd.gz
 ```
 
-* 読み込みに時間がかかるのでいくつか削除してください - それでもとても大きいです！
+* 読み込みに時間がかかるのでいくつか削除 - 非常に巨大！
 
 ```
 sudo unmkinitramfs initrd.gz initrd
@@ -99,7 +99,7 @@ sudo rm -r initrd/var/lib/dpkg/info
 sudo rm -rf initrd/etc/ssl
 ```
 
-* /bin/shを実行させる
+* /bin/shを実行させるように作成
 
 ```
 sudo cp initrd//init initrd//init-orig
@@ -117,5 +117,5 @@ sudo vi initrd//init
 ```
 python3 proxyclient/linux.py Image.gz build/dtb/t8103-j274.dtb init-new.gz
 ```
-* **注意**: まだシェルを動かすことができていません...アップデートにご期待ください（または追加してください）
+* **注意**: まだシェルを動かせない...アップデートにご期待（または追加して）
 ![パニック状態で/initを実行しているコンソールの画像](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/qemu-boot.png)

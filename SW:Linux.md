@@ -37,8 +37,8 @@ cp .../linux/arch/arm64/boot/dts/apple/t8103-j274.dtb t8103-j274.dtb
 ```
 
 ## USBケーブルを挿したままの起動
-  * m1n1/linux は USB の低レベル PHY のセットアップをまだ行っていないので、Mac を起動する前に USB ケーブル/ハブ/アダプタを **接続** 
-[m1n1のブートのセットアップ]（https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#セットアップ)
+  * m1n1/linux は USB の低レベル PHY のセットアップをまだ行っていないので、Mac を起動する**前**に USB ケーブル/ハブ/アダプタを接続。 
+[m1n1のブートのセットアップ](https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#セットアップ)
 でインストールしたm1n1を起動する際にiBootに実行させる
   * セットアップ後に m1n1 の C コードが更新された場合は、新しい .macho イメージをチェーンロードする必要あり
 
@@ -89,7 +89,7 @@ initスクリプトの最後の 『exec $init』を 『exec /bin/busybox sh』�
 find . | cpio -o -H newc | gzip -c -9 >| /pathto/initrd-new.gz
 ```
 
-# ハイパーバイザー下
+# ハイパーバイザー下での実行
   * m1n1 ハイパーバイザで Linux を実行すると、メモリの検査、停止、起動のほかスタックトレースを行うことも可能
   * .macho を組み合わせたイメージを作成(run_guest.py は .macho のみ受け付ける) 
 ```
@@ -103,6 +103,7 @@ python3.9 proxyclient/tools/run_guest.py -S m1n1-payload.machao
 
 <details>
 <summary>フルログを見る</summary>
+
 ```
 % python3.9 proxyclient/tools/run_guest.py -S m1n1-payload.macho
 Fetching ADT (0x00058000 bytes)...
@@ -160,11 +161,13 @@ Entering hypervisor shell. Type `start` to start the guest.
 >>>
 ```
 
+
 </details>
 
  * デバッグシェルでプロンプトが表示され、startコマンドでロードポイントから実行を開始:
 <details>
 <summary>ブートアップログを見る</summary>
+
 ```
 Entering hypervisor shell. Type `start` to start the guest.
 >>> start
@@ -207,6 +210,7 @@ Skip: msr CYC_OVRD_EL1, x1 = 2000000
 Pass: mrs x1, ACC_CFG_EL1 = d (ACC_CFG_EL1)
 Skip: msr ACC_CFG_EL1, x1 = d
 ```
+
 </details>
 
   *  実行中に **^C** を使用して、デバッグシェルを取得
@@ -425,6 +429,7 @@ Still running 21
 * ``python3.9 proxyclient/tools/linux.py -b 'earlycon console=tty0 console=tty0 debug' Image-dwc3.gz t8103-j274.dtb initrd-be2.gz`` 経由で直接起動させる
   * Image-dwc3.gzはAsahi dart/devのカーネル、そのカーネルとともにビルドされたt8103.j274.dtbは**linux/arch/arm64/boot/dts/apple/t8103-j274.dtb**、initrd-be2.gzはセットアップ後に**/bin/sh**を実行するの修正済みdebian Bullseye initrd
 * それからType-CからType-Aへのアダプタを使って、普通の古いUSBのDellキーボードを接続し、実行中の/bin/shにコマンドを入力
+
 ![外部USBキーボード経由で入力するM1 macbook上でLinuxを実行](https://github.com/amworsley/asahi-wiki/blob/main/images/linuxOnM1.png)
 
 ## USBドライブをrootに
@@ -490,8 +495,8 @@ python3.9 proxyclient/tools/linux.py -b 'earlycon console=tty0 console=tty0 debu
 * **また** 別のコンピュータでfsckしてドライブをマウントしても破損したままでファイルがなくなり**起動できない**
 * パーティションを消去し、上記のように再度作成すると、同じカーネル/dtbで正常に起動
 * 2つのブランチをマージして、例えば [transitory snapshot tree](https://github.com/amworsley/AsahiLinux/tree/nvme-dart) を上記のようにコンパイル
-* 注意: dev/dart (rev 6756bb246de5) はブート時に信頼できる USB rootfs を破壊 (通常、私が迅速であれば最初のログインは可能 :-)
-* クラッシュを避けるためには (現時点では) 手動で ans(nvme co processor clocks?) を起動する必要があり
+* 注意: dev/dart (rev 6756bb246de5) はブート時に信頼できる USB rootfs を破壊 (通常迅速であれば最初のログインは可能 :-)
+* クラッシュを避けるためには (現時点では) 手動で ans(nvme co processor clocks?) を起動する必要あり
 
 ```
 echo 'pmgr_adt_clocks_enable("/arm-io/ans") ' | python3.9 proxyclient/tools/shell.py
@@ -524,7 +529,3 @@ cat build/m1n1.macho Image-dart-dev-nvme-2.gz t8103-j274-no-usb0-nvme-dart.dtb >
 ```
 python3.9 proxyclient/tools/run_guest.py -S m1n1-payload-nvme-dart.macho
 ```
-
-
-
-

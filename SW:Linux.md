@@ -30,24 +30,29 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j8 Image dtbs
 gzip < ../linux/arch/arm64/boot/Image > Image.gz
 ```
 
-* **注意** m1n1 の dtb: `build/dtb/t8103-j274.dtb` をUSBにより良く対応する [Asahi dart/dev kernel](https://github.com/AsahiLinux/linux/tree/dart/dev) などの別の Linux カーネルで『使用しない』。この場合**linux/arch/arm64/boot/dts/apple**の*そのカーネル*で生成されたものを使用する。そうでないとUSBポートが動作するかわからない。
+* **注意** m1n1 の dtb: `build/dtb/t8103-j274.dtb` をUSBにより良く対応する [Asahi dart/dev kernel](https://github.com/AsahiLinux/linux/tree/dart/dev) (訳注:リンク切れ)などの別の Linux カーネルで『使用しない』。この場合**linux/arch/arm64/boot/dts/apple**の*そのカーネル*で生成されたものを使用する。そうでないとUSBポートが動作するか不明
 
 ```
 cp .../linux/arch/arm64/boot/dts/apple/t8103-j274.dtb t8103-j274.dtb
 ```
 
 ## USBケーブルを挿したままの起動
-  * m1n1/linux は USB の低レベル PHY のセットアップをまだ行っていないので、Mac を起動する前に USB ケーブル/ハブ/アダプタを **接続** する。
+  * m1n1/linux は USB の低レベル PHY のセットアップをまだ行っていないので、Mac を起動する前に USB ケーブル/ハブ/アダプタを **接続** 
 [m1n1のブートのセットアップ]（https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#セットアップ)
 でインストールしたm1n1を起動する際にiBootに実行させる
-  * セットアップ後に m1n1 の C コードが更新された場合は、新しい .macho イメージをチェーンロードする必要があり
+  * セットアップ後に m1n1 の C コードが更新された場合は、新しい .macho イメージをチェーンロードする必要あり
 
 ```
 python3.9 proxyclient/tools/chainload.py build/m1n1.macho
 ```
 
 # USBケーブルでLinuxを実行
-  * M1 Macに[USB Type-C to Type A/Cケーブル](https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#標準的なUSBケーブルを使ったUSBガジェットモード)を接続すると、もう一方のコンピュータに2つのUSBシリアルインターフェースが提供される![M1 MacBookAirと2012 MacBootAir Proを接続するUSB Type-C to Type Aケーブル](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/usb-setup.png)
+  * M1 Macに
+[USB Type-C to Type A/Cケーブル](https://github.com/asfdrwe/asahi-linux-translations/wiki/開発者向けクイックスタート#標準的なUSBケーブルを使ったUSBガジェットモード)
+を接続すると、もう一方のコンピュータに2つのUSBシリアルインターフェースが提供される
+
+![M1 MacBookAirと2012 MacBootAir Proを接続するUSB Type-C to Type Aケーブル](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/usb-setup.png)
+
   * pythonのプロキシツールで接続し、Linuxを直接起動したり、m1n1のアップデート版などのmachoなバイナリをロードしたり、Linuxイメージと組み合わせたりすることが可能
 * debian arm64 インストーラから 27Mb の initrd を取得
 

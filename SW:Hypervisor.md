@@ -3,11 +3,12 @@
 ---
 # m1n1ハイパーバイザーでのmacOSの実行
 
-m1n1 ハイパーバイザー下での macOS の実行 Apple から入手した開発用カーネルを実行することができ、この場合デバッグシンボルを得ることができますし、macOS インストール内の純正カーネルを使用することもできます。
+Apple から入手した開発用カーネルを実行することができます。この場合デバッグシンボルを得ることができますし、macOS インストール内の
+純正カーネルを使用することもできます。
 
 ## macOS の開発用カーネルの取得と kernelcache の作成
 
-1. macOS開発者アカウントを作成（icloudアカウントが必要)。
+1. macOS開発者アカウントを作成（icloudアカウントが必要)
 2. AppleからMac OS Kernel Debug Kit (KDK)をダウンロード。https://developer.apple.com/download/more/。使用中のMac OSのバージョンに合わせてダウンロード
 3. KDKをMac OSにインストール。KDKは `/Library/Developer/KDKs/KDK_<MACOS_VERSION>_<KDK_VERSION>.kdk` にインストールされる
 4. kernelsディレクトリに移動： `cd /Library/Developer/KDKs/KDK_<MACOS_VERSION>_<KDK_VERSION>.kdk/System/Library/Kernels`.
@@ -59,7 +60,7 @@ m1n1 ハイパーバイザー下でmacOS が起動
 ``python3 proxyclient/tools/run_guest.py <PATH_TO_EXTRACTED_MACHO> -- "debug=0x14e serial=3 apcie=0xfffffe -enable-kprintf-spam wdt=-1"```
 
 ## メモ
- * ブート引数（``debug=0x14e``で始まる文字列）に``cpus=1``を入れると、macOSを1つのCPUに制限することができます。cpus=8``を入れると、macOSがクラッシュすることが報告されているので、macOSを全コアで動作させたい場合は、``cpus=```を指定しないでください。
+ * ブート引数（``debug=0x14e``で始まる文字列）に``cpus=1``を入れると、macOSを1つのCPUに制限することができます。``cpus=8``を入れると、macOSがクラッシュすることが報告されているので、macOSを全コアで動作させたい場合は、``cpus=``を指定しないでください。
 
 # ソース
 kernelcache作成のソース: https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html

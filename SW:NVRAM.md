@@ -6,9 +6,9 @@
 * `string`: 標準的な文字列
 * `binary`: バイナリデータを含むURLエンコードされた文字列
 * `boolean`: 真偽を表す文字列。`true` または `false` のいずれかの値を持つ文字列
-* `int`: 10進数の整数
-* `bin-int(n)`: n` バイトの `binary` エンコードされた整数（リトルエンディアン）
-* `hex-int`: 16進数の整数
+* `int`: 10進の整数
+* `bin-int(n)`: n バイトの `binary` エンコードされた整数（リトルエンディアン）
+* `hex-int`: 16進の整数
 * `volume`: `<gpt-partition-type-uuid>:<gpt-partition-uuid>:<volume-group-uuid>` 形式の文字列。GPTパーティションのUUIDは最初の3つのコンポーネントがバイトスワップされていて少し変
 
 # 値
@@ -18,12 +18,12 @@
 * `auto-boot`: `boolean`: 自動的に起動するかどうかを指定。少なくとも Mac M1 mini ではこれを `false` にすると起動に失敗
 * `boot-args`: `string`: カーネルに渡すブート引数。ブートポリシーによってフィルタリングされる可能性あり
 * `boot-command`: `string`: 例: `fsboot`
-* `boot-info-payload`: `binary`: 不透明で高エントロピーのペイロード
+* `boot-info-payload`: `binary`: 不透明で高エントロピーのペイロード(Some kind of opaque, high-entropy payload)
 * `boot-note`: `binary`: 不明。例: `%00%00%00%00%00%00%00%bb%0ez%e5%00%00%00%00%a0q%d4%07%08%00%00%00`
 * `boot-volume`: `volume`: デフォルトのブートボリューム
 * `failboot-breadcrumbs`: `string`: ブートプログレスの様々な部分で生成されるスペースで区切られたコード。例: `3000c(706d7066) 3000d 30010 f0200 f0007(706d7066) 3000c(0) 3000d 40038(958000) 40039(1530000) 4003a(0) 3000f(64747265) 3000c(64747265) 40029 3000d 30010 3000f(69626474) 3000c(69626474) 40029 3000d 30010 3000f(69737973) 3000c(69737973) 3000d 30010 3000f(63737973) 3000c(63737973) 3000d 30010 3000f(62737463) 3000c(62737463) 3000d 30010 3000f(74727374) 3000c(74727374) 3000d 30010 3000f(66756f73) 40060004 30011 30007 <COMMIT> 401d000c <COMMIT> <BOOT> 1c002b(2006300) 3000f(0) 3000c(0) 3000d 30010 3000f(69626f74) 3000c(69626f74) 40040204 40040023 4003000e 30011 30007 401d000f(ffffffff) <COMMIT> `
 * `nonce-seeds`: `binary`
-* `panicmedic-timestamps`: `hex-int`: ナノ秒精度の UNIX タイムスタンプでおそらく最後にパニックが発生時のもの
+* `panicmedic-timestamps`: `hex-int`: ナノ秒精度の UNIX タイムスタンプ。おそらく最後のパニック発生時
 * `policy-nonce-digests`: `binary`
 * `upgrade-boot-volume`: `volume`
 
@@ -31,7 +31,7 @@
 
 * `IDInstallerDataV1`: `binary:lzvn:bin-plist`: 最新のインストーラの動作に関する情報を含む圧縮されたバイナリのplist。macOS 10.12 と 11.0間のどこかから欠落
 * `IDInstallerDataV2`: `binary:lzvn:bin-plist`: `IDInstallerDataV1` と同形式の情報項目の配列を含む圧縮されたバイナリ plist
-* `ota-updateType`: `string`: 適用するover-the-airアップデートの種類。例: `incremental`
+* `ota-updateType`: `string`: 適用するover-the-air アップデートの種類。例: `incremental`
 * `update-volume`: `volume`
 
 ## ハードウェア

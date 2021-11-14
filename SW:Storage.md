@@ -11,13 +11,13 @@
     * **disk1s4**: 『Recovery』 - 空
   * **disk0s2 = disk3**: 『コンテナ』 - macOSインストール
     * **disk3s1**: 『System』 - OS (root filesystem、封印(seal)されている)
-    * **disk3s2**: 『Preboot』 - iBoot2 (OSローダー)、iBootにロードされたファームウェア、Darwinのkernelcache、ファームウェア、devicetree、その他preboot用情報
-    * **disk3s3**: 『Recovery』 - OS関連のリカバリ (1TRではない): iBoot2, ファームウェア, Darwinのkernelcache, ramdisk image
+    * **disk3s2**: 『Preboot』 - iBoot2 (OSローダー)、iBootにロードされたファームウェア、Darwinのカーネルキャッシュ、ファームウェア、DeviceTree、その他preboot用情報
+    * **disk3s3**: 『Recovery』 - OS関連のリカバリ (1TRではない): iBoot2、 ファームウェア、 Darwinのカーネルキャッシュ、ラムディスクイメージ
     * **disk3s4**: 『Update』 - macOSアップデート用の一時ストレージとログ
     * **disk3s5**: 『Data』 - ユーザーデータ（root filesystem、統合）。このボリュームのUUIDはOSインストールのアイデンティティを定義
     * **disk3s6**: 『VM』 - スワップパーティション(必要時)
   * **disk0s3 = disk2**: 『RecoveryOSContainer』 - 1TR (One True Recovery)
-    * **disk2s1**: 『Recovery』- 1つまたは複数の{iBoot2 (OSローダー)、Darwinのkernelcache、ファームウェア、devicetree、その他のpreboot用情報}のセット
+    * **disk2s1**: 『Recovery』- 1つまたは複数の{iBoot2 (OSローダー)、Darwinのカーネルキャッシュ、ファームウェア、DeviceTree、その他のpreboot用情報}のセット
     * **disk2s2**: 『Update』 - システムのファームウェアアップデート用の一時ストレージとログ
 
 # パーティショニング
@@ -508,7 +508,7 @@ Mountpoint: `/System/Volumes/Hardware`
 ```
 </details>
 
-OSのルートを含むメインのAPFSボリュームです。スナップショットを使用して、アトミックな更新とOSの完全性を保証するために封印付け(sealing、dm-verityに類似）を可能にしています。これは無効にすることもできますが、現在のところ、ルートファイルシステムを読み書き可能な状態でマウントすることはできません。変更は、メインパーティションをマウントし、変更を加え、新しいスナップショットを作成し、それをblessingすることで可能になります。
+OSのルートを含むメインのAPFSボリュームです。スナップショットを使用して、アトミックな更新とOSの完全性を保証するために封印付け(sealing、dm-verityに類似）を可能にしています。これは無効にすることもできますが、今のところ、ルートファイルシステムを読み書き可能な状態でマウントすることはできません。変更は、メインパーティションをマウントし変更を加え新しいスナップショットを作成しそれをblessingすることで可能になります。
 
 スナップショットは通常 /dev/disk3s1s1 で、これは / に読み込みのみでマウントされます。名前は `com.apple.os.update<16進数の長い文字列>` のようになります。
 

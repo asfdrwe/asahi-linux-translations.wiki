@@ -1,7 +1,7 @@
 2021/1/13時点の[HW:Debug USB](https://github.com/AsahiLinux/docs/wiki/HW%3ADebug-USB)の翻訳
 
 ---
-これは内蔵デバッグ用USBインターフェイスのようです。
+これは内蔵デバッグ用のUSBインターフェイスのようです。
 
 EP 0x01によるコマンド、0x81、0x82による応答は不明です。
 

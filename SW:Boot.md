@@ -1,7 +1,7 @@
 2021/10/12時点の[SW:Boot](https://github.com/AsahiLinux/docs/wiki/SW%3ABoot)の翻訳
 
 ---
-Apple Silicon機器は現在のiOSデバイスと非常によく似たブートフローをたどるようです。
+Apple Siliconデバイスは現在のiOSデバイスと非常によく似たブートフローをたどるようです。
 
 # ステージ0 (SecureROM)
 
@@ -16,12 +16,12 @@ Apple Silicon機器は現在のiOSデバイスと非常によく似たブート�
 * [NVRAM](./用語集#N)から `boot-volume` 変数を読み込み: そのフォーマットは `<gpt-partition-type-uuid>:<gpt-partition-uuid>:<volume-group-uuid>` 。その他の関連する変数は`update-volume`と`upgrade-boot-volume`のようで、おそらく`boot-info-payload`変数内のメタデータによって選択される
 * ローカルポリシーのハッシュを取得:
   - 最初にローカルで提案されているハッシュ（[SEP](./用語集#S) コマンド11）を試みる
-  - それが利用できない場合は、ローカルのブレスドハッシュを取得 ([SEP](./用語集#S)(コマンド14))
+  - それが利用できない場合は、ローカルのブレスドハッシュ(blessed hash)を取得 ([SEP](./用語集#S)(コマンド14))
 * iSCPreboot パーティションの `/<volume-group-uuid>/LocalPolicy/<policy-hash>.img4` にあるローカルブートポリシーを読む。
 このブートポリシーには次のメタデータキー:
   - `vuid`: UUID: Volume group UUID - 上記と同じ
   - `kuid`: UUID: KEK group UUID
-  - `lpnh`: SHA384: ローカルポリシーのナンスハッシュ
+  - `lpnh`: SHA384: ローカルポリシーのナンスハッシュ(nonce hash)
   - `rpnh`: SHA384: リモートポリシーのナンスハッシュ
   - `nsih`: SHA384: 次のステージのIMG4ハッシュ
   - `coih`: SHA384: fuOS（カスタムkernelcache）IMG4ハッシュ
@@ -37,7 +37,7 @@ Apple Silicon機器は現在のiOSデバイスと非常によく似たブート�
   - `smb4`: bool? MDM デバイス登録プログラムを無効化
   - `sip0`: u16: カスタマイズされたSIP
   - `sip1`: bool: 署名付きシステムボリューム（`csrutil authenticated-boot`）を無効化
-  - `sip2`: bool: CTRR ([configurable text region read-only](https://keith.github.io/xcode-man-pages/bputil.1.html)) 無効
+  - `sip2`: bool: CTRR ([configurable text region read-only](https://keith.github.io/xcode-man-pages/bputil.1.html)) を無効化
   - `sip3`: bool: `boot-args` フィルタリングを無効化
 
   また、オプションとして、以下のリンクされたマニフェストが、それぞれ `/<volume-group-uuid>/LocalPolicy/<policy-hash>.<id>.im4m` に存在:
@@ -47,7 +47,7 @@ Apple Silicon機器は現在のiOSデバイスと非常によく似たブート�
 * 次のステージを読み込む場合:
 
   - ブートディレクトリはターゲットパーティションのPreboot subvolumeのパス `/<volume-uuid>/boot/<local-policy.metadata.nsih>` に存在
-  - <boot-dir>/usr/standalone/firmware/iBoot.img4` を、同じディレクトリにあるデバイス・ツリーや他のファームウェア・ファイルと一緒に復号、検証、実行。他のメタデータ記述子についてはまだ根拠なし
+  - <boot-dir>/usr/standalone/firmware/iBoot.img4` を同じディレクトリにあるデバイス・ツリーや他のファームウェア・ファイルと一緒に復号、検証、実行。他のメタデータ記述子についてはまだ根拠なし
 
 * カスタムステージ([fuOS](./用語集#F))を読み込む場合:
 

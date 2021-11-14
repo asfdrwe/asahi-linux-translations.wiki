@@ -164,7 +164,7 @@ Linuxのフォーマットを使用:
 
 ### HIDレジスター
 
-この命名規則はPowerPCに由来するものと思われます。多くのchiken bitsががここに配置されているようです。
+この命名規則はPowerPCに由来するものと思われます。多くのchiken bitsがここに配置されているようです。
 
 これらは主にCPUの機能を無効にするためのchiken bitsで、特定のCPU世代にしか適用されないものが多いようです。しかしその定義はグローバルです。
 
@@ -215,7 +215,7 @@ Linuxのフォーマットを使用:
 * [25] DC ZVAコマンドのみ無効化
 * [44] Arbiter Fix BIF CRD を無効化
 * [54] Xmon Snp Evict Trigger L2 Starvation Mode を無効化
-* [63] Pcieスロットルを有効化
+* [63] Pcie Throttleを有効化
 
 #### SYS_APL_EHID3_EL1
 
@@ -254,25 +254,25 @@ Linuxのフォーマットを使用:
 
 #### SYS_APL_HID7_EL1
 
-* [7] Cross Pick 2ロスピック2を無効化
+* [7] Cross Pick2を無効化
 * [10] Nex Fast FMULを無効化
-* [16] Spec Flush PtrがInvalidかつMPがValid時Non Speculativeを強制
-* [20] Stepping時Non Speculativeを強制
+* [16] Spec Flush PtrがInvalidかつMPがValid時に非投機実行(Non Speculative)を強制
+* [20] Stepping時非投機実行(Non Speculative)を強制
 * [25:24] Non Speculative Target Timer Selを強制
 
 #### SYS_APL_HID8_EL1
 
 * [7:4] DataSetID0
 * [11:8] DataSetID1
-* [35] Wke Force Strict Order
+* [35] Wkeが厳密順番を強制(Wke Force Strict Order)
 * [59:56] DataSetID2
 * [63:60] DataSetID3
 
 #### SYS_APL_HID9_EL1
 
-* [16] TSO 有効化
-* [26] TSO はDC ZVA WCを許可
-* [29] TSO はVLD Microopsをシリアライズ
+* [16] TSO を有効化
+* [26] TSO がDC ZVA WCを許可
+* [29] TSO がVLD Microopsをシリアライズ
 * [48] EnableFixBug51667805
 * [48] EnableFixBug51667805 
 * [49] EnableFixBug51667717
@@ -292,14 +292,14 @@ Linuxのフォーマットを使用:
 #### SYS_APL_EHID10_EL1
 
 * [19] RCC Disable Power Save Prf (performance?) Clock Off
-* [32] Force Wait State Drain UC
+* [32] Drain UC状態を強制待機(Force Wait State Drain UC)
 * [49] ZVAの一時的なTSOの無効化
 
 #### SYS_APL_HID11_EL1
 
 * [1] X64 NT Lnch Optimization を無効化
 * [7] Fill C1 Bub(ble?)の最適化を無効化
-* [15] HIDを有効化 UC 55719865を修正
+* [15] HIDを有効化しUC 55719865を修正
 * [23] Fast Drain 最適化を無効化
 * [59] LDNT(Load Non-Temporal?) Widgetを無効化
 
@@ -340,14 +340,14 @@ Linuxのフォーマットを使用:
 #### SYS_APL_EHID20_EL1
 
 * [8] SMCをトラップ
-* [15] 最古のRedirとそれ以降がValid有効の場合Nonspeculationを強制
-* [16] Spec Flush Pointer != Blk Rtr Pointer の場合Nonspeculationを強制
+* [15] 最古のRedirとそれ以降がValid有効の場合に非投機実行(Nonspeculation)を強制
+* [16] Spec Flush Pointer != Blk Rtr Pointer の場合に非投機実行(Nonspeculation)を強制
 * [22:21] Nonspeculation Targeted Timerを強制
 
 #### SYS_APL_HID21_EL1
 
 * [19] LDREX Fill Replyを有効化
-* [33] LDQ RTRが古いLST Rel Cmplを待つ
+* [33] LDQ RTRが古いLST Rel Cmplを待機
 * [34] Cdp Reply Purged Trans を無効化
 
 ### ACC/CYC レジスタ
@@ -356,14 +356,14 @@ Linuxのフォーマットを使用:
 
 #### SYS_APL_ACC_OVRD_EL1
 
-* [14:13] Power Down SRM可能 (3=deepsleep)
+* [14:13] Power Down SRMが可能 (3=deepsleep)
 * [16:15] ACCスリープ時のL2フラッシュを無効化 (2=deepsleep)
-* [18:17] Train Down Link可能 (3=deepsleep)
-* [26:25] Power Down CPM可能 (2=deny 3=deepsleep)
+* [18:17] Train Down Linkが可能 (3=deepsleep)
+* [26:25] Power Down CPMが可能 (2=deny 3=deepsleep)
 * [28:27] CPM Wakeup (3=force)
 * [29] Clock DTRを無効化
 * [32] WFI CPUのPIOを無効化
-* [34] deepsleepの有効化
+* [34] deepsleepを有効化
 
 #### SYS_APL_ACC_CFG_EL1
 
@@ -374,7 +374,7 @@ ACCスリープ時に分岐予測器の状態保持
 #### SYS_APL_CYC_OVRD_EL1
 
 * [0] WFI Returnを無効化
-* [25:24] Power Down可能 (2=force up、3=force down)
+* [25:24] Power Downが可能 (2=force up、3=force down)
 * [21:20] FIQ mode (2=disable)
 * [23:22] IRQ mode (2=disable)
 
@@ -392,7 +392,7 @@ ACCスリープ時に分岐予測器の状態保持
 
 #### SYS_APL_L2C_ERR_STS_EL1
 
-L2サブシステムのフォールトコントロールと情報。このレジスタはクラスタレベルでクラスタ内の全コアで共有されます。
+L2サブシステムのフォールトコントロールと情報。このレジスタはクラスタレベルでクラスタ内の全コアで共有。
 
 * [1] Recursive fault(再帰的フォールト) (別のフォールト保留時にフォール発生？)
 * [7] Access fault(アクセスフォルト) (アンマップされた物理アドレスなど)
@@ -419,7 +419,7 @@ L2サブシステムのエラー情報。
 
 書込み:
 
-* 1: マップされていない領域または保護された領域への書き込み、またはPCIe BAR領域へのnGnRnE書き込み
+* 1: マップされていない領域または保護された領域への書き込みまたはPCIe BAR領域へのnGnRnE書き込み
 * 2: 32ビットのみのペリフェラルへの8ビットまたは16ビットの書き込み
 * 3：SoC I/O空間へのnGnRE書き込み
 
@@ -490,7 +490,7 @@ AICを使用しない『高速』なIPIに使用。
 
 (名称は非公式)
 
-GICのICH_LR<n>_EL2に似ているようです。ゲストのCNTVが起動すると状態がpending(63:62 == 1)になり、SYS_APL_HV_TMR_MASKではマスクされず、HACR_EL2ではマスクされます。
+GICのICH_LR<n>_EL2に類似。ゲストのCNTVが起動すると状態がpending(63:62 == 1)、SYS_APL_HV_TMR_MASKではマスクされず、HACR_EL2ではマスク。
 
 #### SYS_APL_VM_TMR_FIQ_ENA_EL2
 
@@ -518,7 +518,7 @@ IPI処理との競合を避けるためクリア後にバリアー（ISB SY）�
 * [4] TTBR1をロック
 * [63] SCTLRをロック M bit
 
-起動時にセキュリティ上の理由で一部のArmレジスタへの書き込みをロックするために使用します。
+起動時にセキュリティ上の理由で一部のArmレジスタへの書き込みをロックするために使用されます。
 
 ### ポインタ認証関連レジスタ
 
@@ -559,7 +559,7 @@ IPI処理との競合を避けるためクリア後にバリアー（ISB SY）�
 
 #### SYS_APL_PMCR1_EL1
 
-どのELxモードがイベントをカウントするかを制御
+どのELxモードがイベントをカウントするかを制御。
 
 * [7:0] EL0 A32 が PMC #0-7 を有効化　(最近のチップでは未実装)
 * [15:8] EL0 A64 が PMC #0-7　を有効化
@@ -626,15 +626,15 @@ PMCsをUncore。48ビット、ビット47はオーバーフロービットで，
 
 #### SYS_APL_UPMESR0_EL1
 
-イベント選択レジスタ
+イベント選択レジスタ。
 
 #### SYS_APL_UPMESR1_EL1
 
-イベント選択レジスタ
+イベント選択レジスタ。
 
 #### SYS_APL_UPMECM[0-3]_EL1
 
-クラスタ内の各イベントにコアマスクを設定。つまり、それらのコアからのイベントのみがuncore PMCにカウント。
+クラスタ内の各イベントにコアマスクを設定。つまりそれらのコアからのイベントのみがuncore PMCにカウント。
 
 ### 一般設定レジスタ
 
@@ -651,7 +651,7 @@ PMCsをUncore。48ビット、ビット47はオーバーフロービットで，
 
 * [20] guest CNTV timerをマスク (1=masked)
 
-SYS_APL_GTIMER_MASKとは動作が異なります。あちらは先にタイマーをマスクしますが、こちらはFIQをSYS_APL_HV_TMR_LRで『保留』にします。
+SYS_APL_GTIMER_MASKとは動作が異なります。あちらは先にタイマーをマスクするが、こちらはFIQをSYS_APL_HV_TMR_LRで『保留』します。
 
 ### 浮動小数点とAMXのレジスタ
 
@@ -664,7 +664,7 @@ Apple固有の浮動小数点関連ビット。
 
 SSEと等価のモードビットを実装しています。意味があるようにするためにはACTLR_EL1.AFPとともに有効化する必要があります。
 
-AArch64のFEAT_AFT機能が同様の対応を実装しているが、標準化前にAppleが実装。標準版では、FPSCR[1](AH)を1にして、FPCR[0](FIZ)はDAZ、FPCR[24](FZ)はFTZのようにする必要があります。
+AArch64のFEAT_AFT機能が同様の対応を実装しているが、標準化前にAppleが実装しました。標準版では、FPSCR[1](AH)を1にして、FPCR[0](FIZ)はDAZ、FPCR[24](FZ)はFTZのようにする必要があります。
 
 ### IDレジスター
 
@@ -708,14 +708,12 @@ AArch64のFEAT_AFT機能が同様の対応を実装しているが、標準化�
 
 #### s3_6_c15_c1_0_EL1 / s3_6_c15_c1_5_EL1 / s3_6_c15_c1_6_EL1
 
-これらはAPRRの新しいバージョンのようです。
+これらはAPRRの新しいバージョンらしい。
 
 #### s3_4_c15_c5_0_EL1
 
-これはinit時にcore ID(クラスタ内)が書き込まれます。
+これはinit時にcore ID(クラスタ内)が書き込まれる。
 
 #### AHCR_EL2
 
-エンコードが不明です。ACTLR_EL1[12]と関連しています。
-
-
+エンコードが不明。ACTLR_EL1[12]と関連。

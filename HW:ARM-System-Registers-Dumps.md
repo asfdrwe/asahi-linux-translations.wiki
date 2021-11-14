@@ -369,7 +369,7 @@
 | unknow | s3_7_c15_c15_2 | RW | 0x0 | same |
 | unknow | s3_7_c15_c15_3 | RW | 0x0 | same |
 
-## System Registers dump while running Darwin
+## Darwin実行時のシステムレジスタダンプ
 
 次のダンプ: Darwin version: 20.3.0 XNU: 7195.81.3~1
 

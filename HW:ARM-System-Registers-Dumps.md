@@ -371,7 +371,7 @@
 
 ## System Registers dump while running Darwin
 
-Dump from Darwin version: 20.3.0 XNU: 7195.81.3~1
+次のダンプ: Darwin version: 20.3.0 XNU: 7195.81.3~1
 
 | Name | Register | Icestorm | Firestorm |
 |-|-|-|-|

@@ -1,7 +1,7 @@
 2021/2/24時点の[HW:Apple Instructions](https://github.com/AsahiLinux/docs/wiki/HW%3AApple-Instructions/)の翻訳
 
 ---
-Appleのプロプライエタリな命令が0x0020xxxxの範囲にあります
+Appleのプロプライエタリな命令が0x0020xxxxの範囲にあります。
 
 ```
 00200000 - 002007ff 実行、フォールトなし(ヒントスペース？PAC関連？)
@@ -42,6 +42,3 @@ Appleのプロプライエタリな命令が0x0020xxxxの範囲にあります
 
 
 ```
-
-
-

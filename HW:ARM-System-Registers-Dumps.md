@@ -1,7 +1,7 @@
 2021/5/7時点の[HW:ARM System Registers Dumps](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers-Dumps)の翻訳
 
 ---
-すべての実装された（読み取り可能な）ベンダー固有のレジスタ。m1n1実行中にダンプ（Chicken bits後）:
+すべての実装された（読み取り可能な）ベンダー固有のレジスタ。m1n1実行中にダンプ（chicken bits後）:
 | 名前 | レジスタ | アクセス | Icestorm | Firestorm |
 |-|-|-|-|-|
 | SYS_APL_HID0 | s3_0_c15_c0_0 | RW | N/A | 0x10002990120e0e00 |

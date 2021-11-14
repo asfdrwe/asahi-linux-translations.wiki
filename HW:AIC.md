@@ -47,7 +47,7 @@ IPIの流れ:
     * ARM IRQをアサート解除
 * IPI_ACKにビットを書き込む
 * IPI_MASK_CLRにビットを書き込む
-    * IPIはマスクされていない
+    * IPIをマスク解除
     * IPI_ACKがクリアされなかった場合ARM IRQはここで再アサート
 
 HW irqの流れ:

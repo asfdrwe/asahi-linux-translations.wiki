@@ -11,7 +11,7 @@ git submodule init
 git submodule update
 make
 ```
-  * **m1n1.macho** という .macho 形式の MacOS バイナリが生成
+  * **m1n1.macho** という .macho 形式の MacOS バイナリを生成
 
 ## qemuでの実行
 * **注意**: qemu のバージョンは、dtb/linux m1n1 がロード/実行できるかに影響

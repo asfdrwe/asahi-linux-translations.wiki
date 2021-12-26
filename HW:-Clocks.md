@@ -1,3 +1,6 @@
+2021/4/3時点の[HW: Clocks](https://github.com/AsahiLinux/docs/wiki/HW:-Clocks)の翻訳
+
+---
 ADTには（少なくとも）2種類のクロックが定義されています。
 
 * `clock-gates` または `power-gates`: `pmgr` ADT ノードの `devices` 配列をインデックス化

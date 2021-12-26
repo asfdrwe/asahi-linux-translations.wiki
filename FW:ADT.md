@@ -1,3 +1,7 @@
+2021/11/2時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
+
+---
+
 Appleのファームウェアはカーネルを起動するときにバイナリ形式のDeviceTreeを渡します。このフォーマットは、Linuxが想定する
 Open Firmware標準に非常に似ていますが、異なります。
 

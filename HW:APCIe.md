@@ -1,4 +1,4 @@
-2021/5/28時点の[HW:APCIe](https://github.com/AsahiLinux/docs/wiki/HW:APCIe)の翻訳
+2021/11/20時点の[HW:APCIe](https://github.com/AsahiLinux/docs/wiki/HW:APCIe)の翻訳
 
 ---
 PCIeホスト・ブリッジには少なくとも一部のSynopsys DesignWare由来のロジックが含まれています。 
@@ -100,93 +100,15 @@ PCIEコンフィグスペースのオフセット0x8f8/0x8fcにエンコード�
 つまり、文書化されたレジスタの変更はいくつかの(バグのある？)機能を無効にすると同時に、レーンのイコライジングの調整も行うようです。xnuドライバで特定のシリコンrevを指定しなくても、未来のシリコンのrespinでこの機能を再び有効にしたいとAppleは考えているのではないでしょうか？
 
 ## DT バインディング
+DeviceTreeのバインディングは上流で受け入れられています。
 
-ここではDT バインディングがどのように見えるかを説明します:
-```
-                pcie0: pcie@690000000 {
-                        compatible = "apple,t8103-pcie";
-                        reg = <0x6 0x90000000 0x0 0x1000000>,
-                              <0x6 0x80000000 0x0 0x4000>,
-                              <0x6 0x81000000 0x0 0x8000>,
-                              <0x6 0x82000000 0x0 0x8000>,
-                              <0x6 0x83000000 0x0 0x8000>;
-                        reg-names = "config", "rc", "port0",
-                                    "port1", "port2";
+いくつかの未解決の問題が残っています。
 
-                        interrupt-parent = <&aic>;
-                        interrupts = <AIC_IRQ 695 IRQ_TYPE_LEVEL_HIGH>,
-                                     <AIC_IRQ 698 IRQ_TYPE_LEVEL_HIGH>,
-                                     <AIC_IRQ 701 IRQ_TYPE_LEVEL_HIGH>;
+- WiFi/BT PCIe デバイスを有効にするにはどうすればよいですか？このデバイスは、PCIe デバイスとして表示される前に、
+SMC を通して明示的に有効にする必要があります。これはAppleがどのように『機内モード』を実装しているかを
+示唆し、このためにADTに別の『amfm』ノードが存在することを示唆しています。したがって、これを処理するある種の
+rfkillデバイス/ノードを持つことは理にかなっているのかもしれません。うまくいけば、APCIeデバイスがオンに
+なったときに割り込みを取得し、PCIeリンクを（再）トレーニングできるようになります。
 
-                        msi-controller;
-                        msi-parent = <&pcie0>;
-                        msi-ranges = <704 32>;
-
-                        iommu-map = <0x100 &dart0 1 1>,
-                                    <0x200 &dart1 1 1>,
-                                    <0x300 &dart2 1 1>;
-                        iommu-map-mask = <0xff00>;                       
-
-                        clocks = <&pcie_core_clk>, <&pcie_aux_clk>,
-                                 <&pcie_ref_clk>;
-                        pinctrl-0 = <&pcie_pins>;
-                        pinctrl-names = "default";
-
-                        bus-range = <0 7>;
-                        #address-cells = <3>;
-                        #size-cells = <2>;
-                        ranges = <0x43000000 0x6 0xa0000000 0x6 0xa0000000
-                                  0x0 0x20000000>,
-                                 <0x02000000 0x0 0xc0000000 0x6 0xc0000000
-                                  0x0 0x40000000>;
-
-                        clocks = <&pcie_core_clk>, <&pcie_aux_clk>,
-                                 <&pcie_ref_clk>;
-                        pinctrl-0 = <&pcie_pins>;
-                        pinctrl-names = "default";
-
-                        device_type = "pci";
-
-                        pci@0,0 {
-                                device_type = "pci";
-                                reg = <0x0 0x0 0x0 0x0 0x0>;
-                                reset-gpios = <&gpio 152 0>;
-                                max-link-speed = <2>;
-
-                                #address-cells = <3>;
-                                #size-cells = <2>;
-                                ranges;
-                        };
-
-                        pci@1,0 {
-                                device_type = "pci";
-                                reg = <0x800 0x0 0x0 0x0 0x0>;
-                                reset-gpios = <&gpio 153 0>;
-                                max-link-speed = <2>;
-
-                                #address-cells = <3>;
-                                #size-cells = <2>;
-                                ranges;
-                        };
-
-                        pci@2,0 {
-                                device_type = "pci";
-                                reg = <0x1000 0x0 0x0 0x0 0x0>;
-                                reset-gpios = <&gpio 33 0>;
-                                max-link-speed = <1>;
-
-                                #address-cells = <3>;
-                                #size-cells = <2>;
-                                ranges;
-                        };
-                };
-```
-
-`apple,msi-base-vec`と`apple,msi-num-vecs`のプロパティを除いて、これらはすべて標準的なバインディングです。 `apple,msi-base-vec`と`apple,msi-num-vecs`のプロパティは既存のパターンに従っており、例えば、`arm,msi-base-spi`や`loongson,msi-base-vec`に適合します。
-
-いくつかの未解決の問題:
-
-* どのレジスタブロックを公開するか？ ADTには全部で17個のレジスタセットが存在。 m1n1がこれらを読み込んで適用すること及びにこれらがAPCIeハードウェアブロックの一部ではないことから、『ヒューズ(fuses)』レジスタセットを除外することには意味あり。 上記の例では、Corelliumと同じレジスタセットを公開しているが、長さはADTにあるものに調整。 これはPCIeリンクを立ち上げるために必要な最小限のセット。 `Reg-names`の使用は後からセットを追加できることを意味
-* WiFi/BT PCIeデバイスはどのようにして有効にするのか?  このデバイスはPCIeデバイスとして表示される前にSMCを通じて明示的に有効にする必要あり。 これはAppleが『機内モード(Airplane Mode)』をどのように実装しているを示し、このためにADTには別の『amfm』ノードがあることを示している。 そのため、この処理を行う rfkill デバイス/ノードを用意することは意味あり。 うまくいけば、PCIeリンクを（再）トレーニングできるように、APCIeデバイスがオンになったときに割り込みを取得
-
-この提案されたバインディングはu-bootとOpenBSDで正常に実装/テストされています。 しかし、このすべてを動作させるためには、クロックとpinctrl/gpioとDARTのバインディングがまだ必要です。
+この提案されたバインディングは、u-boot と OpenBSD でうまく実装/テストされています。しかし、これをすべて
+動作させるには、クロック、pinctrl/gpio、DARTのバインディングがまだ必要です。

@@ -1,4 +1,4 @@
-2021/3/10時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
+2021/11/22時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
 
 ---
 網羅的な列挙と調査は[[HW:ARM System Registers Dumps]]を参照してください。
@@ -584,8 +584,7 @@ opcode matchingを制御。
 
 #### SYS_APL_PMSR_EL1
 
-* [7:0] PMC #7-0でオーバーフローを検出 (XXX: 8-9もここ？)
-
+* [9:0] PMC #9-0でオーバーフローを検出
 #### SYS_APL_PMESR0_EL1
 
 PMC #2-5のイベント選択レジスタ

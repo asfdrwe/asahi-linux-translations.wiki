@@ -60,7 +60,8 @@ m1n1 ハイパーバイザー下でmacOS が起動
 ```python3 proxyclient/tools/run_guest.py <PATH_TO_EXTRACTED_MACHO> -- "debug=0x14e serial=3 apcie=0xfffffffe -enable-kprintf-spam wdt=-1"```
 
 ## 注意
- * ブート引数（```debug=0x14e```で始まる文字列）に```cpus=1``を入れると、macOSを1つのCPUに制限することが可能。```cpus=8```を入れるとmacOSがクラッシュすることが報告されているので、macOSを全コアで動作させたい場合は``cpus=``を指定しない。
+ * ブート引数（```debug=0x14e```で始まる文字列）に```cpus=1```を入れると、macOSを1つのCPUに制限することが可能。
+```cpus=8```を入れるとmacOSがクラッシュすることが報告されているので、macOSを全コアで動作させたい場合は```cpus=```を指定しない。
 
 # 情報源
 kernelcache作成の情報源: https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html

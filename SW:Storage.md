@@ -1,4 +1,4 @@
-2021/1/11時点の[SW:Storage](https://github.com/AsahiLinux/docs/wiki/SW%3AStorage)の翻訳
+2022/1/3時点の[SW:Storage](https://github.com/AsahiLinux/docs/wiki/SW%3AStorage)の翻訳
 
 ---
 # まとめ
@@ -12,11 +12,11 @@
   * **disk0s2 = disk3**: 『コンテナ』 - macOSインストール
     * **disk3s1**: 『System』 - OS (root filesystem、封印(seal)されている)
     * **disk3s2**: 『Preboot』 - iBoot2 (OSローダー)、iBootにロードされたファームウェア、Darwinのカーネルキャッシュ、ファームウェア、DeviceTree、その他preboot用情報
-    * **disk3s3**: 『Recovery』 - OS関連のリカバリ (1TRではない): iBoot2、 ファームウェア、 Darwinのカーネルキャッシュ、ラムディスクイメージ
+    * **disk3s3**: 『Recovery』 - RecoveryOSのペア(訳注:paired RecoveryOS): iBoot2、 ファームウェア、 Darwinのカーネルキャッシュ、ラムディスクイメージ
     * **disk3s4**: 『Update』 - macOSアップデート用の一時ストレージとログ
     * **disk3s5**: 『Data』 - ユーザーデータ（root filesystem、統合）。このボリュームのUUIDはOSインストールのアイデンティティを定義
     * **disk3s6**: 『VM』 - スワップパーティション(必要時)
-  * **disk0s3 = disk2**: 『RecoveryOSContainer』 - 1TR (One True Recovery)
+  * **disk0s3 = disk2**: 『RecoveryOSContainer』 - System RecoveryOS
     * **disk2s1**: 『Recovery』- 1つまたは複数の{iBoot2 (OSローダー)、Darwinのカーネルキャッシュ、ファームウェア、DeviceTree、その他のpreboot用情報}のセット
     * **disk2s2**: 『Update』 - システムのファームウェアアップデート用の一時ストレージとログ
 
@@ -683,7 +683,9 @@ Mountpoint: /System/Volumes/Preboot
 <details>
   <summary>diskutil情報</summary>
 
-OSの回復パーティション。下記1TRとだいたい同じレイアウト・内容です。
+OSのリカバリーパーティション。下記のSystem RecoveryOSとほぼ同じレイアウト/内容です。現在のデフォルトの起動OSがmacOS 12以降の場合、
+起動時に電源ボタンを長押しするとそのRecoveryOSパーティションがOne True RecoveryOSとして起動します。それ以外場合、macOS 11.xでは、
+代わりにSystem RecoveryOSが使用されます。
 
 ```
 # diskutil info /dev/disk3s4
@@ -865,7 +867,7 @@ The main user data partition, which is overlaid on top of the OS root with firml
 
 スワップパーティション。必要なければ空になるようです。
 
-## disk0s3: Recovery OS
+## disk0s3: System RecoveryOS
 
 <details>
   <summary>diskutil apfs list</summary>
@@ -896,7 +898,8 @@ The main user data partition, which is overlaid on top of the OS root with firml
 ```
 </details>
 
-これはメインの One True Recovery パーティションで、1つまたは複数のバージョンの 1TR が入っています。
+これはSystem RecoveryOS パーティションで、1つまたは2つのバージョンのRecoveryOSが入っています。
+
 隠れた*Update*ボリューム(disk2s2)があります。
 
 ## disk2s1: Recovery
@@ -957,7 +960,7 @@ The main user data partition, which is overlaid on top of the OS root with firml
 ```
 </details>
 
-これはOne True Recoveryの1つまたは複数のバージョンを含んでいます。
+これはRecovertyOSの1つまたは複数のバージョンを含んでいます。
 
 ファイル:
 
@@ -972,7 +975,7 @@ The main user data partition, which is overlaid on top of the OS root with firml
     * System/Library/Caches/com.apple.kernelcaches/
         * kernelcache - Darwinのkernelcache
 
-1TRがロードされると、このパーティションは全体的にtmpfsにコピーされ、arm64eBaseSystem.dmgが添付されます。
+RecoveryOSがロードされると、このパーティションは全体的にtmpfsにコピーされ、arm64eBaseSystem.dmgが添付されます。
         
 ## disk2s2: Update
 

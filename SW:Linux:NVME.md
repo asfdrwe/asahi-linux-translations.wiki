@@ -25,8 +25,8 @@ sudo cp /usr/bin/qemu-aarch64-static debinst/usr/bin
   * chroot でログインし bash プロンプトを表示：`sudo LANG=C.UTF-8 chroot debinst qemu-aarch64-static /bin/bash`
   * 次に第2ステージを完了 `/debootstrap/debootstrap --second-stage`
   * その間に望む他のパッケージもインストール： `apt install file screenfetch procps`
-  * ssh の場合 ssh サーバをインストール `apt install openssh-server`
-  * ssh によるルートログインを許可 `vi /etc/ssh/sshd_config` で `PermitRootLogin yes` を設定
+  * ssh用に ssh サーバをインストール `apt install openssh-server`
+  * sshでrootログインを許可 `vi /etc/ssh/sshd_config` で `PermitRootLogin yes` を設定
   * 最も重要なのはrootのパスワードを設定すること `passwd` 
 
 ### rootfsをUSBドライブにインストール

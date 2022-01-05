@@ -12,5 +12,4 @@
 * それから、Type-C to Type-A アダプタを使って、普通の古い USB Dell キーボードを接続し、実行中の /bin/sh にコマンドを入力
 ![M1 macbook で外付け USB キーボードから入力した Linux が動作している様子](https://github.com/amworsley/asahi-wiki/blob/main/images/linuxOnM1.png)
 
- * さらに一歩進んで、[USBドライブからブート](https://github.com/AsahiLinux/docs/wiki/_new#root-as-usb-drive)(訳注:リンク先がないです)を
-試すことが可能
+ * さらに一歩進んで、[USBドライブブート](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:USB-drive)を試すことが可能

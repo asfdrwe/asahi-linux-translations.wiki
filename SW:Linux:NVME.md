@@ -5,7 +5,7 @@
 訳注: debian文書へのリンクは日本語文書へのリンクに変更
 
 ---
-# USBドライブ起動
+# USBドライブブート
 
 ## 簡単な方法
 * [Glanzmann氏のノート](https://tg.st/u/asahi.txt) に従い、MacOS 上で debian bullseye rootfs を取得し、

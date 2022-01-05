@@ -1,4 +1,4 @@
-2021/10/12時点の[SW:Boot](https://github.com/AsahiLinux/docs/wiki/SW%3ABoot)の翻訳
+2022/1/3時点の[SW:Boot](https://github.com/AsahiLinux/docs/wiki/SW%3ABoot)の翻訳
 
 ---
 Apple Siliconデバイスは現在のiOSデバイスと非常によく似たブートフローをたどるようです。
@@ -9,7 +9,7 @@ Apple Siliconデバイスは現在のiOSデバイスと非常によく似たブ�
 
 # 通常の流れ
 
-## ステージ1 (LLB)
+## ステージ1 (LLB/iBoot)
 
 このステージはオンボードの[NOR](./用語集#N)にあるプライマリアーリーローダー(primary early loader)です。このブートステージでは、非常に大まかに以下のような流れになります:
 
@@ -55,7 +55,7 @@ Apple Siliconデバイスは現在のiOSデバイスと非常によく似たブ�
 
 この段階で失敗すると、エラーになるか、[DFU](./用語集#D)にフォールバックし、iBECローダーの送信を待ってから、[DFU](./用語集#D)の流れでステージ2に進みます。
 
-## ステージ2 (iBoot)
+## ステージ2 (iBoot2)
 
 このステージはOSレベルのローダーで、OSパーティションの中にありmacOSの一部として出荷されています。システムの残りの部分をロードします。
 

@@ -1,4 +1,4 @@
-2021/9/25時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2021/9/27時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 ---
 # m1n1ハイパーバイザーでのmacOSの実行
@@ -28,7 +28,7 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 1. kernelcache を開発マシンにコピー
 2. デバッグ用 DWARF を `/Library/Developer/KDKs/KDK_<MACOS_VERSION>_<KDK_VERSION>.kdk/System/Library/Kernels/kernel.development.t8101.dSYM/Contents/Resources/DWARF/kernel.development.t8101` からコピー
 3. 実行 
-```python3 proxyclient/tools/run_guest.py -s <PATH_TO_DEBUG_DWARF> <PATH_TO_DEVELOPMENT_KERNEL_CACHE> -- "debug=0x14e serial=3 apcie=0xfffffe -enable-kprintf-spam wdt=-1" ```
+```python3 proxyclient/tools/run_guest.py -s <PATH_TO_DEBUG_DWARF> <PATH_TO_DEVELOPMENT_KERNEL_CACHE> -- "debug=0x14e serial=3 apcie=0xfffffffe -enable-kprintf-spam wdt=-1"```
 m1n1 ハイパーバイザー下でmacOS が起動
 
 メモ: KDK for macOS 11.3からはt8101ファイル（カーネルシンボルとドワーフシンボルの両方）が利用できます。ハイパーバイザーでのmacOSの起動に関するMarcanのストリームは11.3で行われました。これらのノートは、macOS 11.5.2でも検証されており、MacBookAirのwifiネットワークでログインできるようになっています:
@@ -57,10 +57,10 @@ m1n1 ハイパーバイザー下でmacOS が起動
 6. im4p から machO を抽出:
 ``img4tool -e -o kernel.macho out.im4p``
 7. これで上記と同様の方法でmacOSを実行可能(デバッグDWARFはなし)
-``python3 proxyclient/tools/run_guest.py <PATH_TO_EXTRACTED_MACHO> -- "debug=0x14e serial=3 apcie=0xfffffe -enable-kprintf-spam wdt=-1"```
+```python3 proxyclient/tools/run_guest.py <PATH_TO_EXTRACTED_MACHO> -- "debug=0x14e serial=3 apcie=0xfffffffe -enable-kprintf-spam wdt=-1"```
 
-## メモ
- * ブート引数（``debug=0x14e``で始まる文字列）に``cpus=1``を入れると、macOSを1つのCPUに制限することができます。``cpus=8``を入れると、macOSがクラッシュすることが報告されているので、macOSを全コアで動作させたい場合は、``cpus=``を指定しないでください。
+## 注意
+ * ブート引数（```debug=0x14e```で始まる文字列）に```cpus=1``を入れると、macOSを1つのCPUに制限することが可能。```cpus=8```を入れるとmacOSがクラッシュすることが報告されているので、macOSを全コアで動作させたい場合は``cpus=``を指定しない。
 
-# ソース
-kernelcache作成のソース: https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html
+# 情報源
+kernelcache作成の情報源: https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html

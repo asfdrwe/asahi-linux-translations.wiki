@@ -58,8 +58,8 @@ python3 proxyclient/tools/linux.py -b 'earlycon console=tty0  console=tty0 debug
  * パーティションをリストアップし空き領域がどこにあるか確認 `diskutil list`
  * NVME に Linux rootfs 用の FAT32 パーティションを空き領域から割り当て
  * **注意** パーティションは空き領域の**前**に指定する必要あり `diskutil addPartition disk0s3 FAT32 LB 42.6GB`
- * (上記のように)ext4 USBドライブをrootとして起動
- * fdisk を使ってどのパーティションが新しい FAT32 パーティションであるかを確認（上記で作成したサイズでないといけない） `fdisk -l /dev/nvme0n1`
+ * ext4 USBドライブを(上記のように)rootとして起動
+ * fdisk を使ってどのパーティションが新しい FAT32 パーティションであるかを確認（上で作成したサイズでないといけない） `fdisk -l /dev/nvme0n1`
  * 確認できたら ext4 にフォーマット `mkfs.ext4 /dev/nvme0n1p4`
  * マウント `mount /dev/nvme0n1p4 /mnt`
  * USBドライブのrootfsをそこにコピー `/mnt`

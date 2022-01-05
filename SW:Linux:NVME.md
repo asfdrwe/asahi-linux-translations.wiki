@@ -1,5 +1,6 @@
 2021/12/28時点の[SW:Linux:NVME](https://github.com/AsahiLinux/docs/wiki/SW:Linux:NVME)の翻訳
 
+訳者は以下の内容を検証していません。トラブルが生じた場合は自己責任でお願いします。
 訳注: debian文書へのリンクは日本語文書へのリンクに変更
 
 ---
@@ -25,7 +26,7 @@ sudo cp /usr/bin/qemu-aarch64-static debinst/usr/bin
   * その間に望む他のパッケージもインストール： `apt install file screenfetch procps`
   * ssh の場合 ssh サーバをインストール `apt install openssh-server`
   * ssh によるルートログインを許可 `vi /etc/ssh/sshd_config` で `PermitRootLogin yes` を設定
-  * 最も重要なのはrootパスワード `passwd` を設定すること
+  * 最も重要なのはrootのパスワード `passwd` を設定すること
 
 ### rootfsをUSBドライブにインストール
   * USBドライブを接続し、fdiskでパーティションを作成（ドライブは/dev/sdbと仮定） `sudo fdisk /dev/sdb`
@@ -34,13 +35,13 @@ sudo cp /usr/bin/qemu-aarch64-static debinst/usr/bin
   * 上記で作成した rootfs をドライブにインストール `sudo cp -a debinst/. /mnt/img`
   * ドライブをアンマウント `sudo umount /mnt/img`
 
-### rootでUSBドライブで起動
+### USBドライブとrootとして起動
   * [USBケーブルでのブート](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux#usb%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%A7linux%E3%82%92%E5%AE%9F%E8%A1%8C)に戻る
   * 最新の m1n1.macho がロードされていることを確認 `python3 proxyclient/tools/chainload.py build/m1n1.macho`
   * ビルトイン機能でカーネルを構築（.configで=mをチェックし、=yに変更する）
     * 特にCONFIG_EXT4_FS=yが必要
   * [Asahi linux snapshot](https://github.com/amworsley/AsahiLinux/tree/asahi-kbd) と [config](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/config-keyboard+nvme) を試用
-  * 次に、USBドライブでgzipp'edイメージを起動。MBA（MacBook Air）の2番目のUSB Type-Cポートに、Type-C to USB-Type A HUBを介して
+  * 次に、USBドライブでgzip圧縮イメージを起動。MBA（MacBook Air）の2番目のUSB Type-Cポートに、Type-C to USB-Type A HUBを介して
 ドライブを差し込む必要あり
   * 低速のUSBデバイス（キーボード）を差し込むとHUBがリセットされUSBドライブが壊れてしまうので注意が必要。なのでキーボードは使用しない。
 Type-AからType-Cへのドングルは問題なく動作

@@ -1,40 +1,47 @@
-2021/8/17時点の[SW:Linux](https://github.com/AsahiLinux/docs/wiki/SW:Linux)の翻訳
+2021/12/28時点の[SW:Linux](https://github.com/AsahiLinux/docs/wiki/SW:Linux)の翻訳
 
 ---
 # Linuxのビルド
 * M1対応のためにパッチを当てた最新のAsahiカーネルはgithub linux [Asahi Kernel](https://github.com/AsahiLinux/linux)を参照
-* linux を git で展開
+* 特に [2021年12月の進捗報告](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS20211011.md) によると、
+[asahi brach](https://github.com/AsahiLinux/linux/tree/asahi) は「...最先端のカーネルであり...十分に使える状態なので...ぜひ試していただきたい」
+* AsahiLinuxのrepoで開発が行われているが、M1対応のための変更はすでにlinuxのカーネルでメインライン化（
+詳細は[進捗報告](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS20211011.md)の表を参照）されているので
+公式のLinuxカーネルミラーをcloneすることが可能
 
 ```
-git clone https://github.com/AsahiLinux/linux.git
+git clone https://github.com/torvalds/linux.git
+cd ./linux
 ```
 
-* Debian の initrd で必要なファイルシステムのサポートと unix domain sockets を提供する [このconfigファイル](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/config-jannau-iso9660-noR.gz) を使用
+* デフォルトのarm64設定を生成しsimple framebuffer対応を追加
 
 ```
-wget https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/config-jannau-iso9660-noR.gz -O config-M1.gz
-gunzip config-M1.gz
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- defconfig
+./scripts/config --set-val CONFIG_FB_SIMPLE y
 ```
 
 * Linux を arm64 用にビルド
 
 ```
-cp config-M1 .config
-make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oldconfig
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j8 Image dtbs
 ```
 
 * m1n1のproxyclient linux.pyスクリプトはgzipで圧縮されたimageが必要
 
 ```
-gzip < ../linux/arch/arm64/boot/Image > Image.gz
+gzip < ./arch/arm64/boot/Image > Image.gz
 ```
 
-* **注意** m1n1 の dtb: `build/dtb/t8103-j274.dtb` をUSBにより良く対応する [Asahi dart/dev kernel](https://github.com/AsahiLinux/linux/tree/dart/dev) (訳注:リンク切れ)などの別の Linux カーネルで『使用しない』。この場合**linux/arch/arm64/boot/dts/apple**の*そのカーネル*で生成されたものを使用する。そうでないとUSBポートが動作するか不明
+* **注意** m1n1 の dtb: `build/dtb/t8103-j274.dtb` をUSBにより良く対応する [Asahi dart/dev kernel](https://github.com/AsahiLinux/linux/tree/dart/dev) (訳注:リンク切れ)などの別の Linux カーネルで『使用しない』。この場合**linux/arch/arm64/boot/dts/apple**の*そのカーネル*で生成されたものを使用。そうでないとUSBポートが動作しないだろう
 
 ```
 cp .../linux/arch/arm64/boot/dts/apple/t8103-j274.dtb t8103-j274.dtb
 ```
+
+### キーボード＋nvmeの動作
+* [rev a2281d64fdbc](https://github.com/amworsley/AsahiLinux/tree/asahi-kbd)のスナップショットと
+[これ](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/config-keyboard+nvme)のような設定
 
 ## USBケーブルを挿したままの起動
   * m1n1/linux は USB の低レベル PHY のセットアップをまだ行っていないので、Mac を起動する**前**に USB ケーブル/ハブ/アダプタを接続。 
@@ -422,110 +429,7 @@ Still running 21
 
 </details>
 
-# Linux USBキーボード
-* [Asahi dart/dev kernel](https://github.com/AsahiLinux/linux/tree/dart/dev)を USB3 XHCD, DWC3, DART などで起動
- * この [Linux config file for M1 MacBook Air with USB](https://github.com/amworsley/asahi-wiki/blob/main/images/config-jannau-iso9660-noR.gz) をベースに使用可能 (ガジェットモードは無効)
-* /bin/shを実行するためにinitrdを修正（/initを編集）
-* ``python3.9 proxyclient/tools/linux.py -b 'earlycon console=tty0 console=tty0 debug' Image-dwc3.gz t8103-j274.dtb initrd-be2.gz`` 経由で直接起動させる
-  * Image-dwc3.gzはAsahi dart/devのカーネル、そのカーネルとともにビルドされたt8103.j274.dtbは**linux/arch/arm64/boot/dts/apple/t8103-j274.dtb**、initrd-be2.gzはセットアップ後に**/bin/sh**を実行するの修正済みdebian Bullseye initrd
-* それからType-CからType-Aへのアダプタを使って、普通の古いUSBのDellキーボードを接続し、実行中の/bin/shにコマンドを入力
-
-![外部USBキーボード経由で入力するM1 macbook上でLinuxを実行](https://github.com/amworsley/asahi-wiki/blob/main/images/linuxOnM1.png)
-
-## USBドライブをrootに
-* [Alyssa's tomshardware article](https://www.tomshardware.com/news/apple-m1-debian-linux) から着想
-* [debian rootfs](https://www.debian.org/releases/stretch/arm64/apds03.html.en) に従って **arm64** ルートファイルシステムを作成
-* 注意: 以下は debian システム上で root として実行:
-
-```
-mkdir debinst-buster
-debootstrap --arch arm64 --foreign buster debinst-buster http://ftp.au.debian.org/debian/
-cp /usr/bin/qemu-arch64-static debinst-buster/usr/bin
-LANG=C.UTF-8 chroot debinst-buster qemu-arch64-static /bin/bash
-```
-
-* chroot下で以下の設定を実行:
-
-```
-/debootstrap/debootstrap -second-stage
-```
-
-* aptで使いたいその他のパッケージをインストール
-
-```
-apt install file screenfetch procps openssh-server
-
-```
-* root アクセスを許可するように sshd を設定し、パスワードを必要なものに設定
-
-```
-# PermitRootLogin yesを追加
-vi /etc/ssh/sshd_config
-# rootのパスワードを設定
-passwd
-```
-* USBデバイス上にext4パーティションを作成(以下の例では/dev/sdb)
-
-```
-fdisk /dev/sdb
-# n => 新しいパーティション
-# w => 書き出し
-```
-
-* ext4 ファイルシステムをフォーマット 『mkfs.ext4 /dev/sdb1』
-* 新しい rootfs をその上にインストール (rootfs をそのパーティション に作成してもよかったかも :-)
-
-```
-mount /dev/sdb1 /mnt/img
-cp -a debinst-buster/. /mnt/img
-umount /mnt/img
-```
-* USBドライブ(/dev/sda1になっているはず)を接続した状態でLinuxを起動。私は2番目のポートにシンプルなUSBハブを使用し、USBキーボードとUSBドライブを接続してからMacの電源を入れた
-
-```
-python3.9 proxyclient/tools/linux.py -b 'earlycon console=tty0 console=tty0 debug net.ifnames=0 rw root=/dev/sda1 rootdelay=5 rootfstype=ext4' image-dart-dev.gz t8103-j274-dart-dev.dtb
-```
-* **Image-dart-dev.gz** - 上記の Asahi linux の dart/dev ブランチ
-* **t8103-j274-dart-dev.dtb** - 上記 Linux の dtb 
-* initrd は通さない
-
-## nvme + usb
-* **とてもhacky** なのでコードが変更される可能性あり
-* **注意**: 何回かブートした後USBドライブが破損したが、JBD2: recovery failed_と表示され壊れているにもかかわらずsda1が利用可能と表示されたために非常に混乱
-* **また** 別のコンピュータでfsckしてドライブをマウントしても破損したままでファイルがなくなり**起動できない**
-* パーティションを消去し、上記のように再度作成すると、同じカーネル/dtbで正常に起動
-* 2つのブランチをマージして、例えば [transitory snapshot tree](https://github.com/amworsley/AsahiLinux/tree/nvme-dart) を上記のようにコンパイル
-* 注意: dev/dart (rev 6756bb246de5) はブート時に信頼できる USB rootfs を破壊 (通常迅速であれば最初のログインは可能 :-)
-* クラッシュを避けるためには (現時点では) 手動で ans(nvme co processor clocks?) を起動する必要あり
-
-```
-echo 'pmgr_adt_clocks_enable("/arm-io/ans") ' | python3.9 proxyclient/tools/shell.py
-```
-
-* 次に上記のように arm64 rootfs を持つ USB ドライブパーティションから起動するためにカーネルパラメータを渡す
-
-```
-python3.9 proxyclient/tools/linux.py -b 'earlycon console=tty0 console=tty0 debug net.ifnames=0 rw root=/dev/sda1 rootdelay=5 rootfstype=ext4' Image-nvme-dart.gz t8103-j274-nvme-dart.dtb
-```
-
-![cli show fdisk -l with nvme partitions](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/nvme-boot.jpg)
-* **この方法は非常に不安定で、貴重な nvme/MacOS はおろか、USB ドライブも壊す可能性があることに注意**
-* HV下で動作させるためにはカーネルパラメータをコンフィグにコンパイルする必要があり
-
-```
-CONFIG_CMDLINE="earlycon console=tty0 console=tty0 debug net.ifnames=0 rw root=/dev/sda1 rootdelay=5 rootfstype=ext4"
-```
-
-* 1つ目のUSBポートを無効にしたデバイスを使用する必要があり（HVには必要） - 上記のlinuxイメージより **t8103-j274-no-usb0-nvme-dart.dtb** 
-
-* machoなペイロードを上記のように組み立て
-
-```
-cat build/m1n1.macho Image-dart-dev-nvme-2.gz t8103-j274-no-usb0-nvme-dart.dtb > m1n1-payload-nvme-dart.macho
-```
-
-* 実行
-
-```
-python3.9 proxyclient/tools/run_guest.py -S m1n1-payload-nvme-dart.macho
-```
+# rootファイルシステムオプション
+ * [initrd + USBキーボード](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:USBKeyboard)
+ * [USBドライブブート](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:USB-drive)
+ * [USBドライブをNVMEパーティションに](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:NVME)

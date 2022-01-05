@@ -27,7 +27,7 @@ sudo cp /usr/bin/qemu-aarch64-static debinst/usr/bin
   * その間に望む他のパッケージもインストール： `apt install file screenfetch procps`
   * ssh の場合 ssh サーバをインストール `apt install openssh-server`
   * ssh によるルートログインを許可 `vi /etc/ssh/sshd_config` で `PermitRootLogin yes` を設定
-  * 最も重要なのはrootのパスワード `passwd` を設定すること
+  * 最も重要なのはrootのパスワードを設定すること `passwd` 
 
 ### rootfsをUSBドライブにインストール
   * USBドライブを接続し、fdiskでパーティションを作成（ドライブは/dev/sdbと仮定） `sudo fdisk /dev/sdb`

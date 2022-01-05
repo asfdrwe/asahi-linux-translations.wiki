@@ -12,7 +12,7 @@
   * **disk0s2 = disk3**: 『コンテナ』 - macOSインストール
     * **disk3s1**: 『System』 - OS (root filesystem、封印(seal)されている)
     * **disk3s2**: 『Preboot』 - iBoot2 (OSローダー)、iBootにロードされたファームウェア、Darwinのカーネルキャッシュ、ファームウェア、DeviceTree、その他preboot用情報
-    * **disk3s3**: 『Recovery』 - RecoveryOSのペア(訳注:paired RecoveryOS): iBoot2、 ファームウェア、 Darwinのカーネルキャッシュ、ラムディスクイメージ
+    * **disk3s3**: 『Recovery』 - ペアのRecoveryOS: iBoot2、 ファームウェア、 Darwinのカーネルキャッシュ、ラムディスクイメージ
     * **disk3s4**: 『Update』 - macOSアップデート用の一時ストレージとログ
     * **disk3s5**: 『Data』 - ユーザーデータ（root filesystem、統合）。このボリュームのUUIDはOSインストールのアイデンティティを定義
     * **disk3s6**: 『VM』 - スワップパーティション(必要時)

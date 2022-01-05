@@ -1,7 +1,5 @@
 2021/12/28時点の[SW:Linux:NVME](https://github.com/AsahiLinux/docs/wiki/SW:Linux:NVME)の翻訳
 
-訳者は以下の内容を検証していません。トラブルが生じた場合は自己責任でお願いします。
-
 訳注: debian文書へのリンクは日本語文書へのリンクに変更
 
 ---

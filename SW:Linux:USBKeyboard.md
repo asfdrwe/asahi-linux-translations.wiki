@@ -1,4 +1,4 @@
-2021/12/21時点の[SW:Linux:USBKeyboard](https://github.com/AsahiLinux/docs/wiki/SW:Linux:USBKeyboard)の翻訳
+2021/12/28時点の[SW:Linux:USBKeyboard](https://github.com/AsahiLinux/docs/wiki/SW:Linux:USBKeyboard)の翻訳
 
 ---
 # Linux USBキーボード

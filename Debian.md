@@ -142,7 +142,7 @@ umount /mnt
 
       curl -sL tg.st/u/fwx.sh | sh
 
-* [U-Boot Wiki Entry](https://github.com/AsahiLinux/docs/wiki/U-Boot) に従ってスペースを確保し、
+* [U-Boot Wiki項目](https://github.com/asfdrwe/asahi-linux-translations/wiki/U-Boot) に従ってスペースを確保し、
 asahiインストーラーで 12.1スタブパーティションをセットアップし、u-boot をインストール
 
 * NVMe上にEFIバイナリがありUSBメモリから起動したい場合は、countdown上でなにかキーを押してu-bootを中断し、

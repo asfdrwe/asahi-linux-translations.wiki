@@ -1,5 +1,8 @@
 2022/2/5時点の[SW:m1n1](https://github.com/AsahiLinux/docs/wiki/SW%3Am1n1)の翻訳
 
+訳注(2022/2/10):　このページはmacOS 12.1以降でのm1n1の変更に追従していないと思います。
+[m1n1の文書](https://github.com/AsahiLinux/m1n1/blob/main/README.md)を参照してください。
+
 ---
 # m1n1 - M1用デバッグブートローダ
 * [m1n1 github page](https://github.com/AsahiLinux/m1n1)を参照

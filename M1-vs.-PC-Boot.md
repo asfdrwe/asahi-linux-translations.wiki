@@ -1,4 +1,4 @@
-2021/12/31時点の[M1-vs.-PC-Boot](https://github.com/AsahiLinux/docs/wiki/M1-vs.-PC-Boot)の翻訳
+2021/12/30時点の[M1-vs.-PC-Boot](https://github.com/AsahiLinux/docs/wiki/M1-vs.-PC-Boot)の翻訳
 
 ---
 M1マシンでは通常のPCや古いIntel Macの起動方法とは全く異なる起動プロセスを採用しています。しかし変なのには理屈があるのです。この文書ではApple Siliconマシンでどのように動作するかをより良くイメージするための考え方を紹介します。

@@ -1,4 +1,4 @@
-2021/6/21時点の[SW:m1n1](https://github.com/AsahiLinux/docs/wiki/SW%3Am1n1)の翻訳
+2022/2/5時点の[SW:m1n1](https://github.com/AsahiLinux/docs/wiki/SW%3Am1n1)の翻訳
 
 ---
 # m1n1 - M1用デバッグブートローダ
@@ -7,8 +7,8 @@
 * ビルド:
 
 ```
-git submodule init
-git submodule update
+git clone --recursive https://github.com/AsahiLinux/m1n1.git
+cd m1n1
 make
 ```
   * **m1n1.macho** という .macho 形式の MacOS バイナリを生成

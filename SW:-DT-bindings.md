@@ -1,13 +1,15 @@
-2021/12/10時点の[SW: DT bindings](https://github.com/AsahiLinux/docs/wiki/SW%3A-DT-bindings)の翻訳
+2022/1/9時点の[SW: DT bindings](https://github.com/AsahiLinux/docs/wiki/SW%3A-DT-bindings)の翻訳
 
 ---
 ### PMGR
+- 'apple,t6000-pmgr'
 - 'apple,T8103-PMG'
 - 'aple,pmgr'
 
 marcan氏から提出された提案
 
 ### PMGRノード
+- 'apple,t6000-pmgr-pwrstate'
 - 'apple,t8103-pmgr-pwrstate'
 - 'apple,pmgr-pwrstate'
 
@@ -17,18 +19,34 @@ marcan氏から提出された提案
 - 'apple,t8103-spmi'
 - 'apple,spmi'
 
-OpenBSDで使用。まだ upstrean には提出されていません。## SPMI PMU
-- アップル,セラ-pmu'
+OpenBSDで使用。上流にはまだ未提出です。
 
-OpenBSD で使用され、アップストリームにはまだ提出されていません。
+## SPMI PMU
+- 'apple,sera-pmu'
+
+OpenBSD で使用。上流にはまだ未提出です。
 
 ### SPI
-- 'アップル,T8103-SPI'
-- 'アップル,スピ'
+- 'apple,t6000-spi'
+- 'apple,t8103-spi'
+- 'apple,spi'
 
-OpenBSD で使用され、上流にはまだ提出されていません。
+OpenBSD で使用。上流にはまだ未提出です。
 
 ### SPI キーボード/タッチパッド
-- 'アップル,キーボード'
+- 'apple,spi-hid-transport'
 
-OpenBSD で使用されていますが、おそらく 'apple,spi-hid-transport' のようなものに変更されるべきでしょう。
+上流にはまだ未提出です。
+
+### SMC
+- 'apple,t8103-smc'
+- 'apple,smc'
+
+まもなくOpenBSDで使用される予定。上流にはまだ未提出です。
+
+### NVME
+- 'apple,t6000-nvme-ans2'
+- 'apple,t8103-nvme-ans2'
+- 'apple,nvme-ans2'
+
+上流にはまだ未提出です。

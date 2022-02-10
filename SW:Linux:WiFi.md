@@ -1,4 +1,4 @@
-2022/1/15時点の[SW:Linux:WiFi](https://github.com/AsahiLinux/docs/wiki/SW:Linux:WiFi)の翻訳
+2022/1/16時点の[SW:Linux:WiFi](https://github.com/AsahiLinux/docs/wiki/SW:Linux:WiFi)の翻訳
 
 ---
 # WiFi対応

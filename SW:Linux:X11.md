@@ -1,25 +1,18 @@
 2021/1/16時点の[SW:Linux:X11](https://github.com/AsahiLinux/docs/wiki/SW:Linux:X11)の翻訳
 
-まだDeepLの結果を貼っただけ
+英語版debianのサイトへのリンクは対応する日本語版debianのサイトへのリンクに変更
 
 ---
 # X11の実行
- * カーネルを次のようにビルドすると、非加速型の X11 を実行できます。
-CONFIG_DRM_FBDEV_EMULATION=y` です。
- * そのカーネルを起動した後、関連する xserver fbdev をインストールします (debian の場合)。
-`sudo apt install xserver-xorg-video-fbdev` をインストールします。
- * その後、Xを起動してみてください。
-`startx`
- * もし問題があれば、Xserverのログからエラーメッセージを探します。
-`less /var/log/Xorg.0.log`.
- * X が起動したと仮定すると、ウィンドウマネージャを設定する必要があります。
- * 私は非常に軽いキーボードベースのfluxboxをインストールしました。
-ラップトインストールフラックスボックス`
- * シンプルなグラフィカルなログイン画面を得るために
-`apt install xdm`
- * Xターミナル **konsole** をインストールしました。
-`apt install konsole`
- * ウェブブラウザは、Chromeが特別なカーネルページングサポートを必要とするため、Firefoxをインストールしてください（現時点では利用できません）
-`sudo apt install firefox-esr`.
+ * カーネルを次のオプションでビルドするとアクセラレーションなしのX11が実行可能 `CONFIG_DRM_FBDEV_EMULATION=y`
+ * そのカーネルを起動した後、関連する xserver fbdev をインストール (debian の場合) `sudo apt install xserver-xorg-video-fbdev`
+ * その後Xを起動することが可能 `startx`
+ * もし問題があるならXサーバのログからエラーメッセージを検索 `less /var/log/Xorg.0.log`
+ * X が起動したとすると、ウィンドウマネージャを設定する必要あり。ディストリビューションごとに設定。このdebianの場合は
+[GUIシステム](https://www.debian.org/doc/manuals/debian-reference/ch07.ja.html) 参照
+ * 私は非常に軽量なキーボードベースのfluxboxをインストール `apt install fluxbox`
+ * シンプルなグラフィカルなログイン画面を使う場合 `apt install xdm`
+ * Xターミナル **konsole** をインストール `apt install konsole`
+ * ウェブブラウザはChromeが特別なカーネルページング対応を必要とするため（現時点では利用不可）、Firefoxをインストール `sudo apt install firefox-esr`
 
 (![Macbook Air 2020で動くX11](https://raw.githubusercontent.com/amworsley/asahi-wiki/main/images/mba-xorg-fbdev.png))

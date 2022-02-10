@@ -1,4 +1,4 @@
-2022/1/3時点の[SW:Boot](https://github.com/AsahiLinux/docs/wiki/SW%3ABoot)の翻訳
+2022/1/18時点の[SW:Boot](https://github.com/AsahiLinux/docs/wiki/SW%3ABoot)の翻訳
 
 ---
 Apple Siliconデバイスは現在のiOSデバイスと非常によく似たブートフローをたどるようです。

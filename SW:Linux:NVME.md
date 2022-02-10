@@ -1,4 +1,4 @@
-2021/12/28時点の[SW:Linux:NVME](https://github.com/AsahiLinux/docs/wiki/SW:Linux:NVME)の翻訳
+2022/1/15時点の[SW:Linux:NVME](https://github.com/AsahiLinux/docs/wiki/SW:Linux:NVME)の翻訳
 
 訳注: debian文書へのリンクは日本語文書へのリンクに変更
 
@@ -54,7 +54,7 @@ python3 proxyclient/tools/linux.py -b 'earlycon console=tty0  console=tty0 debug
 ### nvmeにrootfsをインストール
  * MacOS上で[Glanzmann氏のノート](https://tg.st/u/asahi.txt)に従って空き領域を確保する必要あり
  * これはあくまで例で実際の数値は異なる場合があるので十分注意
- * 空き領域を作成 - 最後の数字はmacosが占有する領域 `iskutil apfs resizeContainer disk0s2 200GB`
+ * 空き領域を作成 - 最後の数字はmacosが占有する領域 `diskutil apfs resizeContainer disk0s2 200GB`
  * パーティションをリストアップし空き領域がどこにあるか確認 `diskutil list`
  * NVME に Linux rootfs 用の FAT32 パーティションを空き領域から割り当て
  * **注意** パーティションは空き領域の**前**に指定する必要あり `diskutil addPartition disk0s3 FAT32 LB 42.6GB`

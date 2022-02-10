@@ -1,4 +1,4 @@
-2021/12/15時点の[HW:SMC](https://github.com/AsahiLinux/docs/wiki/HW:SMC)の翻訳
+2022/1/18時点の[HW:SMC](https://github.com/AsahiLinux/docs/wiki/HW:SMC)の翻訳
 
 ---
 SMCは、温度センサー、電圧/電力計、バッテリーの状態、ファンの状態、LCDバックライトや蓋スイッチなどへのアクセスを制御するハードウェアです。
@@ -37,8 +37,13 @@ https://github.com/corellium/linux-m1/blob/master/drivers/hwmon/apple-m1-smc.c �
 使われていません。
 
 これらの意味するところをいくつか推測してみます。
-* `T???`: センチグレード/摂氏単位の温度値でfloat。その数は多い。クエスチョンマークはその場所を示していると思われる
+* `T???`: 摂氏単位の温度値でfloat。その数は多い。クエスチョンマークはその場所を示していると思われる
 (そしておそらくより意味のある読み方をするために平均化されているかどうかも示している?)
+* `TB0T`: 電池温度
+* `TCHP`: 充電器温度 (充電時にわずかに上昇)
+* `TW0P`: 無線機温度 (無線をオンにするとわずかに上昇)
+* `Ts0P`: パームレスト温度
+* `Ts1P`: パームレスト温度
 * `V???`: 電圧。おそらくボルト単位
 * `gP??`: 『GPIO』ピン。実際には出力のみで、ピンのレベルを非破壊で読み取ることができないバグがあるようですが、
 最初に読み取られるピンの場合はうまくいく
@@ -51,7 +56,7 @@ https://github.com/corellium/linux-m1/blob/master/drivers/hwmon/apple-m1-smc.c �
 * `D1is`: 接続されている充電器のシリアル番号
 * `D2??`：`D1??`を参照。
 * `P???`: 電力計、単位はおそらくワット
-* `PSTR`: おそらくシステム全体の消費電力
+* `PSTR`: システム全体の消費電力(W)
 * `SBA?`: システムのバッテリー情報
 * `SBA1`: 電池セル1の電圧 (mV)
 * `SBA2`: バッテリーセル3の電圧 (mV)
@@ -62,11 +67,11 @@ https://github.com/corellium/linux-m1/blob/master/drivers/hwmon/apple-m1-smc.c �
 * `RPlt`: プラットフォーム名、例えば『J293』
 * `a???`: 電力に関連する非常に揮発性の高い測定値であり、おそらくデバイスの様々な部分に流れる電流を測定
 * `F???`: ファン情報。https://github.com/torvalds/linux/blob/master/drivers/hwmon/applesmc.c を参照
-* `CL??`: SMCが起動してから(おそらく)ナノ秒単位で測定された様々な時間
+* `CL??`: 製造/RTCリセットから(おそらく)マイクロ秒単位で測定された様々な時間
 * `CLKU`: 継続的に更新される現在時刻
-* `CLBT`: ブートタイム
-* `CLSP`: おそらくシステムが最後にスリープした時間
-* `CLWK`: おそらく最後にシステムが起動した時間。
+* `CLBT`: SMCブートタイム（つまりAC電源供給時)
+* `CLSP`: おそらくSMCが最後にスリープした時間
+* `CLWK`: おそらく最後にSMCが起動した時間
 * `MSLD`: 蓋のスイッチ、1 は閉、0 は開を表す
 * `bHLD`: 現在押されている電源ボタン
 * `MBSe`: 最後に読み込んでから押された電源ボタン、読むとクリア
@@ -76,6 +81,11 @@ https://github.com/corellium/linux-m1/blob/master/drivers/hwmon/apple-m1-smc.c �
 * `B0DC`: 電池設計容量 (mAh)
 * `B0FC`: バッテリーフル容量 (mAh)
 * `B0RM`: 電池残量 (mAh) (`SBAR` と同じだがバイトオーダーが逆の`ui16`)
+* `B0TE`: 電池が空になるまでの時間(分)
+* `B0TF`: 電池が満充電になるまでの時間(分)
+* `ID0R`: 入力電流(A)
+* `VD0R`: 入力電圧(V)
+* `PDTR`: 入力電力(W)
 
 ### Quirks
 

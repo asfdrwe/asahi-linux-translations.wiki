@@ -35,4 +35,4 @@
 * [[SW:NVRAM]]
 * [[SW:Storage]]
 * [[SW:-DT-bindings]]
-* [[テザリングなしのm1n1]]
+* [[テザーなしのm1n1]]

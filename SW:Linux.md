@@ -1,4 +1,4 @@
-2021/12/28時点の[SW:Linux](https://github.com/AsahiLinux/docs/wiki/SW:Linux)の翻訳
+2022/1/15時点の[SW:Linux](https://github.com/AsahiLinux/docs/wiki/SW:Linux)の翻訳
 
 ---
 # Linuxのビルド
@@ -433,3 +433,11 @@ Still running 21
  * [initrd + USBキーボード](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:USBKeyboard)
  * [USBドライブブート](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:USB-drive)
  * [USBドライブをNVMEパーティションに](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:NVME)
+
+# その他の機能
+ * [WiFi対応](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:WiFi)
+ * [X11対応](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:Linux:X11)
+
+# 欠けているもの
+ * サウンド
+ * 電源管理 - 蓋を『閉めないで』

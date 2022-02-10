@@ -1,4 +1,4 @@
-2021/1/13時点の[HW:Debug USB](https://github.com/AsahiLinux/docs/wiki/HW%3ADebug-USB)の翻訳
+2022/1/13時点の[HW:Debug USB](https://github.com/AsahiLinux/docs/wiki/HW%3ADebug-USB)の翻訳
 
 ---
 これは内蔵デバッグ用のUSBインターフェイスのようです。

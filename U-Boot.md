@@ -79,7 +79,7 @@ cat m1n1/build/m1n1.bin `find linux/arch/arm64/boot/dts/apple/ -name \*.dtb` u-b
 ```
 
 # バイナリ
-FIXME; これはmarcanがホストするかインストーラーに含むようにすべき。
+FIXME; これはmarcan氏がホストするかインストーラーに含むようにすべき。
 
 Thomas Glanzmann氏がビルドしたビルド済み版はこちらからダウンロードできます。
 

@@ -2,7 +2,7 @@
 
 ---
 U-Bootとm1n1とDeviceTreeの組み合わせることにより内蔵NVMeドライブ上やUSBメモリ上のvfat espバーティションに
-置かれているgrubや他のefiブートローダーをロードできます。GrubはさらにLinuxカーネルとinitirdをロードして
+置かれているgrubや他のefiブートローダーをロードできます。grubはさらにLinuxカーネルとinitirdをロードして
 Linuxを起動することができます。U-BootはまたWifi pcieデバイスを有効にします。U-Bootは**EFI/BOOT/BOOTAA64.EFI**を
 ロードしようとします。grubや他のブートローダがそこに存在することを確認してください。
 

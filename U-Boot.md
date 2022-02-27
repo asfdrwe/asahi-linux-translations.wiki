@@ -37,7 +37,7 @@ curl -L https://mrcn.st/alxsh | sh
 ```
 
 システムがシャットダウンしLEDが消灯するのを待ちます。その後さらに5秒待ちます。次に電源ボタンを15秒間押して
-*離さない*ようにしてください。bootk pickerで、『Options』を選択し、『Utilities』 > 『Terminal』を
+*離さない*ようにしてください。boot pickerで、『Options』を選択し、『Utilities』 > 『Terminal』を
 選択します。このTerminalで実行します。電源ボタンを押したまま固まった場合は、電源ボタンが切れるまで
 押してシステムの電源を切り、この段落の最初から始めてください。
 

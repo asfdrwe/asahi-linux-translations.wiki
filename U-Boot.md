@@ -1,10 +1,14 @@
-2022/2/9時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
+2022/2/11時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
+
+訳者はこのページの内容を検証していません。このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 
 ---
 U-Bootとm1n1とDeviceTreeの組み合わせることにより内蔵NVMeドライブ上やUSBメモリ上のvfat espバーティションに
 置かれているgrubや他のefiブートローダーをロードできます。grubはさらにLinuxカーネルとinitirdをロードして
-Linuxを起動することができます。U-BootはまたWifi pcieデバイスを有効にします。U-Bootは**EFI/BOOT/BOOTAA64.EFI**を
-ロードしようとします。grubや他のブートローダがそこに存在することを確認してください。
+Linuxを起動することができます。U-Bootは**EFI/BOOT/BOOTAA64.EFI**をロードしようとします。grubや他のブートローダが
+そこに存在することを確認してください。
+
+[U-Bootインストール動画](https://tg.st/u/asahi-installer-u-boot.mp4)
 
 # トリップワイヤ
 
@@ -59,7 +63,7 @@ diskutil list
 diskutil addPartition <identifier before free space> %Linux% %noformat% <size>
 ```
 
-# 構築
+# ビルド
 ブートオブジェクトを取得するために、m1n1とu-bootをビルドしてこの2つとカーネルからのDeviceTreeを結合
 する必要があります。m1n1はブートするモデルに適したDeviceTreeを自動的に選びます。
 
@@ -101,7 +105,14 @@ kmutil configure-boot -c u-boot.macho -v /Volumes/Linux
 kmutil configure-boot -c u-boot.bin --raw --entry-point 2048 --lowest-virtual-address 0 -v /Volumes/Linux
 ```
 
-# ディストリビューションの例: Debianの場合
+# Arch
+Image.gz を /boot　に移動させます。
+
+```
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+# Debian
 
 esp vfat パーティションは /boot/efi にマウントする必要があります。Xを自身のパーティションに置き換えてください。
 
@@ -153,4 +164,5 @@ run bootcmd_usb0
 boot
 reset
 poweroff
+ls nvme 0:4 /
 ```

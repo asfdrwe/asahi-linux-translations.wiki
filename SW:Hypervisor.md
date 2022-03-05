@@ -1,4 +1,4 @@
-2021/9/27時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2022/2/15時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 ---
 # m1n1ハイパーバイザーでのmacOSの実行
@@ -22,6 +22,12 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 -x $(kmutil inspect -V release --no-header | grep -v "SEPHiber" | awk '{print " -b "$1; }')
 ```
 `-B`は出力ファイルを示し、カーネルキャッシュはホームディレクトリの`dev.kc.macho`に書き込まれます。
+
+## セキュリティ機能を無効にしてmacOSボリュームを準備
+1. 1trに入り、ターミナルを起動
+2. boot policyでほとんどのセキュリティ機能を無効化。`bputil -nkcas`
+3. SIP を無効化 (bputilがリセットする): `csrutil disable`
+4. まだインストールしていない場合カスタムブートオブジェクトとしてm1n1をインストール
 
 ## m1n1 ハイパーバイザー下での開発用カーネルの起動
 
@@ -58,10 +64,6 @@ m1n1 ハイパーバイザー下でmacOS が起動
 ``img4tool -e -o kernel.macho out.im4p``
 7. これで上記と同様の方法でmacOSを実行可能(デバッグDWARFはなし)
 ```python3 proxyclient/tools/run_guest.py <PATH_TO_EXTRACTED_MACHO> -- "debug=0x14e serial=3 apcie=0xfffffffe -enable-kprintf-spam wdt=-1"```
-
-## 注意
- * ブート引数（```debug=0x14e```で始まる文字列）に```cpus=1```を入れると、macOSを1つのCPUに制限することが可能。
-```cpus=8```を入れるとmacOSがクラッシュすることが報告されているので、macOSを全コアで動作させたい場合は```cpus=```を指定しない。
 
 # 情報源
 kernelcache作成の情報源: https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html

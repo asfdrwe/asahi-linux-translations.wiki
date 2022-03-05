@@ -15,7 +15,7 @@ Mark Kettenis氏が作業中ですが、はじめに他のパッチをu-bootに�
 もし、ビルド済み成果物を使いたくないならば、[Glanzmanns m1-debian script repository](https://git.zerfleddert.de/cgi-bin/gitweb.cgi/m1-debian) に
 ある bootstrap.sh スクリプトを使って、自分でビルドすることができます。
 
-#まもなくリリースされるAsahiインストーラー
+# まもなくリリースされるAsahiインストーラー
 [撮影動画](https://tg.st/u/debian_asahi_installer.mp4)
 
 * [U-Boot Wiki項目](https://github.com/asfdrwe/asahi-linux-translations/wiki/U-Boot)に従ってスペースを確保

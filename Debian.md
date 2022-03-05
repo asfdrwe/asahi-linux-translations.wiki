@@ -1,4 +1,6 @@
-2022/2/9時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+2022/3/5時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+
+訳者はこのページの内容を検証していません。このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 
 ---
 このページでは3つの異なる方法でDebianをインストールする方法を説明します。
@@ -12,6 +14,40 @@ Mark Kettenis氏が作業中ですが、はじめに他のパッチをu-bootに�
 # 成果物
 もし、ビルド済み成果物を使いたくないならば、[Glanzmanns m1-debian script repository](https://git.zerfleddert.de/cgi-bin/gitweb.cgi/m1-debian) に
 ある bootstrap.sh スクリプトを使って、自分でビルドすることができます。
+
+#まもなくリリースされるAsahiインストーラー
+[撮影動画](https://tg.st/u/debian_asahi_installer.mp4)
+
+* [U-Boot Wiki項目](https://github.com/asfdrwe/asahi-linux-translations/wiki/U-Boot)に従ってスペースを確保
+
+* asahiインストーラを実行し、Debianを選択 (2):
+
+```
+curl -sL tg.st/u/bootstrap.sh | sh
+```
+
+boot pickerでDebianを選択しRestartをクリックします。
+
+システムの電源が切れた後、電源ボタンをオプションホイールのアイコンが表示されるまで押し続け、その後離して Debian Linux を選択します。
+プロンプトが表示されたら、macos のユーザ名とパスワードを入力してください。
+
+その後、Debian bookworm (テスト)があります。パスワード無しでユーザ名rootでログインできます。無線LANは動作するはずですが、無線LANの
+認証情報用に /etc/wpa/wpa_supplicant.conf を編集する必要があります。もし、イーサネットカードを使ったシステムを使っているなら、
+/etc/network/interfaces を編集する必要があります。インターフェースの名前を見つけるには
+
+```
+ip link show
+```
+
+とします。
+
+システムのホスト名は存在しています。これを変更するには、/etc/hostsと/etc/hostnameを編集する必要があります。また、rootのパスワードも設定します。
+
+```
+passwd
+pwconv
+```
+
 
 # Debian インストーラー
 [撮影動画](https://tg.st/u/m1-d-i.mp4)
@@ -82,8 +118,8 @@ wpa_supplicant -i <interface> -c /etc/wpa.conf
     * 256MのEFIシステムパーティションを1つ作成。512Mと1Gのパーティションはクラスタサイズが間違っているというエラーで失敗する
     * root 用に別のパーティションを作成
 
-* grubが失敗したというエラーが出るなら、**Fn + Option + F3**で第3コンソールに切り替え、**return**でコンソールをアクティブにして、
-以下のコマンドを実行
+* grubが失敗したというエラーが出るなら、**Fn + Option + F2**で第3コンソールに切り替え、コンソールがアクティベートされアクティブに
+なるまで**return**を押し、以下のコマンドを実行
 
 ```
 # Switch into the system that is being installed

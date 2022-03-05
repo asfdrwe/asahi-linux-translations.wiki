@@ -1,4 +1,4 @@
-2022/2/9時点の[DesktopKernel](https://github.com/AsahiLinux/docs/wiki/DesktopKernel)の翻訳
+2022/3/1時点の[DesktopKernel](https://github.com/AsahiLinux/docs/wiki/DesktopKernel)の翻訳
 
 ---
 このページでは、最新の機能を備えたデスクトップカーネルを構築する方法を説明します。また、ASAHI のすべての
@@ -10,15 +10,18 @@
 # Install Build Dependencies
 sudo apt install -y gcc-aarch64-linux-gnu device-tree-compiler
 
-git clone --depth 1 https://github.com/AsahiLinux/linux -b smc/work
+if [ "`uname -m`" != 'aarch64' ]; then
+        export ARCH=arm64
+        export CROSS_COMPILE=aarch64-linux-gnu-
+fi
+test -d linux || git clone --depth 1 https://github.com/AsahiLinux/linux
 cd linux
-curl -s https://tg.st/u/9ce9060dea91951a330feeeda3ad636bc88c642c.patch | git am -
-curl -s https://tg.st/u/5nly | git am -
-curl -s https://tg.st/u/0wM8 | git am -
-curl -s https://tg.st/u/m1-config-smc-2022-02-06 > .config
-
-make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
-make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j64 Image.gz modules dtbs
+curl -s https://tg.st/u/0001-4k-iommu-patch.patch | git am -
+curl -s https://tg.st/u/DXyl.patch | git am -
+curl -s https://tg.st/u/0001-apple-mca-correct-prinkts.patch | git am -
+curl -s https://tg.st/u/config-2022-02-19 > .config
+make olddefconfig
+make -j $(( 2* `nproc`)) V=0 Image.gz modules dtbs
 ```
 
 debian パッケージをビルドする場合
@@ -66,6 +69,19 @@ CONFIG_USB_DWC3_PCI=y
 CONFIG_NLMON=m
 CONFIG_CFG80211_WEXT=y
 CONFIG_MMC_SDHCI_PCI=y
+CONFIG_ARM_APPLE_SOC_CPUFREQ=y
+CONFIG_RTC_DRV_MACSMC=y
+CONFIG_NVMEM_SPMI_MFD=y
+CONFIG_MFD_APPLE_SPMI_PMU=y
+CONFIG_SPMI_APPLE=y
+CONFIG_POWER_RESET_MACSMC=y
+CONFIG_SND_SOC_APPLE_SILICON=y
+CONFIG_GPIO_MACSMC=y
+CONFIG_CHARGER_MACSMC=y
+CONFIG_APPLE_PLATFORMS=y
+CONFIG_APPLE_SMC=y
+CONFIG_APPLE_SMC_RTKIT=y
+CONFIG_DRM=y
 ```
 
 以下のカーネルオプションは無効にしてください。そうしないと、正しいファームウェアのロードにタイムアウトが発生して永遠に時間がかかります。

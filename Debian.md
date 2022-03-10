@@ -1,4 +1,4 @@
-2022/3/5時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+2022/3/10時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
 
 ---
 このページでは3つの異なる方法でDebianをインストールする方法を説明します。
@@ -16,36 +16,76 @@ Mark Kettenis氏が作業中ですが、はじめに他のパッチをu-bootに�
 # まもなくリリースされるAsahiインストーラー
 [撮影動画](https://tg.st/u/debian_asahi_installer.mp4)
 
-* [U-Boot Wiki項目](https://github.com/asfdrwe/asahi-linux-translations/wiki/U-Boot)に従ってスペースを確保
+* Macの電源を切る。wheel chainと下にOptionsが表示されるまで電源ボタンを長押しする。約２０秒
 
-* asahiインストーラを実行し、Debianを選択 (2):
+* boot pickerでOptionsを選択。読み込み後Utilities→TerminalでTerminalを開く
+
+* スペースを作成。最後の数字はmacosが専有するスペース。最低でも70GB確保することを推奨。
+100GBはmacosに残しておくことを推奨。
+
+```
+diskutil apfs resizeContainer disk0s2 200GB
+```
+
+* asahiインストーラを起動しDebian(2)を選択
 
 ```
 curl -sL tg.st/u/bootstrap.sh | sh
 ```
 
-boot pickerでDebianを選択しRestartをクリックします。
+* インストーラに従いDebianをインストール
 
-システムの電源が切れた後、電源ボタンをオプションホイールのアイコンが表示されるまで押し続け、その後離して Debian Linux を選択します。
-プロンプトが表示されたら、macos のユーザ名とパスワードを入力してください。
-
-その後、Debian bookworm (テスト)があります。パスワード無しでユーザ名rootでログインできます。無線LANは動作するはずですが、無線LANの
-認証情報用に /etc/wpa/wpa_supplicant.conf を編集する必要があります。もし、イーサネットカードを使ったシステムを使っているなら、
-/etc/network/interfaces を編集する必要があります。インターフェースの名前を見つけるには
-
-```
-ip link show
-```
-
-とします。
-
-システムのホスト名は存在しています。これを変更するには、/etc/hostsと/etc/hostnameを編集する必要があります。また、rootのパスワードも設定します。
+* Debianが起動したらパスワードなしでrootとしてログインしrootのパスワードを設定
 
 ```
 passwd
 pwconv
 ```
 
+* /etc/wpa/wpa_supplicant.conf を編集してwifiを設定。インターフェイスを有効にし、ブート
+時に有効になるようにallow-hotplugの前の#を削除
+
+```
+vi /etc/wpa/wpa_supplicant.conf
+ifup wlp1s0f0
+vi /etc/network/interfaces
+```
+
+* 空スペースの最後を探してrootfsをリサイズしパーティションとそれからファイルシステムを拡張
+
+```
+parted /dev/nvme0n1
+print free
+reseizepartition 5 <end of free space>
+quit
+resize2fs /dev/nvme0n1p5
+```
+
+* grubが正しくインストールされているか確認するために再起動
+
+```
+reboot
+```
+
+* blackbox等のデスクトップ環境をインストール
+
+```
+apt-get install -y xinit blackbox xterm firefox-esr lightdm
+```
+
+* 非特権ユーザを自分で作成
+
+```
+useradd -m -c 'Firstname Lastname' -s /bin/bash <username>
+passwd <username>
+```
+
+* 追加としてsshdをインストール。rootとしてログインできないが非特権ユーザとしてはログインできる
+
+```
+apt update
+apt install -y openssh-server
+```
 
 # Debian インストーラー
 [撮影動画](https://tg.st/u/m1-d-i.mp4)

@@ -16,6 +16,7 @@
 * [[SW:Hypervisor]]
 * [[U-Boot]]
 * [[DesktopKernel]]
+* [[Debian]]
 
 
 ハードウェア文書:

@@ -1,6 +1,7 @@
 2022/3/10時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
 
 訳者はこのページの内容を検証していません。このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
+
 ---
 このページでは3つの異なる方法でDebianをインストールする方法を説明します。
 Debian インストーラー、livesystem、Diskdumpの 3つです。(訳注: Asahiインストーラーの説明もあるので4つです)

@@ -1,4 +1,4 @@
-2022/1/3時点の[SW:Storage](https://github.com/AsahiLinux/docs/wiki/SW%3AStorage)の翻訳
+2022/3/10時点の[SW:Storage](https://github.com/AsahiLinux/docs/wiki/SW%3AStorage)の翻訳
 
 ---
 # まとめ

@@ -4,7 +4,7 @@
 
 ---
 このページでは3つの異なる方法でDebianをインストールする方法を説明します。
-Debian インストーラー、livesystem、Diskdumpの 3つです。(訳注: Asahiインストーラーの説明もあるので4つです)
+Debian インストーラー、livesystem、Diskdumpの 3つです(訳注: 最初にAsahiインストーラーの説明が追加されたので4つです)。
 
 # トリップワイヤ
 すべてのシステムに対応しています。しかし、現時点ではMac MiniのUSB-Aポートはu-bootとgrubでは動作しません。

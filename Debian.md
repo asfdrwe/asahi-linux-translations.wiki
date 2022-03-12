@@ -18,12 +18,12 @@ Mark Kettenis氏が作業中ですが、はじめに他のパッチをu-bootに�
 # まもなくリリースされるAsahiインストーラー
 [撮影動画](https://tg.st/u/debian_asahi_installer.mp4)
 
-* Macの電源を切る。ホイールチェーンと下にオプションが表示されるまで電源ボタンを長押しする。約２０秒
+* Macの電源を切る。歯車と下にオプションが表示されるまで電源ボタンを長押しする:約２０秒
 
 * boot pickerでオプションを選択。読み込み後ユーティリティ→ターミナルでターミナルを開く
 
 * スペースを作成。最後の数字はmacosが専有するスペース。最低でも70GB確保することを推奨。
-100GBはmacosに残しておくことを推奨。
+100GBはmacosに残しておくことを推奨
 
 ```
 diskutil apfs resizeContainer disk0s2 200GB

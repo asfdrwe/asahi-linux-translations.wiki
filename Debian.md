@@ -1,4 +1,4 @@
-2022/3/10時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+2022/3/12時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 
@@ -136,19 +136,7 @@ boot
 **return** を押してコンソールを起動し、次のコマンドを実行してwifiを設定
 
 ```
-# change the ssid and psk
-nano /etc/wpa.conf
-rmmod brcmfmac
-rmmod brcmutil
-mount /dev/sda1 /mnt
-tar -C /lib/firmware/ -xf /mnt/linux-firmware.tar
-umount /mnt
-modprobe brcmfmac
-vim /etc/wpa.conf
-wpa_supplicant -i <interface> -c /etc/wpa.conf
-# If WPA supplicant does not associate, than run rerun the
-# rmmod, modprobe, and wpa_supplicant commands until it does.
-# I always had to. No idea why.
+./wifi.sh
 ```
 
 * wifiが関連付けられたら、**Fn + Option + F1**を押してプライマリーコンソールに戻る
@@ -162,28 +150,7 @@ wpa_supplicant -i <interface> -c /etc/wpa.conf
 なるまで**return**を押し、以下のコマンドを実行
 
 ```
-# Switch into the system that is being installed
-cd /target
-chroot . bin/bash
-# Install the kernel
-wget https://tg.st/u/k.deb
-dpkg -i k.deb
-# Fix grub
-# We deinstall grub-efi-arm64-signed- because it creates a file fbaa64.efi
-# which makes u-boot hang.
-apt-get install grub-efi grub-efi-arm64-signed-
-grub-install --target=arm64-efi --efi-directory=/boot/efi --removable
-update-grub
-# Set removable media to yes and nvram to no to make later grub updates work
-dpkg-reconfigure grub-efi-arm64
-
-# Install the wifi firmware if you have it on the USB stick
-mount /dev/sda1 /mnt
-tar -C /lib/firmware/ -xf /mnt/linux-firmware.tar
-umount /mnt
-# Leave the system that is being installed
-exit
-cd /
+./boot.sh
 ```
 
 * **Fn + Option + F1**を押してインストーラコンソールに戻り、エラーを除いてインストーラを継続。システムは
@@ -214,9 +181,28 @@ curl -sL https://tg.st/u/asahi-debian-live.tar | tar -C /mnt -xf -
 umount /mnt
 ```
 
+Macos上でusbメモリをフォーマットするために、ディスクユーティリティを開き、USBメモリ上で右クリックし(通常はリストの一番下の
+デバイス)、消去を選択。次のオプションに従う:
+
+```
+Name: LIVE
+Format: MS-DOS (FAT)
+Scheme: Master Boot Record
+```
+
+それからターミナルを開き、次のコマンドを実行:
+
+```
+sudo su -
+cd /Volumes/LIVE
+curl -sL https://tg.st/u/asahi-debian-live.tar | tar -xf -
+```
+
 * MacOSを起動し、ファームウェアをキャプチャし、まだの場合はUSBメモリにコピー
 
-      curl -sL tg.st/u/fwx.sh | sh
+```
+curl -sL tg.st/u/fwx.sh | sh
+```
 
 * [U-Boot Wiki項目](https://github.com/asfdrwe/asahi-linux-translations/wiki/U-Boot) に従ってスペースを確保し、
 asahiインストーラーで 12.1スタブパーティションをセットアップし、u-boot をインストール
@@ -224,8 +210,9 @@ asahiインストーラーで 12.1スタブパーティションをセットア�
 * NVMe上にEFIバイナリがありUSBメモリから起動したい場合は、countdown上でなにかキーを押してu-bootを中断し、
 以下のcomamndを実行してusbから起動させる必要あり
 
-      run bootcmd_usb0
-
+```
+run bootcmd_usb0
+```
 
 * USBメモリを接続したまま再起動すると、Debianのlivesystemが自動的に起動するはず。カーネルとinitrdを手動でロードしない場合はtabを使用。
 xは0,1,2,...を試す

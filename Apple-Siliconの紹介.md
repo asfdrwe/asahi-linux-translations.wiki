@@ -204,13 +204,13 @@ recoveryOSは、再起動時にNVRAM変数経由で要求することも、一�
 rootターミナルの起動、macOS の再インストールなどを可能にするリカバリメニューをユーザに提示します。
 ネットワークアクセスに対応しています。
 
-[[https://github.com/AsahiLinux/docs/blob/main/assets/recoveryos.png|alt=recoveryOS]]です。
+[[https://github.com/AsahiLinux/docs/blob/main/assets/recoveryos.png|alt=recoveryOS]]
 
 さらに、『特別な』ブートフローがあり、追加機能を付与しています。電源ボタンを押してマシンの電源を入れると、現在アクティブな
 デフォルトブートOSボリュームと対になったrecoveryOSがロードされ（システムのものにフォールバックする）、最初に
 ブートピッカーが表示されて、起動するOSを選択できる（オプションでデフォルトにすることもできる）ようになっています。
 
-[[https://github.com/AsahiLinux/docs/blob/main/assets/boot_picker.png|alt=Boot Picker]] （ブートピッカー）。
+[[https://github.com/AsahiLinux/docs/blob/main/assets/boot_picker.png|alt=Boot Picker]] 
 
 ユーザーが『オプション』を選択すると、上記のようにrecoveryOSのメニューが表示されます。この方法で起動した場合、
 『One True recoveryOS』（1TR）と呼ばれ、SEP（セキュアエンクレーブ）ファームウェアによって、さらに権限が付与されています。

@@ -1,5 +1,7 @@
 2022/3/17時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
 
+訳注:プロジェクトページへのリンクは対応する日本語訳ページへのリンクに置き換え
+
 ---
 
 ## 序文
@@ -17,7 +19,7 @@ M1 Macの発表から1年間は急激なデザインチェンジが繰り返さ�
 システムファームウェアを実行することを期待しています（ただし、macOS自体は古いバージョンがインストールされているかもしれません）。
 
 一般的な質問やフィードバックがある場合は OFTC の #asahi に、開発者で技術的な議論をしたい場合は #asahi-dev に ping してください
- ([より詳しい情報](https://asahilinux.org/community/))。
+ ([より詳しい情報](https://github.com/asfdrwe/asahi-linux-translations/blob/main/community.md))。
 
 ## 設計目標
 

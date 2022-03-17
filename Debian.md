@@ -1,10 +1,10 @@
-2022/3/12時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+2022/3/16時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 
 ---
 このページでは3つの異なる方法でDebianをインストールする方法を説明します。
-Debian インストーラー、livesystem、Diskdumpの 3つです(訳注: 最初にAsahiインストーラーの説明が追加されたので4つです)。
+Debian インストーラー、livesystem、Diskdumpの 3つです。
 
 # トリップワイヤ
 すべてのシステムに対応しています。しかし、現時点ではMac MiniのUSB-Aポートはu-bootとgrubでは動作しません。
@@ -29,7 +29,7 @@ Mark Kettenis氏が作業中ですが、はじめに他のパッチをu-bootに�
 diskutil apfs resizeContainer disk0s2 200GB
 ```
 
-* asahiインストーラを起動しDebian(2)を選択
+* asahiインストーラを起動しDebian(1)を選択
 
 ```
 curl -sL tg.st/u/bootstrap.sh | sh
@@ -53,13 +53,10 @@ ifup wlp1s0f0
 vi /etc/network/interfaces
 ```
 
-* 空スペースの最後を探してrootfsをリサイズしパーティションとそれからファイルシステムを拡張
+* 空スペースの最後を探してrootパーティションとファイルシステムを拡張
 
 ```
-parted /dev/nvme0n1
-print free
-reseizepartition 5 <end of free space>
-quit
+sgdisk -n 0:0
 resize2fs /dev/nvme0n1p5
 ```
 
@@ -226,6 +223,3 @@ boot
 * パスワードなしで **root** としてログイン
 
 * ネットワークや時間の設定方法については、**quickstart.txt** ファイルを参照
-
-# Diskdump
-[撮影動画](https://tg.st/u/m1debian.mp4)

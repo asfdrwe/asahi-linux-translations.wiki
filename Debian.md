@@ -9,7 +9,9 @@ sahiインストーラ、Debianインストーラ、livesystemの 3つです。
 # トリップワイヤ
 すべてのシステムに対応しています。しかし、現時点ではMac MiniのUSB-Aポートはu-bootとgrubでは動作しません。
 Mark Kettenis氏が作業中ですが、はじめに他のパッチをu-bootに着地させる必要があります。iMac 4ポートモデルの
-2つの追加USB-3ポートもu-bootやgrubやLinuxでは動作しません。
+2つの追加USB-3ポートもu-bootやgrubやLinuxでは動作しません。FileVaultが有効なMacにLinuxをインストール
+するために、リカバリからインストーラを実行し、ディスクユーティリティを開く→『Macintosh HD』を拡張→
+ロックされたボリュームを選択→『マウント』をクリックしてください。
 
 # 成果物
 もし、ビルド済み成果物を使いたくないならば、[Glanzmanns m1-debian script repository](https://git.zerfleddert.de/cgi-bin/gitweb.cgi/m1-debian) に
@@ -208,4 +210,4 @@ boot
 
 * パスワードなしで **root** としてログイン
 
-* ネットワークや時間の設定方法については、**quickstart.txt** ファイルを参照
+* ネットワークや時間の設定方法については、**/root/quickstart.txt** ファイルを参照

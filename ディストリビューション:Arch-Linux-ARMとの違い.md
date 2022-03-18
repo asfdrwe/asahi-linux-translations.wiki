@@ -1,4 +1,4 @@
-2022/3/16時点の[Distro:Differences from Arch Linux ARM](https://github.com/AsahiLinux/docs/wiki/Distro:Differences-from-Arch-Linux-ARM)の翻訳
+2022/3/18時点の[Distro:Differences from Arch Linux ARM](https://github.com/AsahiLinux/docs/wiki/Distro:Differences-from-Arch-Linux-ARM)の翻訳
 
 ---
 Asahi Linux プロジェクトはApple Silicon機器向けのLinux対応の最新版を紹介することを目的とした設定済みの OS イメージを提供しています。
@@ -78,23 +78,24 @@ Arch Linux ARM の軽量版リミックスです。
 
 Asahi イメージは Arch Linux ARM リポジトリとキーリングも継承しています。
 
-### [m1n1-uboot](https://github.com/AsahiLinux/PKGBUILDs/tree/main/m1n1-uboot)
+### [m1n1](https://github.com/AsahiLinux/PKGBUILDs/tree/main/m1n1)
 
-Apple Silicon マシンのブートローダスタック (デバイスツリーを含む)から構築しました：
-
-* [AsahiLinux/m1n1](https://github.com/AsahiLinux/m1n1)
+Apple Silicon機器用第2ステージm1n1ブートローダ。 [AsahiLinux/m1n1](https://github.com/AsahiLinux/m1n1)を参照
 * [AsahiLinux/u-boot](https://github.com/AsahiLinux/u-boot)
 * [AsahiLinux/devicetrees](https://github.com/AsahiLinux/devicetrees)
 
-このパッケージは、コンポーネントを `/usr/lib/asahi-boot` に別々にインストールし、通常、アップグレード後の手順として、
-結合されたバイナリを `/boot/efi/m1n1/boot.bin` にコピーします (このディレクトリが存在しない場合を除く)。
+このパッケージは`/usr/lib/asahi-boot`にm1n1をインストールします。ESP内の結合されたイメージをアップデートするために
+`update-m1n1`コマンドを使用してください。これはm1n1がそこにインストール済みならば自動的にpostupgradeで実行されます。
 
-注意: コンポーネントは最終的なイメージを構築するために単に結合されます (`cat m1n1.bin dtb/*.dtb u-boot-nodtb.bin > m1n1-uboot.bin`) 。
-このためユーザが選択するなら実験用に簡単に置き換えることができます。TODO: パッケージのアンインストールやEFIパーティションのアンマウントをせずに、
-アップグレード後のステップを無効にする方法を提供
+TODO: パッケージのアンインストールやEFIパーティションのアンマウントなしにpostupgradeステップを無効にする方法を提供
+
+### [uboot-asahi](https://github.com/AsahiLinux/PKGBUILDs/tree/main/uboot-asahi)
+
+Apple Silicon機器用のU-Bootの移植版。[AsahiLinux/u-boot](https://github.com/AsahiLinux/u-boot)からビルドしました。
+UEFIサービスをGRUBに提供します。
 
 ### [mkinitcpio](https://github.com/AsahiLinux/PKGBUILDs/tree/main/mkinitcpio)
-上流の `mkinitcpio` にいくつかのマイナーなパッチを当てました。上流に統合されたら、おそらくすぐになくなるでしょう。
+上流の `mkinitcpio` にマイナーなパッチを当てました。上流に統合されたら、おそらくすぐになくなるでしょう。
 
 ### [asahi-scripts](https://github.com/AsahiLinux/PKGBUILDs/tree/main/asahi-scripts)
 
@@ -106,6 +107,7 @@ Apple Silicon機器のメンテナンスと自動化のためのスクリプト�
   * パーティションインデックスの代わりにUUIDでルートパーティションを検索するGRUBコアイメージを生成しインストール
 （注：Debian/Ubuntuも似たようなことを実行）
   * `grub-mkconfig` を実行
+* `/usr/bin/update-m1n1`: 第2ステージのm1n1イメージを`m1n1`や`u-boot-asahi`、`linux-asahi`パッケージに含まれるファイルから生成
 * `/usr/bin/first-boot` と `first-boot.service`: プリベークイメージの初回起動時に自動タスクを実行
   * rootfs の UUID をランダム化
   * EFIシステムパーティションのFATボリュームIDをランダム化

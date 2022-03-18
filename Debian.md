@@ -1,4 +1,4 @@
-2022/3/16時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+2022/3/18時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 
@@ -22,20 +22,13 @@ Mark Kettenis氏が作業中ですが、はじめに他のパッチをu-bootに�
 
 * ブートピッカーでオプションを選択。読み込み後ユーティリティ→ターミナルでターミナルを開く
 
-* スペースを作成。最後の数字はmacosが専有するスペース。最低でも70GB確保することを推奨。
-100GBはmacosに残しておくことを推奨
-
-```
-diskutil apfs resizeContainer disk0s2 200GB
-```
-
 * asahiインストーラを起動しDebian(1)を選択
 
 ```
-curl -sL tg.st/u/bootstrap.sh | sh
+curl -sL tg.st/d | sh
 ```
 
-* インストーラに従いDebianをインストール
+* インストーラの指示に従う
 
 * Debianが起動したらパスワードなしでrootとしてログインしrootのパスワードを設定
 
@@ -51,13 +44,6 @@ pwconv
 vi /etc/wpa/wpa_supplicant.conf
 ifup wlp1s0f0
 vi /etc/network/interfaces
-```
-
-* 空スペースの最後を探してrootパーティションとファイルシステムを拡張
-
-```
-sgdisk -n 0:0
-resize2fs /dev/nvme0n1p5
 ```
 
 * grubが正しくインストールされているか確認するために再起動

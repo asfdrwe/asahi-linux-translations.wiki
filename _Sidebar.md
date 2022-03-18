@@ -14,6 +14,7 @@
 * [[m1n1:ユーザガイド]] ブートローダー
 * [[SW:Linux]] カーネル
 * [[SW:Hypervisor]]
+* [[SW:代替ディストリビューション]]
 * [[U-Boot]]
 * [[DesktopKernel]]
 * [[Debian]]

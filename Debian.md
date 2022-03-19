@@ -1,4 +1,4 @@
-2022/3/18時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+2022/3/19時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 

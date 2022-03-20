@@ -18,6 +18,7 @@
 * [[U-Boot]]
 * [[DesktopKernel]]
 * [[Debian]]
+* [[Fedora]]
 
 
 ハードウェア文書:

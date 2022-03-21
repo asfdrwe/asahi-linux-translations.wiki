@@ -1,4 +1,4 @@
-2021/1/31時点の[RE:Kernelcache](https://github.com/AsahiLinux/docs/wiki/RE:Kernelcache)の翻訳
+2022/3/21時点の[RE:Kernelcache](https://github.com/AsahiLinux/docs/wiki/RE:Kernelcache)の翻訳
 
 訳注: プロジェクトページへのリンクは対応する日本語訳へのリンクに置き換え
 

@@ -1,6 +1,6 @@
 [Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の非公式日本語翻訳です。
 
-以下2022/3/21時点の[Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の翻訳です。
+以下2022/3/21時点の[Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の翻訳
 
 訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 

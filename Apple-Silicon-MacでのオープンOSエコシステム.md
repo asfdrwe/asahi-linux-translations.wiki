@@ -31,8 +31,8 @@ Apple Silicon機器のOSは、Appleのツールで見ると、APFSコンテナ�
   * 空のroot/dataファイルシステムサブボリューム
 2. EFI システムパーティション (FAT32) (~512MB):
   * m1n1ステージ2 + DeviceTree + U-Boot
-  * GRUBまたは他のUEFI OSローダーがターゲットカーネルを起動
-3. root/boot/etc.パーティション(OS固有)
+  * GRUBもしくは他のUEFI OSローダーがターゲットカーネルを起動
+3. root/boot/等のパーティション(OS固有)
 
 理由：この配置は、Appleのツールから見たサードパーティ製OSとAPFS常駐OSを対にし、ユーザーがネイティブブートピッカー
 （a11y対応付き）を使用できるようにします。これは、複数のOSが共有OSのコンテキストでSEPを管理しようとすることで

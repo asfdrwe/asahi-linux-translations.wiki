@@ -1,4 +1,4 @@
-2022/3/17時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
+2022/3/25時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
 
 訳注:プロジェクトページへのリンクは対応する日本語訳ページへのリンクに置き換え
 
@@ -156,7 +156,7 @@ NVMeはGPTボリュームで内容は以下の通りです:
 
 AS Macはbrick-proofになるように設計されています。NORやNVMeが破壊されても、USBケーブルを使ってROMから起動すれば、
 他のマシンから復旧することができます（※NOR破壊は未検証）。これは別のMacを使った
-[公式文書](https://support.apple.com/guide/apple-configurator-2/revive-or-restore-a-mac-with-apple-silicon-apdd5f3c75ad/mac)です。
+[公式文書](https://support.apple.com/guide/apple-configurator-mac/revive-or-restore-a-mac-with-apple-silicon-apdd5f3c75ad/mac)です。
 Linux等で動作する代替の[オープンソースツール](https://github.com/libimobiledevice/idevicerestore)もあります。
 
 この設計の特筆すべき点は、インストールされた各OSが、OSローダーと同様に、コプロセッサー上で動作するシステムファームウェアの

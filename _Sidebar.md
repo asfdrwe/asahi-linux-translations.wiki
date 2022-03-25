@@ -1,7 +1,6 @@
 プロジェクト関連:
 * [[『Asahi-Linuxはいつ完成するの?』]]
 * [[機能対応]]
-* [[タスク]]
 * [最新の変更(翻訳元ページのリンク)](https://github.com/AsahiLinux/docs/wiki/_history)
 
 スタート地点:
@@ -13,11 +12,9 @@
 * [[デバイス]]
 * [[プロジェクト:リファレンス]]
 * [[m1n1:ユーザガイド]] ブートローダー
-* [[SW:Linux]] カーネル
 * [[SW:Hypervisor]]
 * [[SW:代替ディストリビューション]]
 * [[U-Boot]]
-* [[DesktopKernel]]
 * [[Debian]]
 * [[Fedora]]
 
@@ -39,5 +36,4 @@
 * [[SW:NVRAM]]
 * [[SW:Storage]]
 * [[SW:-DT-bindings]]
-* [[テザーなしのm1n1]]
 * [[16Kページサイズで問題があることが判明しているソフトウェア]]

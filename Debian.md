@@ -1,4 +1,4 @@
-2022/3/19時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+2022/3/24時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 
@@ -39,11 +39,11 @@ passwd
 pwconv
 ```
 
-* /etc/wpa/wpa_supplicant.conf を編集してwifiを設定。インターフェイスを有効にし、ブート
+* wpa_supplicant.conf を編集してwifiを設定。インターフェイスを有効にし、ブート
 時に有効になるようにallow-hotplugの前の#を削除
 
 ```
-vi /etc/wpa/wpa_supplicant.conf
+vi /etc/wpa_supplicant/wpa_supplicant.conf
 ifup wlp1s0f0
 vi /etc/network/interfaces
 ```
@@ -77,11 +77,25 @@ apt install -y openssh-server
 # Debian インストーラー
 [撮影動画](https://tg.st/u/m1-d-i.mp4)
 
+**使用しないでください。現時点では壊れています。**
+
 * 前提条件
 
     * USBメモリ。この案内では USB メモリを想定しているがm1n1 チェーンロードを使用して他の PC から Debian インストーラを実行することも可能。
 ただ、その方法を知っているのであればこのガイドは必要ないはず
     * 可能ならば Ethernet Dongle を使用すると入力が少なくて済む
+
+* Macの電源を切る。歯車とオプションの文字が表示されるまで電源ボタンを押し続ける。約20秒
+
+* ブートピッカーで、オプションを選択。読み込んだらユーティリティ＞ターミナルでターミナルを開く
+
+* asahiインストーラーを起動し、m1n1+UEFIを選択
+
+```
+curl -sL tg.st/d | sh
+```
+
+* インストーラーの指示に従う
 
 * USB メモリに vfat パーティションを 1 つ作成し、その上で修正した Debian インストーラを untar。Linuxでは以下の通り
 
@@ -98,15 +112,6 @@ cd /mnt
 curl -sL https://tg.st/u/m1-d-i.tar | tar -C /mnt -xf -
 umount /mnt
 ```
-
-* MacOSを起動し、ファームウェアをキャプチャしてusbメモリにコピー、wifiや他の場所経由でインストールする場合
-
-```
-curl -sL tg.st/u/fwx.sh | sh
-```
-
-* [U-Boot Wiki項目](https://github.com/asfdrwe/asahi-linux-translations/wiki/U-Boot)に従ってスペースを確保し、
-asahiインストーラで12.1スタブパーティションをセットアップし、u-bootをインストール
 
 * USBメモリを接続したまま再起動すると、自動的にDebianのインストーラが起動するはず。カーネルとinitrdを
 手動でロードしない場合はtabを使用。xは0,1,2,...を試す
@@ -183,14 +188,8 @@ cd /Volumes/LIVE
 curl -sL https://tg.st/u/asahi-debian-live.tar | tar -xf -
 ```
 
-* MacOSを起動し、ファームウェアをキャプチャし、まだの場合はUSBメモリにコピー
+* Asahiインストーラを実行してOSまたはmin1+UEFIをインストールする必要あり
 
-```
-curl -sL tg.st/u/fwx.sh | sh
-```
-
-* [U-Boot Wiki項目](https://github.com/asfdrwe/asahi-linux-translations/wiki/U-Boot) に従ってスペースを確保し、
-asahiインストーラーで 12.1スタブパーティションをセットアップし、u-boot をインストール
 
 * NVMe上にEFIバイナリがありUSBメモリから起動したい場合は、countdown上でなにかキーを押してu-bootを中断し、
 以下のcomamndを実行してusbから起動させる必要あり
@@ -204,7 +203,7 @@ xは0,1,2,...を試す
 
 ```
 linux (hdX,msdos1)/vmlinuz
-initrd (hd0,msdos1)/initrd.gz
+initrd (hdX,msdos1)/initrd.gz
 boot
 ```
 

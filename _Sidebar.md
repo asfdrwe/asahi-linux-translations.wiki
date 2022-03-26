@@ -1,39 +1,24 @@
 プロジェクト関連:
-* [[『Asahi-Linuxはいつ完成するの?』]]
-* [[機能対応]]
-* [最新の変更(翻訳元ページのリンク)](https://github.com/AsahiLinux/docs/wiki/_history)
-
-スタート地点:
-* [[テザーブートセットアップ(開発者向け)]]
 * [[用語集]]
 * [[FAQ]]
-* [[アクセラレーターエンジン]]
-* [[コードネーム]]
-* [[デバイス]]
+* [[『Asahi-Linuxはいつ完成するの?』]]
+* [[機能対応]]
 * [[プロジェクト:リファレンス]]
+* [最新の変更(翻訳元ページのリンク)](https://github.com/AsahiLinux/docs/wiki/_history)
+
+プラットフォーム文書
+* [[Apple Silicon サブシステム]]
+* [[デバイス]]
+* [[コードネーム]]
+
+ユーザ向け
+* [[16Kページサイズで問題があることが判明しているソフトウェア]]
+* [[SW:代替ディストリビューション]]
+
+開発者むけ
+* [[テザーブートセットアップ(開発者向け)]]
 * [[m1n1:ユーザガイド]] ブートローダー
 * [[SW:Hypervisor]]
-* [[SW:代替ディストリビューション]]
 * [[U-Boot]]
-* [[Debian]]
-* [[Fedora]]
-
-
-ハードウェア文書:
-* [[HW:AIC]]
-* [[HW:APCIe]]
-* [[HW:Apple-Instructions]]
-* [[HW:ARM-System-Registers]]
-* [[HW:Debug-USB]]
-* [[HW:GPIO]]
-* [[HW:Memory-map]]
-* [[HW:USB-PD]]
-* [[HW:SMP-spin-up]]
-
-ソフトウェア文書:
-* [[SW:Boot]]
-* [[SW:MachO-Boot-Protocol]]
-* [[SW:NVRAM]]
-* [[SW:Storage]]
 * [[SW:-DT-bindings]]
-* [[16Kページサイズで問題があることが判明しているソフトウェア]]
+* [[Apple Silicon MacでのオープンOSエコシステム]]

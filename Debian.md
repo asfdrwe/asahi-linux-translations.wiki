@@ -1,8 +1,16 @@
-2022/3/24時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
+2022/3/27時点の[Debian](https://github.com/AsahiLinux/docs/wiki/Debian)の翻訳
 
-訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
+訳注: 別サイトに文章が移りましたが参考のため訳を残しておきます。
 
 ---
+
+このページは[こちら](https://git.zerfleddert.de/cgi-bin/gitweb.cgi/m1-debian/)に移動しました。
+
+---
+
+
+以下元の文章の翻訳
+
 このページでは3つの異なる方法でDebianをインストールする方法を説明します。
 sahiインストーラ、Debianインストーラ、livesystemの 3つです。
 

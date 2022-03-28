@@ -1,4 +1,4 @@
-2022/2/15時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2022/3/28時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 ---
 # m1n1ハイパーバイザーでのmacOSの実行
@@ -27,7 +27,7 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 1. 1trに入り、ターミナルを起動
 2. boot policyでほとんどのセキュリティ機能を無効化。`bputil -nkcas`
 3. SIP を無効化 (bputilがリセットする): `csrutil disable`
-4. まだインストールしていない場合カスタムブートオブジェクトとしてm1n1をインストール
+4. カスタムブートオブジェクトとしてm1n1をインストール
 
 ## m1n1 ハイパーバイザー下での開発用カーネルの起動
 

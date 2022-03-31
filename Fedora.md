@@ -1,9 +1,9 @@
-2022/3/20時点の[Fedora](https://github.com/AsahiLinux/docs/wiki/Fedora)の翻訳
+2022/3/27時点の[Fedora](https://github.com/AsahiLinux/docs/wiki/Fedora)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 
 ---
-# Debian インストーラを使って Fedora をインストール
+# Asahi インストーラを使って Fedora をインストール
 [撮影動画] (https://tg.st/u/m1-fedora.mp4)
 
 * 1tr（シャットダウン、電源ボタン20秒長押し、オプション選択）またはmacosから以下を実行

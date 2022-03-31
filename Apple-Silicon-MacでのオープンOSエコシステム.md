@@ -1,4 +1,4 @@
-2022/3/17時点の[Open OS Ecosystem on Apple Silicon Macs](https://github.com/AsahiLinux/docs/wiki/Open-OS-Ecosystem-on-Apple-Silicon-Macs)の翻訳
+2022/3/30時点の[Open OS Ecosystem on Apple Silicon Macs](https://github.com/AsahiLinux/docs/wiki/Open-OS-Ecosystem-on-Apple-Silicon-Macs)の翻訳
 
 訳注: プロジェクトページへのリンクは対応する日本語訳のページに置き換え
 

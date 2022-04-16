@@ -702,6 +702,10 @@ AArch64のFEAT_AFT機能が同様の対応を実装しているが、標準化�
 * [0] MUL53
 * [1] WKDM
 * [2] ARCHRETENTION
+* [4] AMX
+* [9] TSO
+* [19] APFLG
+* [20] PSRV
 
 ### 未知のレジスタ
 

@@ -1,4 +1,4 @@
-2021/11/22時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
+2022/4/10時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
 
 ---
 網羅的な列挙と調査は[[HW:ARM System Registers Dumps]]を参照してください。

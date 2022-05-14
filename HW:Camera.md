@@ -159,12 +159,6 @@
 |---	|---	|---	|---	|---	|
 | REG_UNKNOWN | * | * | 0x1050000 |
 
-    - Unknown (offset: 0x2110018) (I2C | 0に初期化)
-    - Unknown (offset: 0x211001c) (I2C | 0x20 | 0x900 に初期化)
-    - Unknown (offset: 0x2110030) (I2C | 0x10a に初期化)
-    - Unknown (offset: 0x2110034) (I2C | 0x50282814 に初期化)
-    - Unknown (offset: 0x211003c) (I2C | 0x4e4710 に初期化)
-
     - Unknown (offset: 0x1400044)
     - Unknown (offset: 0x1aa801c)
 
@@ -216,6 +210,3 @@
     - Unknown (offset: 0x28) (0 に初期化)
     - Unknown (offset: 0x90) (1 に初期化)
     - Unknown (offset: 0x40) (0x4000000 に初期化)
-
-
-

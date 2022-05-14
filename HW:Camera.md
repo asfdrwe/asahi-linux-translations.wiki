@@ -1,4 +1,4 @@
-2022/5/8時点の[HW:Camera]()の翻訳
+2022/5/10時点の[HW:Camera](https://github.com/AsahiLinux/docs/wiki/HW:Camera)の翻訳
 
 ---
 # ISP（訳注:Image Signal Processor、画像処理プロセッサ）
@@ -8,8 +8,6 @@
 ## センサーの種類 -> ISPのバージョン 
 
 | センサーの種類｜ISPのバージョン
-
-| Sensor Type | ISP Version |
 |---	|---	|
 | 0xee | 0xf |
 | 0x54 | 0xb |
@@ -108,18 +106,58 @@
 |  | 0xC | != 0x14c | 0x24c41cc |  |
 |  | 0xC | * | 0x210418c |  |
 |  | 0xB | * | 0x188 |  |
-| SMBUS_REG_UNKNOWN0 | * | * | 0x2110000 |
-| SMBUS_REG_UNKNOWN1* | * | * | 0x2110004 |
-| SMBUS_REG_UNKNOWN2 | * | * | 0x2110008 |
-| SMBUS_REG_UNKNOWN3* | * | * | 0x211000c |
-| SMBUS_REG_UNKNOWN4* | * | * | 0x2110010 | 
-| SMBUS_REG_SMCR | * | * | 0x2110014 | SMBus Control Register |
-| SMBUS_REG_UNKNOWN5 | * | * | 0x2110018 |
-| SMBUS_REG_UNKNOWN6 | * | * | 0x211001c |
-| SMBUS_REG_UNKNOWN7 | * | * | 0x2110030 |
-| SMBUS_REG_UNKNOWN8 | * | * | 0x2110034 |
-| SMBUS_REG_UNKNOWN9 | * | * | 0x211003c |
+| SMBUS_REG_MTXFIFO0 | * | * | 0x2110000 | I2C Channel 0
+| SMBUS_REG_MRXFIFO0 | * | * | 0x2110004 | 
+| SMBUS_REG_UNKNOWN0_1 | * | * | 0x2110008 |
+| SMBUS_REG_UNKNOWN0_2* | * | * | 0x211000c |
+| SMBUS_REG_UNKNOWN0_3* | * | * | 0x2110010 | 
+| SMBUS_REG_SMSTA0 | * | * | 0x2110014 | |
+| SMBUS_REG_UNKNOWN0_4 | * | * | 0x2110018 |
+| SMBUS_REG_CTL0 | * | * | 0x211001c |
+| SMBUS_REG_UNKNOWN0_5 | * | * | 0x2110030 |
+| SMBUS_REG_UNKNOWN0_6 | * | * | 0x2110034 |
+| SMBUS_REG_UNKNOWN0_7 | * | * | 0x211003c |
 |---	|---	|---	|---	|---	|
+| SMBUS_REG_MTXFIFO1 | * | * | 0x2111000 | I2C Channel 1
+| SMBUS_REG_MRXFIFO1 | * | * | 0x2111004 | 
+| SMBUS_REG_UNKNOWN1_1 | * | * | 0x2111008 |
+| SMBUS_REG_UNKNOWN1_2* | * | * | 0x211100c |
+| SMBUS_REG_UNKNOWN1_3* | * | * | 0x2111010 | 
+| SMBUS_REG_SMSTA1 | * | * | 0x2111014 | |
+| SMBUS_REG_UNKNOWN1_4 | * | * | 0x2111018 |
+| SMBUS_REG_CTL1 | * | * | 0x211101c |
+| SMBUS_REG_UNKNOWN1_5 | * | * | 0x2111030 |
+| SMBUS_REG_UNKNOWN1_6 | * | * | 0x2111034 |
+| SMBUS_REG_UNKNOWN1_7 | * | * | 0x211103c |
+|---	|---	|---	|---	|---	|
+| SMBUS_REG_MTXFIFO2 | * | * | 0x2112000 | I2C Channel 2
+| SMBUS_REG_MRXFIFO2 | * | * | 0x2112004 | 
+| SMBUS_REG_UNKNOWN2_1 | * | * | 0x2112008 |
+| SMBUS_REG_UNKNOWN2_2* | * | * | 0x211200c |
+| SMBUS_REG_UNKNOWN2_3* | * | * | 0x2112010 | 
+| SMBUS_REG_SMSTA2 | * | * | 0x2112014 | |
+| SMBUS_REG_UNKNOWN2_4 | * | * | 0x2112018 |
+| SMBUS_REG_CTL2 | * | * | 0x211201c |
+| SMBUS_REG_UNKNOWN2_5 | * | * | 0x2112030 |
+| SMBUS_REG_UNKNOWN2_6 | * | * | 0x2112034 |
+| SMBUS_REG_UNKNOWN2_7 | * | * | 0x211203c |
+|---	|---	|---	|---	|---	|
+| SMBUS_REG_MTXFIFO3 | * | * | 0x2113000 | I2C Channel 3
+| SMBUS_REG_MRXFIFO3 | * | * | 0x2113004 | 
+| SMBUS_REG_UNKNOWN3_1 | * | * | 0x2113008 |
+| SMBUS_REG_UNKNOWN3_2* | * | * | 0x211300c |
+| SMBUS_REG_UNKNOWN3_3* | * | * | 0x2113010 | 
+| SMBUS_REG_SMSTA3 | * | * | 0x2113014 | |
+| SMBUS_REG_UNKNOWN3_4 | * | * | 0x2113018 |
+| SMBUS_REG_CTL3 | * | * | 0x211301c |
+| SMBUS_REG_UNKNOWN3_5 | * | * | 0x2113030 |
+| SMBUS_REG_UNKNOWN3_6 | * | * | 0x2113034 |
+| SMBUS_REG_UNKNOWN3_7 | * | * | 0x211303c |
+|---	|---	|---	|---	|---	|
+| REG_DPE_UNKNOWN0 | * | * | 0x2504000 |
+| REG_DPE_UNKNOWN1 | * | * | 0x2508000 |
+|---	|---	|---	|---	|---	|
+| REG_UNKNOWN | * | * | 0x1050000 |
 
     - Unknown (offset: 0x2110018) (I2C | 0に初期化)
     - Unknown (offset: 0x211001c) (I2C | 0x20 | 0x900 に初期化)

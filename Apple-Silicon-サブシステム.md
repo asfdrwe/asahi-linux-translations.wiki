@@ -1,4 +1,4 @@
-2022/3/25時点の[Apple Silicon Subsystems](https://github.com/AsahiLinux/docs/wiki/Apple-Silicon-Subsystems)の翻訳
+2022/5/16時点の[Apple Silicon Subsystems](https://github.com/AsahiLinux/docs/wiki/Apple-Silicon-Subsystems)の翻訳
 
 ---
 これらのページは特定のプラットフォームサブシステムの特徴を詳述しています。機能別に大雑把に分類します。
@@ -33,3 +33,6 @@
 * [[HW:Debug USB]]
 * [[HW:USB PD]]
 * [[SW:Storage]]
+
+### 周辺機器(Peripherals)
+* [[HW:Camera]]

@@ -1,10 +1,21 @@
-2022/3/28時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2022/5/24時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 ---
 # m1n1ハイパーバイザーでのmacOSの実行
 
 Apple から入手した開発用カーネルを実行することができます。この場合デバッグシンボルを得ることができますし、macOS インストール内の
 純正カーネルを使用することもできます。
+
+## 準備
+既存の macOSインストール を使用してもよいですし、 代わりにmacOS のセカンドコピーをインストールすることもできます。
+
+macOS のセカンドコピーをインストールするには、いくつかのステップを完了する必要があります:
+
+1. macOS パーティションにセカンドボリュームを作成: `sudo diskutil APFS addVolume disk4 APFS macOSTest -mountpoint /System/Volumes/macOSTest`。
+disk4 とボリューム名 (つまり macOSTest) を特定のシステム/環境設定用に変更。 注意: このロールをシステムロールにしない。そうしないと、既存のシステム 
+(1TR内に有効なユーザーが存在しない) が混乱
+2. macOSをダウンロードしインストール。macOSの特定のバージョンのインストーラをダウンロードするにはコマンド`softwareupdate --fetch-full-installer --full-installer-version 12.3`を使用。12.3は必要なバージョンに置き換える。インストーラはアプリケーションフォルダ内にあり。保存したい場合はここからコピー。
+そうでない場合は、一度インストールすると自動的に削除される
 
 ## macOS の開発用カーネルの取得と kernelcache の作成
 

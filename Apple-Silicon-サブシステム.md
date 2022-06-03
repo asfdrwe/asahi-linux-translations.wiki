@@ -1,4 +1,4 @@
-2022/5/16時点の[Apple Silicon Subsystems](https://github.com/AsahiLinux/docs/wiki/Apple-Silicon-Subsystems)の翻訳
+2022/5/22時点の[Apple Silicon Subsystems](https://github.com/AsahiLinux/docs/wiki/Apple-Silicon-Subsystems)の翻訳
 
 ---
 これらのページは特定のプラットフォームサブシステムの特徴を詳述しています。機能別に大雑把に分類します。
@@ -8,9 +8,9 @@
 * [[アクセラレーターエンジン]]
 
 ### プラットフォーム制御論理
-* [[HW:AIC]] (Apple Interrupt Controller, Apple割り込みコントローラ)
-* [[HW:WDT]] (Watchdog Timer, ウォッチドックタイマ)
-* [[HW:SMC]] (System Management Controller, システム管理コントローラ)
+* [[HW:AIC]] - Apple Interrupt Controller, Apple割り込みコントローラ
+* [[HW:WDT]] - Watchdog Timer, ウォッチドックタイマ
+* [[HW:SMC]] - System Management Controller, システム管理コントローラ
 
 ### プラットフォーム初期化及びに起動
 * [[SW:Boot]]
@@ -35,4 +35,4 @@
 * [[SW:Storage]]
 
 ### 周辺機器(Peripherals)
-* [[HW:Camera]]
+* [[HW:Camera]] - Broadcom カメラ及びにISP

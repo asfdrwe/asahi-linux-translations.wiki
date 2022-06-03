@@ -1,4 +1,4 @@
-2022/1/18時点の[SW:Boot](https://github.com/AsahiLinux/docs/wiki/SW%3ABoot)の翻訳
+2022/6/3時点の[SW:Boot](https://github.com/AsahiLinux/docs/wiki/SW%3ABoot)の翻訳
 
 ---
 Apple Siliconデバイスは現在のiOSデバイスと非常によく似たブートフローをたどるようです。
@@ -74,8 +74,8 @@ Apple Siliconデバイスは現在のiOSデバイスと非常によく似たブ�
 |  ID | Name                                      |
 |----:|-------------------------------------------|
 |   0 | macOS                                     |
-|   1 | 1TR ("system/one true" recoveryOS)        |
-|   2 | recoveryOS ("paired/ordinary" recoveryOS) |
+|   1 | 1TR ("one true" recoveryOS)        |
+|   2 | recoveryOS ("ordinary" recoveryOS) |
 |   3 | kcOS                                      |
 |   4 | restoreOS                                 |
 | 255 | unknown                                   |

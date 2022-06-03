@@ -1,8 +1,58 @@
-2021/8/3時点の[HW:Mailbox](https://github.com/AsahiLinux/docs/wiki/HW:Mailbox)の翻訳
+2022/5/31時点の[HW:ASC](https://github.com/AsahiLinux/docs/wiki/HW:ASC)の翻訳
 
 ---
-M1のメインCPUコアと[[ASC|HW:ASC]]や[[IOP|HW:IOP]]（I/Oプロセッサ）の間の通信にプロセッサ間で128ビット通知を送り返す
-ハードウェアMailboxを使用しています。さらにより大きなメッセージは共有メモリを使って送られます。通常のプロトコルは、一方のプロセッサが
+## ASC レジスタ
+```
+0x40 - いくつかのフラグ/コントロール
+
+0x44 - CPU_CTRL
+    4 - CPU_START
+
+0x48 - CPU_STATUS
+    5 - MBOXES_TO_AP_EMPTY
+    4 - ?
+    3 - FIQ_NOT_PENDING
+    2 - IRQ_NOT_PENDING
+    1 - CPU_STOPPED
+    0 - CPU_IDLE
+    
+0x400
+    10 - CPUが開始したときにセット(おそらくファームウェアにより)
+    
+0x80c - IRQ_CONFIG
+    0 - IRQ_CONTROLLER_ENABLE
+
+0x818 - IRQ_EVENT_IRQ?
+0x820 - IRQ_EVENT_FIQ?
+
+0xa00.. - IRQ_MASK_SET
+0xa80.. - IRQ_MASK_CLEAR
+0xb00.. - IRQ_MASK2_SET?
+0xb80.. - IRQ_MASK2_CLEAR?
+
+0x1000 - CFG?
+    1 - IPIsからIRQへ、FIQではない?
+0x1010 - A_SET
+0x1014 - B_SET
+0x1018 - A_CLR
+    2 - FIQ IPIをトリガー?
+    1 - IRQ IPIをトリガー?
+0x101c - B_CLR
+
+0x1030 - C_SET
+0x1034 - D_SET
+0x1038 - C_CLR
+0x103c - D_CLR
+
+0x8000 - CPU_STATUSのミラー?
+
+0x4000~ と 0x8000~ はmailbox関連
+```
+
+## Mailboxes
+
+M1のメインCPUコアとASCやIOP（I/Oプロセッサ）の間の通信にプロセッサ間で128ビット通知を送り返すハードウェアMailboxを使用しています。
+さらにより大きなメッセージは共有メモリを使って送られます。通常のプロトコルは、一方のプロセッサが
 共有メモリに書き込みを行い、mailbox通知をもう一方のプロセッサに送信して割り込みを発生させ、もう一方のプロセッサが変更された
 メモリを見てより大きなメッセージを解釈する、というものです。
 

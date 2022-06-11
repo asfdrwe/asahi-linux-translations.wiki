@@ -1,4 +1,4 @@
-2022/1/18時点の[HW:SMC](https://github.com/AsahiLinux/docs/wiki/HW:SMC)の翻訳
+2022/6/6時点の[HW:SMC](https://github.com/AsahiLinux/docs/wiki/HW:SMC)の翻訳
 
 ---
 SMCは、温度センサー、電圧/電力計、バッテリーの状態、ファンの状態、LCDバックライトや蓋スイッチなどへのアクセスを制御するハードウェアです。

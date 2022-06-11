@@ -1,4 +1,4 @@
-2022/5/22時点の[Apple Silicon Subsystems](https://github.com/AsahiLinux/docs/wiki/Apple-Silicon-Subsystems)の翻訳
+2022/6/4時点の[Apple Silicon Subsystems](https://github.com/AsahiLinux/docs/wiki/Apple-Silicon-Subsystems)の翻訳
 
 ---
 これらのページは特定のプラットフォームサブシステムの特徴を詳述しています。機能別に大雑把に分類します。
@@ -11,6 +11,8 @@
 * [[HW:AIC]] - Apple Interrupt Controller, Apple割り込みコントローラ
 * [[HW:WDT]] - Watchdog Timer, ウォッチドックタイマ
 * [[HW:SMC]] - System Management Controller, システム管理コントローラ
+* [[HW:AGX]] - AppleのPowerVR派生のタイルベースの遅延レンダラ(deferred renderer)
+* [[HW:ASC]] - AppleのMailbox風ファームウェアインタフェース
 
 ### プラットフォーム初期化及びに起動
 * [[SW:Boot]]
@@ -27,7 +29,6 @@
 * [[HW:Apple Instructions]]
 
 ### I/O
-* [[HW:Mailbox]]
 * [[HW:APCIe]] (Apple PCIe controller, Apple PCIeコントローラ)
 * [[HW:GPIO]]
 * [[HW:Debug USB]]

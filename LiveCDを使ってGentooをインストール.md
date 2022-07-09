@@ -1,0 +1,1 @@
+LiveCDを使ってGentooをインストール

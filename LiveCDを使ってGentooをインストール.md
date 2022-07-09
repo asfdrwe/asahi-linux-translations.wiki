@@ -16,7 +16,7 @@ AsahiインストーラとAsahi Linux Minimal環境を利用して、秘伝の�
 Asahi スクリプトを正しく動作させるためには、ESP を `/boot/efi` にマウントする必要があることに注意してください。
 よって、`/etc/fstab`にマウントし、そのままにしておくとよいでしょう。
 
-## ステップ1：Asahi Linux Minimalをセットアップ
+## 手順1: Asahi Linux Minimalをセットアップ
 Asahi Linux Minimal をインストールし、ネットワークの設定を行います。この環境には、iwdとNetworkManagerが付属しており、WiFiを設定することができます。
 が付属しています。Ethernet接続は、起動時に自動的に処理されるはずです。
 
@@ -24,27 +24,27 @@ Asahi Linux Minimal をインストールし、ネットワークの設定を行
 
 `sudo pacman -S git` を実行して、Git をインストールします。
 
-## Step 2: [`asahi-gentoosupport`](https://github.com/chadmed/asahi-gentoosupport) をclone
+## 手順2: [`asahi-gentoosupport`](https://github.com/chadmed/asahi-gentoosupport) をclone
 このリポジトリは Apple Silicon で起動するための LiveCD のセットアップを自動化するものです。これをどこかにcloneして、ディレクトリに入ります。
 
-## Step 3: 最新のLiveCDを入手
+## 手順3: 最新のLiveCDを入手
 Gentoo サイトから最新の install-arm64-minimal イメージを入手します。これを行うには、おそらく `links' のようなテキストベースの
 ウェブブラウザをインストールするのが最も簡単でしょう。
 このイメージを `asahi-gentoosupport` を clone したディレクトリに `install.iso` という名前で保存します。
 このとき、 `install.iso` という名前でなければなりません。
 
-## ステップ4: Gentoo LiveCDを起動するためにシステムを準備
+## 手順4: Gentoo LiveCDを起動するためにシステムを準備
 `asahi-gentoos support`ディレクトリの中で `./genstrap.sh` を実行してください。これは自動的にシステムとLiveCDイメージの起動の準備をします。
 * LiveCDからSquashFSを抽出
 * Linux-asahi` カーネルモジュールとファームウェアを注入
 * SquashFSをinitramfsで包む
 * インストーラの GRUB メニューエントリを追加
 
-## ステップ5：Live Imageで再起動
+## 手順5: Live Imageで再起動
 マシンを再起動します。GRUBメニューが表示されたら、Gentoo Live Install Environmentを選択します。これで標準的なLiveCDが起動します。
 ここから通常通りGentooをインストールし、カーネルとブートローダをインストールするタイミングで停止してください。
 
-## Step 6: Asahiのサポートファイルをインストール
+## 手順6: Asahiのサポートファイルをインストール
 `emerge -av dev-vcs/git` を実行してGitをマージし、`asahi-gentoosupport`を再度cloneしてください。`./install.sh` を
 実行しプロンプトに従います。このあとは以下のとおりです:
 
@@ -59,7 +59,7 @@ Kbuild は特定の Kconfig オプションについて質問するかもしれ�
 これによりGRUB、カーネル、ブートツールを自分で設定するのを省くことができます。
 このような機器ではGRUBやカーネルやブートツールを自分で設定するのは少し面倒で、起動できない Linux セットアップを残ってしまうかもしれません。
 
-## Step 7: 楽しんでください！
+## 手順7: 楽しんでください！
 通常のGentooインストール手順の残りを終了し、再起動して、楽しんでください！実行中の設定をArch/Asahi Linuxに基づいて
 自分に適合するようにカーネルをカスタマイズするのは良いアイデアです。
 実行中のカーネルと initramfs をフォールバックとして保存するのを忘れないでください。

@@ -1,4 +1,4 @@
-2022/7/5時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2022/7/9時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## はじめに
@@ -43,6 +43,12 @@ Gentoo サイトから最新の install-arm64-minimal イメージを入手し�
 ## 手順5: Live Imageで再起動
 マシンを再起動します。GRUBメニューが表示されたら、Gentoo Live Install Environmentを選択します。これで標準的なLiveCDが起動します。
 ここから通常通りGentooをインストールし、カーネルとブートローダをインストールするタイミングで停止してください。
+
+**注**: Asahi Linuxが設定したEFIシステムパーティションを含め、システム上の他の**どの**パーティションも絶対に**変更しないでください**。
+Asahi Linuxで設定したEFIシステムパーティションは自由に変更できます。
+スワップ領域を追加するために縮小するなど、Asahi Linux の **root** ファイルシステムだったパーティションに対して、何をすることも自由です。
+だけれども、APFSパーティションやAsahi EFIシステムパーティションは絶対に削除**しないでください**。
+警告しました...
 
 ## 手順6: Asahiのサポートファイルをインストール
 `emerge -av dev-vcs/git` を実行してGitをマージし、`asahi-gentoosupport`を再度cloneしてください。`./install.sh` を

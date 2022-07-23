@@ -1,4 +1,4 @@
-2022/7/9時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2022/7/17時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## はじめに
@@ -17,12 +17,14 @@ Asahi スクリプトを正しく動作させるためには、ESP を `/boot/ef
 よって、`/etc/fstab`にマウントし、そのままにしておくとよいでしょう。
 
 ## 手順1: Asahi Linux Minimalをセットアップ
-Asahi Linux Minimal をインストールし、ネットワークの設定を行います。この環境には、iwdとNetworkManagerが付属しており、WiFiを設定することができます。
+Asahi Linux Minimal(最小ディスクサイズ以上、12GBで動作) をインストールし、ネットワークの設定を行います。
+この環境には、iwdとNetworkManagerが付属しており、WiFiを設定することができます。
 が付属しています。Ethernet接続は、起動時に自動的に処理されるはずです。
 
-`sudo pacman -Syu` を実行して、システムをアップデートします。Asahi Linuxに再起動します。
+rootで `pacman -Syu`(もしくは、 AsahiLinux Desktopをインストールした場合、`sudo pacman -Syu`) を
+実行して、システムをアップデートします。Asahi Linuxに再起動します。
 
-`sudo pacman -S git` を実行して、Git をインストールします。
+`pacman -S git`または`sudo pacman -S git` を実行して、Git をインストールします。
 
 ## 手順2: [`asahi-gentoosupport`](https://github.com/chadmed/asahi-gentoosupport) をclone
 このリポジトリは Apple Silicon で起動するための LiveCD のセットアップを自動化するものです。これをどこかにcloneして、ディレクトリに入ります。

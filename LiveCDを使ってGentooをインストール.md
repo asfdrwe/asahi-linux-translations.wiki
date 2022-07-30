@@ -1,4 +1,4 @@
-2022/7/17時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2022/7/29時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## はじめに
@@ -72,3 +72,7 @@ Kbuild は特定の Kconfig オプションについて質問するかもしれ�
 自分に適合するようにカーネルをカスタマイズするのは良いアイデアです。
 実行中のカーネルと initramfs をフォールバックとして保存するのを忘れないでください。
 何か問題が起きたときに GRUB から簡単に起動できます。
+
+## 重要な注意事項
+* [`asahi-audio`](https://github.com/chadmed/asahi-audio) パッケージを使用する場合、PipeWire は `extra`  と `gstreamer` USE フラグを付けてコンパイルする必要があり。そうしないと、PipeWire が `libsndfile` とリンクされなくなり、FIRのロードを停止
+* ツールチェインを clang/LLVM に変更する場合、`kmod` を gcc でビルドするように強制することを確認してください。システムはclang でビルドすると、システムは起動しない

@@ -1,4 +1,4 @@
-2022/7/29時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2022/8/3時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## はじめに
@@ -15,6 +15,17 @@ AsahiインストーラとAsahi Linux Minimal環境を利用して、秘伝の�
 
 Asahi スクリプトを正しく動作させるためには、ESP を `/boot/efi` にマウントする必要があることに注意してください。
 よって、`/etc/fstab`にマウントし、そのままにしておくとよいでしょう。
+
+## 重要な前提情報
+
+* カーネルをアップグレードする際には、initramfs を構築するために `genkernel` に `--all-ramdisk-modules` を渡す**必要があります**
+  ブートに必要なソフト依存がいくつかあるので、initramfs にすべてのモジュールを入れなかった場合、システムがブートできない状態になります。
+  もちろん、これは実際に initramfs を使用する場合にのみ適用されます。
+
+* もし、[`asahi-audio`](https://github.com/chadmed/asahi-audio) パッケージを使用しているなら、PipeWire は `extra` と`gstreamer` 
+USE フラグを付けてコンパイルする必要があります。そうしないと、PipeWire が `libsndfile` とリンクされなくなり、 FIRのロードを停止します。
+
+* ツールチェインを clang/LLVM に変更する場合、`kmod` を gcc でビルドするように強制してください。 clangでビルドすると、システムが起動しなくなります。
 
 ## 手順1: Asahi Linux Minimalをセットアップ
 Asahi Linux Minimal(最小ディスクサイズ以上、12GBで動作) をインストールし、ネットワークの設定を行います。
@@ -72,7 +83,3 @@ Kbuild は特定の Kconfig オプションについて質問するかもしれ�
 自分に適合するようにカーネルをカスタマイズするのは良いアイデアです。
 実行中のカーネルと initramfs をフォールバックとして保存するのを忘れないでください。
 何か問題が起きたときに GRUB から簡単に起動できます。
-
-## 重要な注意事項
-* [`asahi-audio`](https://github.com/chadmed/asahi-audio) パッケージを使用する場合、PipeWire は `extra`  と `gstreamer` USE フラグを付けてコンパイルする必要があり。そうしないと、PipeWire が `libsndfile` とリンクされなくなり、FIRのロードを停止
-* ツールチェインを clang/LLVM に変更する場合、`kmod` を gcc でビルドするように強制することを確認してください。システムはclang でビルドすると、システムは起動しない

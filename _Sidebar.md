@@ -21,5 +21,5 @@
 * [[m1n1:ユーザガイド]] ブートローダー
 * [[SW:Hypervisor]]
 * [[U-Boot]]
-* [[SW:-DT-bindings]]
+* [[SW:DT-bindings]]
 * [[Apple Silicon MacでのオープンOSエコシステム]]

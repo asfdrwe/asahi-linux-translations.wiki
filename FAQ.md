@@ -1,4 +1,4 @@
-2022/6/5時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
+2022/6/30時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
 
 訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 
@@ -7,6 +7,10 @@
 ## Asahi Linuxはいつ『完成』しますか？
 
 --> [[『Asahi-Linuxはいつ完成するの?』]]
+
+## $これはまだ動かないのですか？
+
+--> [[機能対応]]
 
 ## どのようにインストールしますか？
 

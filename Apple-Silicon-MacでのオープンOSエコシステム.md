@@ -1,4 +1,4 @@
-2022/3/30時点の[Open OS Ecosystem on Apple Silicon Macs](https://github.com/AsahiLinux/docs/wiki/Open-OS-Ecosystem-on-Apple-Silicon-Macs)の翻訳
+2022/8/3時点の[Open OS Ecosystem on Apple Silicon Macs](https://github.com/AsahiLinux/docs/wiki/Open-OS-Ecosystem-on-Apple-Silicon-Macs)の翻訳
 
 訳注: プロジェクトページへのリンクは対応する日本語訳のページに置き換え
 
@@ -234,7 +234,7 @@ https://lore.kernel.org/all/20220104072658.69756-10-marcan@marcan.st/
 
 スタブOSのインストーラーはIPSWから利用可能なプラットフォームファームウェアを収集し、2つのファイルとしてパッケージ化します。
 
-* firmare.tar: ファームウェアを含む Tarball。`/lib/firmware` 階層と互換性のある構造 (例: `brcm/foo.bin`)
+* firmware.tar: ファームウェアを含む Tarball。`/lib/firmware` 階層と互換性のある構造 (例: `brcm/foo.bin`)
 * manifest.txt: manifest.txt: 以下の2つの形式の行を含むテキストファイル
   * `LINK <src> <tgt>` : ハードリンク
   * `FILE <name> SHA256 <hash>`: ファイル

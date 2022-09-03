@@ -1,4 +1,4 @@
-2021/11/2時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
+2022/9/1時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
 
 ---
 
@@ -19,7 +19,7 @@ ADTとLinuxのDTの主な違いはバイトオーダーです。プロパティ�
 最も簡単な方法は、adt.pyを使用してm1n1を使用することでしょう。
 
 ```
-cd m1n1/proxyclient ; python3.9 -m m1n1.adt --retrieve dt.bin
+cd m1n1/proxyclient ; python -m m1n1.adt --retrieve dt.bin
 ```
 
 これにより、生の（バイナリの）ADTを含む『dt.bin』というファイルが書き込まれ、デコードされたADTが表示されます。
@@ -42,7 +42,11 @@ make install
 
 im4pファイルを下記ディレクトリからコピーしてください。Machine 'j' モデルの詳細については、[[デバイス]]を参照してください。
 
-`/System/Volumes/Preboot/Firmware/all_flash/DeviceTree.{model}.im4p`
+`/System/Volumes/Preboot/[UUID]/restore/Firmware/all_flash/DeviceTree.{model}.im4p`
+
+ディレクトリが存在しない場合、リカバリーモードでcsrutilを無効化し、設定からターミナルですべてのファイルにアクセスできるようにするか、
+シンボリックリンクされている可能性があるので `Volumes/Macintosh HD/` から起動してみてください。
+それでもアクセスできない場合は、以前からの`sudo find . -type f -name '*.im4p'`を試してみてください。
 
 そして、imp4tool を使って dt.bin を抽出します。
 
@@ -58,10 +62,28 @@ macOSから直接ADTのテキスト表現を取得するには、次のように
 ioreg -p IODeviceTree -l
 ```
 
+これはデコードする必要はありませんが、m1n1を使う(後述)よりはるかに少ない情報しか出力されません。また、ドル記号のある長い行はカットされます。つまり、
+
+```
+"ranges" = <000000000000000000000000020000000000000001000000000000800300000000000080030000000000008001000000000000000500000000000000050000000000008001000000000000000400000000000000$
+```
+
 ## ADTのデコード
 
-`cd m1n1/proxyclient ; python3.9 -m m1n1.adt dt.bin`. Other ways?
+m1n1インストール後([リポジトリページ](https://github.com/AsahiLinux/m1n1) を参照)
+
+`cd m1n1/proxyclient`
+
+contruct python libraryを取得(construct.pyファイルでない、それはライブラリ)
+
+`pip install construct`
+
+j{*}.binを含むファイルをproxyclientディレクトリにコピーし、次のように抽出:
+
+`python -m m1n1.adt j{*}.bin`
 
 また-aオプションでメモリマップを取得することができます。
 
-`cd m1n1/proxyclient ; python3.9 -m m1n1.adt -a dt.bin` 
+`python -m m1n1.adt -a j{*}.bin` 
+
+他の方法は?

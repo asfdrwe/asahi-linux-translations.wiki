@@ -1,4 +1,4 @@
-2022/5/24時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2022/8/24時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 ---
 # m1n1ハイパーバイザーでのmacOSの実行
@@ -75,6 +75,27 @@ m1n1 ハイパーバイザー下でmacOS が起動
 ``img4tool -e -o kernel.macho out.im4p``
 7. これで上記と同様の方法でmacOSを実行可能(デバッグDWARFはなし)
 ```python3 proxyclient/tools/run_guest.py <PATH_TO_EXTRACTED_MACHO> -- "debug=0x14e serial=3 apcie=0xfffffffe -enable-kprintf-spam wdt=-1"```
+
+## GDB/LLDBの使用
+`gdbserver` コマンドは GDB または LLDB に接続できるサーバーの実装を起動します。LLDBがより推奨されます。というのは
+ポインタ認証とDarwinカーネルdyldに対応しているからです。
+LLDBでシンボルを取得するには、カーネル拡張をロードする必要があります。以下のシェルスクリプトは `target.lldb` を生成します。
+これはターゲットを設定し、カーネル拡張をロードする便利なLLDBスクリプトです:
+
+```sh
+echo target create -s kernel.development.t8101.dSYM kernel.development.t8101 > target.lldb
+for k in $(find Extensions); do [ "$(file -b --mime-type $k)" != application/x-mach-binary ] || printf 'image add %q\n' $k; done >> target.lldb
+```
+
+以下のLLDB用コマンドは、生成されたスクリプトをロードし、m1n1に接続します:
+
+```
+command source -e false target.lldb
+process connect unix-connect:///tmp/.m1n1-unix
+```
+
+GDB/LLDBと干渉するハイパーバイザーのコンソールコマンドを実行しないでください。例えば、
+ハイパーバイザーコンソールと GDB/LLDB の両方から同時にブレークポイントを編集しないでください。
 
 # 情報源
 kernelcache作成の情報源: https://kernelshaman.blogspot.com/2021/02/building-xnu-for-macos-112-intel-apple.html

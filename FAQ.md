@@ -1,6 +1,7 @@
-2022/6/30時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
+2022/9/8時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
 
-訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
+訳注: Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
+Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリンクへ置き換え
 
 ---
 
@@ -59,3 +60,6 @@ Mac MiniのHDMIは内部でDisplayPortポートに接続されています。
 
 いいえ！`pacman -Syu` を使ってシステムをアップグレードするだけです。カーネルアップデートは再起動が必要です。
 `needrestart` のようなツールを使って、古いサービスや古いカーネルが動いていないかどうか調べてください。 
+
+## キーボードのキーの2つが入れ替わっています
+これは一部のアップルキーボードに固有の性質です。この問題を解決するには、https://wiki.archlinux.jp/index.php/Apple_Keyboard をお読みください。

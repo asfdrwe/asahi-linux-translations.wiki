@@ -6,7 +6,7 @@
 - [前提](#重要な前提条件)
 - [インストール](#手順1-asahi-linux-minimalをセットアップ)
   * [手順1: Asahi Linux Minimalをセットアップ](#手順1-asahi-linux-minimalをセットアップ)
-  * [手順2: asahi-gentoosupportをclone](手順2-asahi-gentoosupportをclone)
+  * [手順2: asahi-gentoosupportをclone](#手順2-asahi-gentoosupportをclone)
   * [手順3: 最新のLiveCDを入手](#手順3-最新のlivecdを入手)
   * [手順4: Gentoo LiveCDを起動するためにシステムを準備](#手順4-gentoo-livecdを起動するためにシステムを準備)
   * [手順5: Live Imageで再起動](#手順5-live-imageで再起動)

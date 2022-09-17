@@ -1,6 +1,22 @@
-2022/8/3時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2022/9/11時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
+## 目次
+- [はじめに](#はじめに)
+- [前提](#重要な前提条件)
+- [インストール](#手順1:-Asahi-Linux-Minimalをセットアップ)
+  * [手順1: Asahi Linux Minimalをセットアップ](#手順1:-Asahi-Linux-Minimalをセットアップ)
+  * [手順2: asahi-gentoosupportをclone](#Step-2-Clone-asahi-gentoosupport)
+  * [手順3: 最新のLiveCDを入手](#Step-3-Acquire-the-latest-LiveCD)
+  * [手順4: Gentoo LiveCDを起動するためにシステムを準備](#Step-4-Prepare-the-system-for-booting-the-Gentoo-LiveCD)
+  * [手順5: Live Imageで再起動](#Step-5-Reboot-into-the-Live-Image)
+  * [手順6: Asahiのサポートファイルをインストール](#Step-6-Install-Asahi-support-files)
+  * [手順7: 楽しんでください！](#Step-7-Have-fun)
+- [メンテナンス](#Maintenance)
+  * [U-Bootとm1n1のアップデート](#Upgrading-U-Boot-and-m1n1)
+  * [カーネルのアップグレード](#Upgrading-the-kernel)
+  * [Asahi オーバーレイの同期](#Syncing-the-Asahi-overlay)
+
 ## はじめに
 Apple SiliconへのGentooのインストールは通常のamd64マシンにインストールするのと差はありません。
 AsahiインストーラとAsahi Linux Minimal環境を利用して、秘伝のタレバージョンのGentoo LiveCDをブートストラップします。
@@ -16,7 +32,10 @@ AsahiインストーラとAsahi Linux Minimal環境を利用して、秘伝の�
 Asahi スクリプトを正しく動作させるためには、ESP を `/boot/efi` にマウントする必要があることに注意してください。
 よって、`/etc/fstab`にマウントし、そのままにしておくとよいでしょう。
 
-## 重要な前提情報
+Portage オーバーレイを使ったことがない場合は、システムのメンテナンスに関する最後のセクションを何分かかけて読んでください。
+これをきちんと行わないと、重要なシステムアップデートを見逃したり、マシンを起動不能な状態に陥らせたりする可能性があります。
+
+## 重要な前提条件
 
 * カーネルをアップグレードする際には、initramfs を構築するために `genkernel` に `--all-ramdisk-modules` を渡す**必要があります**
   ブートに必要なソフト依存がいくつかあるので、initramfs にすべてのモジュールを入れなかった場合、システムがブートできない状態になります。
@@ -83,3 +102,37 @@ Kbuild は特定の Kconfig オプションについて質問するかもしれ�
 自分に適合するようにカーネルをカスタマイズするのは良いアイデアです。
 実行中のカーネルと initramfs をフォールバックとして保存するのを忘れないでください。
 何か問題が起きたときに GRUB から簡単に起動できます。
+
+## メンテナンス
+システムアップデートの取得と適用は、完全にバニラなGentooのインストールよりも少し複雑です。
+Asahiオーバーレイを同期させ、システムのファームウェアが正しく更新されていることを確認する必要があります。
+
+### U-Bootとm1n1のアップデート
+U-Boot や m1n1 パッケージをアップデートすると、Portage は結果のバイナリを `/usr/lib/asahi-boot/` にのみインストールします。
+m1n1 には `update-m1n1` というスクリプトが含まれており、カーネルをアップデートするたびに root 権限で実行しなければなりません。
+このスクリプトは、カーネル、U-Boot、またはm1n1自体をアップデートするたびに、rootとして実行する必要があります。このスクリプトは、m1n1、
+U-Boot、DeviceTreeのブロブを収集し、単一のバイナリオブジェクトにパッケージングし、EFIシステムパーティションに
+インストールする役割を担っています。
+これがどのように動作するしなぜこのように動作しなければならないのかについての詳細は、 [[Apple-Silicon-MacでのオープンOSエコシステム]] を参照してください。
+
+### カーネルのアップグレード
+カーネルのアップグレードを実行するときは、Stage 2 の m1n1 ペイロードを同時に更新することが極めて重要となります。
+m1n1 Stage 2 には、カーネルがハードウェアを見つけ、適切に調査し、システムを起動するために必要な DeviceTreeブロブが含まれています。
+DeviceTreeは安定しておらず、新しいDT(DeviceTree)を含むカーネルのアップグレードは、システムが起動不能になったり、機能が失われたり、
+新しく新しく有効になった機能を利用できなくなる可能性があります。このようなことが起こらないようにするために、次のコマンドを実行してください。
+
+```bash
+root# update-m1n1
+```
+をカーネルアップグレード後に*毎回*実行してください。
+
+### Asahi オーバーレイの同期
+Asahi 固有のアップデートを受け取るためには、Asahi オーバーレイが同期していることを確認しなければなりません。デフォルトでは
+Portage はこれを行わないでしょう。`emerge --sync` または `emerge-webrsync` に加えて、次のコマンドを実行する必要があります。
+
+```bash
+root# emaint -r asahi sync
+```
+
+をアップデート前に実行してください。パッケージのアップデートを確認するための他の手順は必要ありません。
+この時点で通常と同じようにシステムを更新してください。

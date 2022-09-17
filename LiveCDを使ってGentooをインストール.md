@@ -4,18 +4,18 @@
 ## 目次
 - [はじめに](#はじめに)
 - [前提](#重要な前提条件)
-- [インストール](#手順1:-Asahi-Linux-Minimalをセットアップ)
-  * [手順1: Asahi Linux Minimalをセットアップ](#手順1:-Asahi-Linux-Minimalをセットアップ)
-  * [手順2: asahi-gentoosupportをclone](#Step-2-Clone-asahi-gentoosupport)
-  * [手順3: 最新のLiveCDを入手](#Step-3-Acquire-the-latest-LiveCD)
-  * [手順4: Gentoo LiveCDを起動するためにシステムを準備](#Step-4-Prepare-the-system-for-booting-the-Gentoo-LiveCD)
-  * [手順5: Live Imageで再起動](#Step-5-Reboot-into-the-Live-Image)
-  * [手順6: Asahiのサポートファイルをインストール](#Step-6-Install-Asahi-support-files)
-  * [手順7: 楽しんでください！](#Step-7-Have-fun)
-- [メンテナンス](#Maintenance)
-  * [U-Bootとm1n1のアップデート](#Upgrading-U-Boot-and-m1n1)
-  * [カーネルのアップグレード](#Upgrading-the-kernel)
-  * [Asahi オーバーレイの同期](#Syncing-the-Asahi-overlay)
+- [インストール](#手順1-asahi-linux-minimalをセットアップ)
+  * [手順1: Asahi Linux Minimalをセットアップ](#手順1-asahi-linux-minimalをセットアップ)
+  * [手順2: asahi-gentoosupportをclone](手順2-asahi-gentoosupportをclone)
+  * [手順3: 最新のLiveCDを入手](#手順3-最新のlivecdを入手)
+  * [手順4: Gentoo LiveCDを起動するためにシステムを準備](#手順4-gentoo-livecdを起動するためにシステムを準備)
+  * [手順5: Live Imageで再起動](#手順5-live-imageで再起動)
+  * [手順6: Asahiのサポートファイルをインストール](#手順6-asahiのサポートファイルをインストール)
+  * [手順7: 楽しんでください！](#手順7-楽しんでください！)
+- [メンテナンス](#メンテナンス)
+  * [U-Bootとm1n1のアップデート](#u-bootとm1n1のアップデート)
+  * [カーネルのアップグレード](#)
+  * [Asahi オーバーレイの同期](#asahi-オーバーレイの同期)
 
 ## はじめに
 Apple SiliconへのGentooのインストールは通常のamd64マシンにインストールするのと差はありません。
@@ -56,7 +56,7 @@ rootで `pacman -Syu`(もしくは、 AsahiLinux Desktopをインストールし
 
 `pacman -S git`または`sudo pacman -S git` を実行して、Git をインストールします。
 
-## 手順2: [`asahi-gentoosupport`](https://github.com/chadmed/asahi-gentoosupport) をclone
+## 手順2: [`asahi-gentoosupport`](https://github.com/chadmed/asahi-gentoosupport)をclone
 このリポジトリは Apple Silicon で起動するための LiveCD のセットアップを自動化するものです。これをどこかにcloneして、ディレクトリに入ります。
 
 ## 手順3: 最新のLiveCDを入手

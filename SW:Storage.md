@@ -1,4 +1,4 @@
-2022/3/10時点の[SW:Storage](https://github.com/AsahiLinux/docs/wiki/SW%3AStorage)の翻訳
+2022/9/10時点の[SW:Storage](https://github.com/AsahiLinux/docs/wiki/SW%3AStorage)の翻訳
 
 ---
 # まとめ
@@ -41,7 +41,7 @@ Number  Start (sector)    End (sector)  Size       Code  Name
 ```
 </details>
 
-生のディスクには、標準的な保護されたMBRを持つGPTパーティションテーブルと、3つのパーティションが含まれています。これらはmacOSの/dev/disk0s1、/dev/disk0s2、/dev/disk0s3に対応しています。
+生のディスクには、標準的な保護されたMBRを持つGUIDパーティションテーブルと、3つのパーティションが含まれています。これらはmacOSの/dev/disk0s1、/dev/disk0s2、/dev/disk0s3に対応しています。
 
 3つのパーティションはそれぞれAPFSコンテナで、いくつかのサブボリュームを含んでいます。GUIDの種類は以下の通りです:
 

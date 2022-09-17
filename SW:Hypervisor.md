@@ -1,4 +1,4 @@
-2022/8/24時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2022/9/10時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 ---
 # m1n1ハイパーバイザーでのmacOSの実行
@@ -35,6 +35,7 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 `-B`は出力ファイルを示し、カーネルキャッシュはホームディレクトリの`dev.kc.macho`に書き込まれます。
 
 ## セキュリティ機能を無効にしてmacOSボリュームを準備
+0. macOSボリュームをデフォルトのブート対象に設定
 1. 1trに入り、ターミナルを起動
 2. boot policyでほとんどのセキュリティ機能を無効化。`bputil -nkcas`
 3. SIP を無効化 (bputilがリセットする): `csrutil disable`

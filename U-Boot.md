@@ -1,4 +1,4 @@
-2022/8/9時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
+2022/9/25時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
 
@@ -72,5 +72,6 @@ run bootcmd_usb0
 bootd # デフォルトのU-Bootスクリプトを継続
 reset # 機器を再起動
 poweroff # 機器を完全にシャットダウン
+nvme scan # NVMeディスクを探す(次のコマンドを成功させるのに必要)
 ls nvme 0:4 / # ペアのEFIシステムパーティションの内容を一覧化
 ```

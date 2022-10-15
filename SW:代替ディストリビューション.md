@@ -1,4 +1,4 @@
-2022/8/7時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2022/10/14時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
 
 ---
 コミュニティメンバの何人かがApple Silicon Mac上で他のディストリビューションを使用するためにガイドとビルド済みアーティファクトを提供しています。
@@ -14,3 +14,4 @@
 | NixOS | IRC: tpw_rules氏 (https://github.com/tpwrules) | https://github.com/tpwrules/nixos-m1/blob/main/docs/uefi-standalone.md |
 | Pop!_OS | IRC: Lucy氏 (https://github.com/Absolucy) | https://github.com/pop-os/asahi-pop |
 | Alpine Linux | IRC: mps氏 (https://arvanta.net/alpine) | https://arvanta.net/alpine/install-alpine-m1/ |
+| Ubuntu | https://github.com/tobhe | https://github.com/tobhe/ubuntu-asahi |

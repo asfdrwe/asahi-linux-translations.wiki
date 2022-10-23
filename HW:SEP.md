@@ -11,102 +11,84 @@
 | -------------- | ------------- | ------- |
 | 0x00 | Control/CNTL | エンドポイントプロパティを制御するようにみえる |
 | 0x08 | Secure Biometrics (SBIO) | 生体認証 |
-| 0x0a | SCRD | ユーザ認証に使われる『セキュリティ/SEP 資格マネージャ』」likely "Secure/SEP credential manager" used for user credential auth? |
-| 0x0c | sse  | unknown |
-| 0x0e | HDCP | likely HDCP content protection |
-| 0x10 | xars (according to tracer) | xART setup? |
-| 0x12 | Secure/SEP Key Store | SEP encrypt/decrypt operations and key management |
-| 0x13 | xART manager | manages xARTs, gigalockers and keybags (needed for SKS to start) |
-| 0x14 | hibe (according to tracer) | hibernation related? | 
-| 0x15 | pnon (tracer name) | unknown purpose |
-| 0x17 | skdl | unknown |
-| 0x18 | stac | seems to be linked to the AppleTrustedAccessory extension, perhaps "Secure/SEP Trusted Accessory Connection"? | 
-| 0xFD | Debug | debug endpoint, signals some events to XNU? |
-| 0xFE | Boot254 | Used in sending the IMG4 SEP OS image into SEP memory |
-| 0xFF | Boot255 | Signals to SEP via the BootTZ0 message to proceed booting |
+| 0x0a | SCRD | ユーザ権限認証に使われる『セキュリティ/SEP 権限マネージャ』らしい? |
+| 0x0c | sse  | 不明 |
+| 0x0e | HDCP | HDCPコンテンツ保護らしい |
+| 0x10 | xars (トレーサーより) | xART セットアップ？ |
+| 0x12 | Secure/SEP Key Store | SEP 暗号化・復号操作と鍵管理 |
+| 0x13 | xART manager | xARTsとgigalockersとkeybagsの管理(SKSを開始するの必要)needed for SKS to start) |
+| 0x14 | hibe (トレーサーより) | ハイバネーション関連？ | 
+| 0x15 | pnon (トレーサー名) | 目的不明e |
+| 0x17 | skdl | 不明 |
+| 0x18 | stac | AppleTrustedAccessory拡張にリンクされているらしい、『Secure/SEP Trusted Accessory Connection』に使われる？ | 
+| 0xFD | Debug | デバックエンドポイント、XNUにイベントを送る？debug endpoint, signals some events to XNU? |
+| 0xFE | Boot254 | IMG4 SEP OSイメージをSEPメモリに送るために使用 |
+| 0xFF | Boot255 | ブートを進めるためにBootTZ0メッセージ経由でSEPに信号を送信 |
 
-
-Gigalocker/xARTフォーマット(この情報を提供してくれたsvenに感謝します!)
+Gigalocker/xARTフォーマット(この情報を提供してくれたsven氏に感謝!)
 
 0x00-0x01 - 常に0 (おそらく何らかのバージョン識別子?)
 
-
 0x01-0x12 - UUID/キー (SEPリクエストを識別。SKSによって処理される可能性がある?)
-
 
 0x12-0x16 - 長さ
 
-
 0x16-0x1a - データのCRC(CRC32、ISO-HDLC)
-
 
 0x1a-0x22 - 不明
 
+0x22-ペイロード終端 - ペイロードデータ (最大0x8000)
 
-0x22-end of payload - ペイロードデータ (最大0x8000)
+基本的にSEPによって更新されるキー/バリューストア（keybagデータが格納される場所）。
 
-基本的にSEPによって更新されるキー/バリューストア（キーバッグデータが格納される場所）。
+SEP メッセージの形式:
 
-SEP メッセージの形式。
+bits 0-7 - エンドポイント番号
 
-ビット0～7 - エンドポイント番号
+bits 8-15 - 『タグ』値(制御エンドポイントの場合、受信メッセージと送信メッセージはタグを共有する場合あり)
 
+bits 16-24 - メッセージ『タイプ』（デバッグエンドポイントでは常に0x1）
 
-ビット8～15 - 「タグ」値(制御エンドポイントの場合、受信メッセージと送信メッセージはタグを共有することがある)
+bits 25-31 - メッセージパラメータ（デバッグエンドポイント、これは常にデバッグエンドポイントが応答・情報受信しているエンドポイント）
 
+bits 32-63 - 何らかのデータ(ポインタ、または構成値のいずれかである可能性あり)
 
-ビット16～24 - メッセージの「タイプ」（デバッグエンドポイントでは常に0x1）。
+SEPブートフロー:
+- iBootがSEPファームウェアをプリロード
+- XNUがbootz0メッセージを送信し、SEPを第2段階のブートに移行させる
+- XNUがimg4を送信し、SEPは整合性を検証し、受け入れられた場合はSEP/OSにブート
+- エンドポイントを設定（この部分のデータ収集はまだ終わっておらず、圧倒的に長く最も複雑な部分）
 
+xART initフロー（現時点では不完全であり間違っているかも）:
 
+(メッセージタイプ0は何らかのフェッチリクエスト、メッセージタイプ0x5は個々のlockerに対するフェッチ応答と思われる)
+(タグはgigalocker内のlockerの順番で増えていくらしい)
 
-ビット25-31 - メッセージパラメータ（デバッグエンドポイント、これは常にデバッグエンドポイントが応答している/情報を受信しているエンドポイントである）
-
-
-ビット32-63 - 何らかのデータ(ポインタ、または構成値のいずれかである可能性があります)
-
-SEPブートフロー。
-- iBootはSEPファームウェアをプリロードします。
-- XNUはbootz0メッセージを送信し、SEPを第2段階のブートに移行させます。
-- XNUはimg4を送信し、SEPは整合性を検証し、受け入れられた場合、SEP/OSにブートします。
-- エンドポイントの設定（この部分のデータ収集はまだ終わっていませんが、圧倒的に長く、最も複雑な部分です。）
-
-
-xART initフロー（現時点では不完全であり、間違っているかもしれません）。
-
-
-(メッセージタイプ0は何らかのフェッチリクエスト、メッセージタイプ0x5は個々のロッカーに対するフェッチレスポンスと思われる)
-(タグはギガロッカー内のロッカーの順番で増えていくようです)
-
-
-//???? (おそらく初期化？XNUのブートログに「gigalocker initialization completed」メッセージがあります)
-
+//???? (おそらく初期化？XNUのブートログに『gigalocker initialization completed』メッセージあり)
 
 [cpu1] [SEPTracer@/arm-io/sep] [xarm] >0x0(None) 0000010000000213 (EP=0x13, TAG=0x2, TYPE=0x0, PARAM=0x0, DATA=0x100)
 
+[cpu14] [SEPTracer@/arm-io/sep] [xarm] <0x13(None) 0000000000130113 (EP=0x13, TAG=0x1, TYPE=0x13, PARAM=0x0, DATA=0x0
 
-[cpu14] [SEPTracer@/arm-io/sep] [xarm] <0x13(なし) 0000000000130113 (EP=0x13, TAG=0x1, TYPE=0x13, PARAM=0x0, DATA=0x0)
-
-
-//SEP xARTをギガロッカーから取得(このxART自体が多くのサブロッカーを持っているようだ?)
-
+//SEP xARTをgigalockerから取得(このxART自体が多くのsublockerを持っているらしい？)
 
 [cpu0] [SEPTracer@/arm-io/sep] [xarm] >0x0(None) 0000000000000113 (EP=0x13, TAG=0x1, TYPE=0x0, PARAM=0x0, DATA=0x0)
 
+[cpu10] [SEPTracer@/arm-io/sep] [xarm] <0x0(None) 0000010000000313 (EP=0x13, TAG=0x3, TYPE=0x0, PARAM=0x0, DATA=0x100)
 
-[cpu10] [SEPTracer@/arm-io/sep] [xarm] <0x0(なし) 0000010000000313 (EP=0x13, TAG=0x3, TYPE=0x0, PARAM=0x0, DATA=0x100)
 
 
-SEP後方互換性に関する注意事項。
+SEP後方互換性に関する注記:
 
 SKS IPCはカーネル側とSEP側の両方でネゴシエートされ、両者間で最も互換性の低いバージョンが、メインプロセッサとSEP間の通信に使用されるIPCとなります。
 
-これにより、SEPがアップグレードされても、SEPとOSの互換性が保たれるはずです（古いIPCバージョンが使用されるだけなので）。(潜在的な質問：Linuxドライバでは、これをどのように説明すべきでしょうか？）
+これにより、SEPがアップグレードされても、SEPとOSの互換性が保たれるはずです（古いIPCバージョンが使用されるだけなので）。(潜在的疑問: Linuxドライバではこれをどのように説明すべき？）
 
 
-その他のメモ。
+その他の注釈:
 
-制御エンドポイントは、何かが成功した場合、0x1 のメッセージタイプと入力パラメータで入ってくるリクエストに応答するようです（すべてが順調であれば、SEP 側から ack/okay が来るでしょう）（少なくとも、入力/出力の長さやポインタを設定するメッセージの場合）。
+制御エンドポイントは、何かが成功した場合、0x1 のメッセージタイプと入力パラメータで入ってくるリクエストに応答するようです（すべてが順調であれば、SEP 側から ack/okay が来るはず）（少なくとも、入力/出力の長さやポインタを設定するメッセージの場合）。
 
-SKSは通常モードでは、sepをエンドポイントとするメールボックスメッセージが常に送信されるため、非常に*スパム的です（これは、Appleセキュリティガイドによると、データ保護の仕組みが原因で、これらの多くはgigalockerから/への鍵を取得/更新している可能性が高い）。
+SKSは通常モードでは、sepをエンドポイントとするメールボックスメッセージが常に送信されるため、*非常に*スパム的です（これは、Appleセキュリティガイドによると、データ保護の仕組みが原因で、これらの多くはgigalockerから/への鍵を取得/更新している可能性大）。
 
-シングルユーザーモードはsepをトレースする際に有用で、SKSはほぼスパムにならず、初期の初期化シーケンスを捕捉することができるからです。
+シングルユーザーモードはsepをトレースする際に有用です。SKSがほぼスパムにならず、初期化シーケンスの最初の段階を捕捉することができるからです。

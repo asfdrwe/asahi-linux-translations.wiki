@@ -8,14 +8,13 @@
 * [[アクセラレーターエンジン]]
 
 ### コプロセッサとアクセラレータ
-* [[HW:AGX]] - AppleのPowerVR派生のタイルベースのdeferred renderer(訳注: [遅延レンダラ](https://ja.wikipedia.org/wiki/%E9%81%85%E5%BB%B6%E3%82%B7%E3%82%A7%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0))
+* [[HW:AGX]] - AppleのPowerVR派生のタイルベースの遅延レンダラ(訳注: [deferred renderer](https://ja.wikipedia.org/wiki/%E9%81%85%E5%BB%B6%E3%82%B7%E3%82%A7%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0))
 * [[HW:SEP]] - Secure Enclave(セキュアエンクレーブ)、Appleの暗号・生体認証・セキュリティエンジン
 
 ### プラットフォーム制御論理
 * [[HW:AIC]] - Apple Interrupt Controller, Apple割り込みコントローラ
 * [[HW:WDT]] - Watchdog Timer, ウォッチドックタイマ
 * [[HW:SMC]] - System Management Controller, システム管理コントローラ
-* [[HW:AGX]] - AppleのPowerVR派生のタイルベースの遅延レンダラ(deferred renderer)
 * [[HW:ASC]] - AppleのMailbox風ファームウェアインタフェース
 
 ### プラットフォーム初期化及びに起動

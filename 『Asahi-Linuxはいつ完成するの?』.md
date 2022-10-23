@@ -1,4 +1,4 @@
-2022/2/2時点の["When will Asahi Linux be done?"](https://github.com/AsahiLinux/docs/wiki/%22When-will-Asahi-Linux-be-done%3F%22)の翻訳
+2022/10/17時点の["When will Asahi Linux be done?"](https://github.com/AsahiLinux/docs/wiki/%22When-will-Asahi-Linux-be-done%3F%22)の翻訳
 
 ---
 
@@ -26,8 +26,7 @@ IRCチャンネルでAsahi Linuxはいつ完成するのかと尋ねると、お
 WiFi、Bluetooth、Thunderboltなどの機能がすべて箱から出してすぐに使えることも期待しているでしょう。
 これを実現するには、関連するすべてのカーネルパッチが上流で受け入れられ、ディストリビューションの汎用カーネルに
 取り込まれ、ユーザーの特定のマシンがU-Bootに対応する必要があります。この記事を書いている時点では、
-これらのドライバの多くは `linux-asahi` にすらコミットされておらず、GPUカーネルインターフェイスの
-リバースエンジニアリングの作業さえ始まっていないことを考えると、このポイントはおそらくまだまだ遠いところに
+これらのドライバの多くは `linux-asahi` にすらコミットされていないので、このポイントはおそらくまだまだ遠いところに
 あるのだと思います。このようなことを期待している人たちにとっては、Asahi Linuxはあと1年、いや2年は
 『完成』していないことになりそうです。
 

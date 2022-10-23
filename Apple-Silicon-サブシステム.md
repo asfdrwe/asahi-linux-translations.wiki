@@ -1,4 +1,4 @@
-2022/6/4時点の[Apple Silicon Subsystems](https://github.com/AsahiLinux/docs/wiki/Apple-Silicon-Subsystems)の翻訳
+2022/10/19時点の[Apple Silicon Subsystems](https://github.com/AsahiLinux/docs/wiki/Apple-Silicon-Subsystems)の翻訳
 
 ---
 これらのページは特定のプラットフォームサブシステムの特徴を詳述しています。機能別に大雑把に分類します。
@@ -6,6 +6,10 @@
 ### 一般的概要
 * [[Apple Siliconの紹介]]
 * [[アクセラレーターエンジン]]
+
+### コプロセッサとアクセラレータ
+* [[HW:AGX]] - AppleのPowerVR派生のタイルベースのdeferred renderer(訳注: [遅延レンダラ](https://ja.wikipedia.org/wiki/%E9%81%85%E5%BB%B6%E3%82%B7%E3%82%A7%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0))
+* [[HW:SEP]] - Secure Enclave(セキュアエンクレーブ)、Appleの暗号・生体認証・セキュリティエンジン
 
 ### プラットフォーム制御論理
 * [[HW:AIC]] - Apple Interrupt Controller, Apple割り込みコントローラ

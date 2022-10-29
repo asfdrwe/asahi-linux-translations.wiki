@@ -1,4 +1,4 @@
-2022/4/10時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
+2022/10/27時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
 
 ---
 網羅的な列挙と調査は[[HW:ARM System Registers Dumps]]を参照してください。
@@ -720,3 +720,8 @@ AArch64のFEAT_AFT機能が同様の対応を実装しているが、標準化�
 #### AHCR_EL2
 
 エンコードが不明。ACTLR_EL1[12]と関連。
+
+#### s3_4_c15_c10_4
+
+コアがそのレジスタのコピーに0x3を書き込むとAICv2はそのコアにIRQを送りません。レジスタはコア複合体自身の一部であるので、FIQsは影響を受けません
+(0x1と0x2はこのsysregに有効な値だが効果は不明)。ハードウェアIRQ選択ヒューリスティックに対するある種の『親和性(affinity)』なのかもしれません？

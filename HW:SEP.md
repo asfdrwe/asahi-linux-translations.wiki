@@ -1,4 +1,4 @@
-2022/10/16時点の[HW:SEP](https://github.com/AsahiLinux/docs/wiki/HW:SEP)の翻訳
+2022/10/23時点の[HW:SEP](https://github.com/AsahiLinux/docs/wiki/HW:SEP)の翻訳
 
 ---
 今のところ、SEPの最初のトレースと他のコミュニティメンバーからの事前知識から集めたランダムなメモで、より深く掘り始めると更新されるはずです。

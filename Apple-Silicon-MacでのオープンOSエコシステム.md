@@ -1,4 +1,4 @@
-2022/8/3時点の[Open OS Ecosystem on Apple Silicon Macs](https://github.com/AsahiLinux/docs/wiki/Open-OS-Ecosystem-on-Apple-Silicon-Macs)の翻訳
+2022/10/30時点の[Open OS Ecosystem on Apple Silicon Macs](https://github.com/AsahiLinux/docs/wiki/Open-OS-Ecosystem-on-Apple-Silicon-Macs)の翻訳
 
 訳注: プロジェクトページへのリンクは対応する日本語訳のページに置き換え
 
@@ -220,39 +220,76 @@ Apple Silicon機器は、動作するために多くのファームウェアブ�
 
 ### パッケージ化されたブロブ
 
-現在、Broadcom FullMAC WiFi ファームウェアがパッケージ化されています。これらのブロブも必要であると認識されていますが
-まだパッケージ化されていません:
+現在、次のブロブがパッケージ化されています:
+* Broadcom FullMAC WiFiファームウェア
+* Broadcom Bluetoothファームウェア
+* ASMedia xHCIファームウェア
+* Apple MTP マルチタッチファームウェア (M2マシン)
 
-* Broadcom Bluetooth ファームウェア
+これらのブロブはまだパッケージ化されていません:
 * AVD (Apple Video Decoder) Cortex-M3 ファームウェア
-* USB xHCIファームウェア（4つのUSB-Cポートを持つiMacモデルのみ必要）
 
 Broadcom FullMAC WiFi ファームウェアの命名に関する詳細: 
 https://lore.kernel.org/all/20220104072658.69756-10-marcan@marcan.st/
 
 ### VendorFW パッケージ
 
-スタブOSのインストーラーはIPSWから利用可能なプラットフォームファームウェアを収集し、2つのファイルとしてパッケージ化します。
+スタブOSのインストーラーはIPSWから利用可能なプラットフォームファームウェアを収集し、cpioアーカイブとしてパッケージ化します。
+cpioファイルは次のものを含みます:
 
+* `vendorfw`サブディレクトリ以下の`/lib/firmware` 階層形式のファームウェア (例: `/vendorfw/brcm/foo.bin`)
 * firmware.tar: ファームウェアを含む Tarball。`/lib/firmware` 階層と互換性のある構造 (例: `brcm/foo.bin`)
-* manifest.txt: manifest.txt: 以下の2つの形式の行を含むテキストファイル
+
+* `/vendorfw/.vendorfw.manifest`: 以下のの2つの形式の行を含むテキストファイル:
   * `LINK <src> <tgt>` : ハードリンク
   * `FILE <name> SHA256 <hash>`: ファイル
 
-これらのファイルは、EFIシステムパーティションの `vendorfw` ディレクトリの下に配置されます。
+このcpioは `firmware.cpio` と名付けられ、EFIシステムパーティションの `vendorfw` ディレクトリの下に配置されます。
 
 ### OSの処理
 
-起動したOSはESPをマウントし、`manifest.txt` ファイルを検査します。OS パーティション (存在する場合)に
-インストールされている既存のベンダーファームウェアと異なることが判明した場合、 `firmware.tar` を
- `/lib/firmware` に展開し、両方のマニフェストファイルを比較して ESP のマニフェストに存在しなくなった
-ファイルを削除することで更新します。これはファームウェアを必要とするドライバがロードされる前に実行される
-必要があります。
+理想的には、ブートローダが `firmware.cpio` アーカイブを初期の initrd として直接ロードし、起動した OS が競合状態や複雑な問題を引き起こさずに
+ファームウェアにアクセスできるようにすることです。しかし、この仕組みは直接インストールされたOS を起動する場合にのみ実用的で、
+SB からインストーラを起動する場合はそうでないでしょうし、すべてのブートローダで動作するとは限りません。
 
-あるいは、より複雑な動的ファームウェアロードのメカニズムをサポートするOSは、ファームウェアが要求されたときに 
-`firmware.tar` ファイルを直接読み込むことができます。
+OSはinitrdがブートローダによってロードされたかどうかを確認すべきです。そうでなければ、以下のアルゴリズムを使って initrd を
+見つけ、ロードする必要があります: 
 
-この処理の実装例は、asahi-scripts のリポジトリ 
-[ここ](https://github.com/AsahiLinux/asahi-scripts/blob/main/update-vendor-firmware)で入手できます。
+* `asahi,efi-system-partition` /chosen Device Tree プロパティを探索し、ESP UUID (上記参照) を見つける。見つからなければ中断
+* 内部 NVMe ドライバをロードし、デバイスが利用可能になるまで待機
+* 上記で取得した UUID を使用して ESP を見つける
+* ESPをマウント（読み取り専用でかまわない）
+* /vendorfw/firmware.cpio ファイルを見つける
+* 必要に応じて伸長するか利用可能にする
 
-インストーラを再実行することでスタブ OS をアップグレードしたユーザからの 変更を拾うために、ファームウェアパッケージは起動毎にチェックされる必要があります。これはまれなことでしょうがきちんと対応する価値があります。
+OS は、ロードされたファームウェアが現在のブートの間はメモリ内に保持されることを確認する必要があります。
+
+#### Linux特有の話
+
+Linuxに対して、`/lib/firmware/vendor` を Linux カーネルのファームウェアロードのパスリストに 追加するパッチを提案します。
+これにより、vendorファームウェアをディストリビューションが管理するファームウェア (例:Linux-firmware) から分離したままにでき、
+tmpfs や他のマウントに格納してrootファイルシステム(これは不変の可能性あり)から分離できることを意味します。また、必要であれば、
+linux-firmwareでインストールされたファームウェアを上書きすることもできます（私たちはこれを想定していませんが、必要なときに
+オプションを持っていると便利です）。
+
+ディストリビューションは、初期にロードされたファームウェアをカーネルが直接ロードできるように、`/lib/firmware/vendor -> /vendorfw` 
+シンボリックリンクを持つ initramfs を出荷すべきです。可能であれば、ブートローダが CPIO を直接ロードするようにすべきです。
+しかし、これは、外部ブートシナリオや、/boot が直接 ESP でない場合には、難しいかもしれません。フォールバックシナリオに
+対応するために、いくつかの要件があります:
+
+* ファームウェアを必要とするすべてのドライバは、モジュールとしてビルドする必要あり
+* ファームウェアはudevが起動する*前に*展開されロードされる必要あり。これはudevが任意にモジュールのロードとデバイスのプローブを
+引き起こすことができるからで(直接トリガーされていなくてもinitramfsが実行中にカーネルは例えばPCIデバイスを発見可能)、
+これにより必要なときにファームウェアが利用できない競合状態が発生
+
+それから、initramfsはこのファームウェアを最終的なrootファイルシステムに転送しなければなりません。このために推奨される仕組みは、
+対象のrootファイルシステムツリーの下の `/lib/firmware/vendor` に tmpfs をマウントして、そこにファームウェアをコピーすることです。
+
+Linux 用の実装例は [asahi-scripts](https://github.com/AsahiLinux/asahi-scripts/blob/main/initcpio/hooks/asahi) リポジトリで見ることができます。
+
+もし `/boot` が ESP のマウントポイントであれば (つまり GRUB とカーネルが ESP に直接インストールされていれば)、 純正 GRUB で直接 CPIO ロードすることが可能で、
+`/etc/default/grub` で `GRUB_EARLY_INITRD_LINUX_STOCK=vendorfw/firmware.cpio` を使用します。
+
+注意: この文書の [古いバージョン](https://github.com/asfdrwe/asahi-linux-translations/wiki/Apple-Silicon-Mac%E3%81%A7%E3%81%AE%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3OS%E3%82%A8%E3%82%B3%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0/160e0027edbb97743be3aa1daff7d479e72d5614#%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E5%8C%96%E3%81%95%E3%82%8C%E3%81%9F%E3%83%96%E3%83%AD%E3%83%96) では、rootファイルシステム上のファームウェアの
+ tarball とインクリメンタルアップデートによる代替機構を提案していました。これはエラーが起こりやすく、initramfs が関与していないときには不十分であり、
+不変root セットアップ(immutable-root setups)と互換性がないので、現在は非推奨です。

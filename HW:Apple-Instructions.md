@@ -1,4 +1,4 @@
-2022/6/9時点の[HW:Apple Instructions](https://github.com/AsahiLinux/docs/wiki/HW%3AApple-Instructions/)の翻訳
+2022/11/5時点の[HW:Apple Instructions](https://github.com/AsahiLinux/docs/wiki/HW%3AApple-Instructions/)の翻訳
 
 ---
 Appleのプロプライエタリな命令が0x0020xxxxの範囲にあります。
@@ -24,7 +24,8 @@ Appleのプロプライエタリな命令が0x0020xxxxの範囲にあります�
 002012e0 - 0020143f 未知の命令によるフォールト
 
 *00201400 gexit。ガードモードを終了。macOSで使用。何らかの有効化が必要（デフォルトではフォールト）
-*00201420 genter。ガードモードを開始。macOSで使用。何らかの有効化が必要（デフォルトではフォールト）
+*00201420 genter | imm5 。ガードモードを開始。macOSで使用。何らかの有効化が必要（デフォルトではフォールト）
+    imm5 は ESR_GLx[5:0] に保存
 
 00201440｜rA at_as1elx、アドレスを変換。同じレジスターで返す。
    [63:56] 変換用 MAIR 属性 (インデックスではない！)

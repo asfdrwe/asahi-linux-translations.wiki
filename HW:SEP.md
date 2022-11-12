@@ -1,4 +1,4 @@
-2022/10/23時点の[HW:SEP](https://github.com/AsahiLinux/docs/wiki/HW:SEP)の翻訳
+2022/11/8時点の[HW:SEP](https://github.com/AsahiLinux/docs/wiki/HW:SEP)の翻訳
 
 ---
 今のところ、SEPの最初のトレースと他のコミュニティメンバーからの事前知識から集めたランダムなメモで、より深く掘り始めると更新されるはずです。
@@ -20,7 +20,7 @@
 | 0x14 | hibe (トレーサーより) | ハイバネーション関連？ | 
 | 0x15 | pnon (トレーサー名) | 目的不明e |
 | 0x17 | skdl | 不明 |
-| 0x18 | stac | AppleTrustedAccessory拡張にリンクされているらしい、『Secure/SEP Trusted Accessory Connection』に使われる？ | 
+| 0x18 | stac | AppleTrustedAccessory拡張にリンク、おそらく『Secure/SEP Trusted Accessory Connection』 | 
 | 0xFD | Debug | デバックエンドポイント、XNUにイベントを送る？debug endpoint, signals some events to XNU? |
 | 0xFE | Boot254 | IMG4 SEP OSイメージをSEPメモリに送るために使用 |
 | 0xFF | Boot255 | ブートを進めるためにBootTZ0メッセージ経由でSEPに信号を送信 |

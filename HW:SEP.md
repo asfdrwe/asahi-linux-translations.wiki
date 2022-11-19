@@ -1,4 +1,4 @@
-2022/11/8時点の[HW:SEP](https://github.com/AsahiLinux/docs/wiki/HW:SEP)の翻訳
+2022/11/16時点の[HW:SEP](https://github.com/AsahiLinux/docs/wiki/HW:SEP)の翻訳
 
 ---
 今のところ、SEPの最初のトレースと他のコミュニティメンバーからの事前知識から集めたランダムなメモで、より深く掘り始めると更新されるはずです。
@@ -14,7 +14,7 @@
 | 0x0a | SCRD | ユーザ権限認証に使われる『セキュリティ/SEP 権限マネージャ』らしい? |
 | 0x0c | sse  | 不明 |
 | 0x0e | HDCP | HDCPコンテンツ保護らしい |
-| 0x10 | xars (トレーサーより) | xART セットアップ？ |
+| 0x10 | xars (トレーサーより) | xART セットアップ？ スタートアップ・シャットダウン関連 |
 | 0x12 | Secure/SEP Key Store | SEP 暗号化・復号操作と鍵管理 |
 | 0x13 | xART manager | xARTsとgigalockersとkeybagsの管理(SKSを開始するの必要)needed for SKS to start) |
 | 0x14 | hibe (トレーサーより) | ハイバネーション関連？ | 
@@ -25,19 +25,15 @@
 | 0xFE | Boot254 | IMG4 SEP OSイメージをSEPメモリに送るために使用 |
 | 0xFF | Boot255 | ブートを進めるためにBootTZ0メッセージ経由でSEPに信号を送信 |
 
-Gigalocker/xARTフォーマット(この情報を提供してくれたsven氏に感謝!)
-
-0x00-0x01 - 常に0 (おそらく何らかのバージョン識別子?)
-
-0x01-0x12 - UUID/キー (SEPリクエストを識別。SKSによって処理される可能性がある?)
-
-0x12-0x16 - 長さ
-
-0x16-0x1a - データのCRC(CRC32、ISO-HDLC)
-
-0x1a-0x22 - 不明
-
-0x22-ペイロード終端 - ペイロードデータ (最大0x8000)
+Gigalocker/xART フォーマット(この情報を提供してくれたsven氏に感謝!):
+| セクション開始-セクション終了 | 説明 |
+| ------------------------- | ----------- |
+| 0x00-0x01 | 常に0 (おそらく何らかのバージョン識別子?) |
+| 0x01-0x12 | UUID/キー (SKSのキー識別子？) |
+| 0x12-0x16 | キーの長さlength of key |
+| 0x16-0x1a | ラップしたキーのCRC |
+| 0x1a-0x22 | 目的不明|
+| 0x22-ペイロードの終端 | ペイロード・ラップしたkeybagデータ |
 
 基本的にSEPによって更新されるキー/バリューストア（keybagデータが格納される場所）。
 
@@ -47,7 +43,7 @@ bits 0-7 - エンドポイント番号
 
 bits 8-15 - 『タグ』値(制御エンドポイントの場合、受信メッセージと送信メッセージはタグを共有する場合あり)
 
-bits 16-24 - メッセージ『タイプ』（デバッグエンドポイントでは常に0x1）
+bits 16-24 - メッセージ『タイプ』（デバッグエンドポイントでは0x1）
 
 bits 25-31 - メッセージパラメータ（デバッグエンドポイント、これは常にデバッグエンドポイントが応答・情報受信しているエンドポイント）
 
@@ -64,7 +60,8 @@ xART initフロー（現時点では不完全であり間違っているかも�
 (メッセージタイプ0は何らかのフェッチリクエスト、メッセージタイプ0x5は個々のlockerに対するフェッチ応答と思われる)
 (タグはgigalocker内のlockerの順番で増えていくらしい)
 
-//???? (おそらく初期化？XNUのブートログに『gigalocker initialization completed』メッセージあり)
+```c:
+//Gigalockerの初期化 (TODO: 以後のOSバージョンで同じフォーマットが使われるか確認)
 
 [cpu1] [SEPTracer@/arm-io/sep] [xarm] >0x0(None) 0000010000000213 (EP=0x13, TAG=0x2, TYPE=0x0, PARAM=0x0, DATA=0x100)
 
@@ -76,7 +73,20 @@ xART initフロー（現時点では不完全であり間違っているかも�
 
 [cpu10] [SEPTracer@/arm-io/sep] [xarm] <0x0(None) 0000010000000313 (EP=0x13, TAG=0x3, TYPE=0x0, PARAM=0x0, DATA=0x100)
 
+```
 
+
+
+SEPトラストアクセサリーの注記:
+
+```c:
+//ping
+[cpu0] [SEPTracer@/arm-io/sep] [stac] >0xf(None) 00000000000ffc18 (EP=0x18, TAG=0xfc, TYPE=0xf, PARAM=0x0, DATA=0x0)
+//pong
+[cpu0] [SEPTracer@/arm-io/sep] [stac] <0xf(None) 00000000000ffc18 (EP=0x18, TAG=0xfc, TYPE=0xf, PARAM=0x0, DATA=0x0)
+```
+
+AppleTrustedAccessoryはおそらく外部キーボード上のタッチIDセンサーに対してこのエンドポイントと対話します。
 
 SEP後方互換性に関する注記:
 
@@ -91,4 +101,24 @@ SKS IPCはカーネル側とSEP側の両方でネゴシエートされ、両者�
 
 SKSは通常モードでは、sepをエンドポイントとするメールボックスメッセージが常に送信されるため、*非常に*スパム的です（これは、Appleセキュリティガイドによると、データ保護の仕組みが原因で、これらの多くはgigalockerから/への鍵を取得/更新している可能性大）。
 
-シングルユーザーモードはsepをトレースする際に有用です。SKSがほぼスパムにならず、初期化シーケンスの最初の段階を捕捉することができるからです。
+シングルユーザーモードはトレースする際に有用です。SKSがほぼスパムにならず、初期化シーケンスを捕捉することができるからです。
+
+
+
+疑問点:
+
+- エンドポイントが有効になったとAPにデバックエンドポイントが伝える時、『DATA』フィールドは0x2020202または0x1010101または0x0または0x2020404の値を保持
+
+- なぜxarsエンドポイントとxarmエンドポイントの両方が存在する？
+
+- エンドポイント設定中の最初期にSEP共有メモリバッファの一つの部分が最初の32ビットワードの下位バイトを02から1fに変更。これはなぜ？これは設定ビット？macOSかSEP OSが実行？
+
+- one part of the SEP shared mem buffer at the very beginning during endpoint setup changes the lower byte of the first 32-bit word from 02 to 1f. why would that be? is that a configuration bit? is that done by macOS or the SEP OS?
+
+
+
+TODO:
+
+- すべてのエンドポイントのメッセージタイプとタグの表を作成
+
+- gigalockerがどのように生成されるかキャプチャ（これは長期的なもの)

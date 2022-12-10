@@ -1,4 +1,4 @@
-2022/10/30時点の[Open OS Ecosystem on Apple Silicon Macs](https://github.com/AsahiLinux/docs/wiki/Open-OS-Ecosystem-on-Apple-Silicon-Macs)の翻訳
+2022/12/5時点の[Open OS Ecosystem on Apple Silicon Macs](https://github.com/AsahiLinux/docs/wiki/Open-OS-Ecosystem-on-Apple-Silicon-Macs)の翻訳
 
 訳注: プロジェクトページへのリンクは対応する日本語訳のページに置き換え
 
@@ -64,7 +64,7 @@ OS インストーラにとって、ほとんど関わることでしょう。�
 
 ### ブートの概要
 
-リファレンス Linux システムの典型的なブートは、上記のブートフローのセクションの続きで、次のようになります。
+リファレンス Linux システムの典型的なブートは、[[ブートフロー|Apple Siliconの紹介#ブートフロー]]セクションの続きで、次のようになります。
 
 * iBoot2 が m1n1 のビルドであるカスタムカーネルをロード
 * m1n1ステージ1を実行

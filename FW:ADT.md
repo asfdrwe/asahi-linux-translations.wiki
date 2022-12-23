@@ -1,4 +1,4 @@
-2022/9/1時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
+2022/12/22時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
 
 ---
 
@@ -48,7 +48,7 @@ im4pファイルを下記ディレクトリからコピーしてください。M
 シンボリックリンクされている可能性があるので `Volumes/Macintosh HD/` から起動してみてください。
 それでもアクセスできない場合は、以前からの`sudo find . -type f -name '*.im4p'`を試してみてください。
 
-そして、imp4tool を使って dt.bin を抽出します。
+そして、img4tool を使って dt.bin を抽出します。
 
 ```
 img4tool -e DeviceTree.j274ap.im4p -o j274.bin

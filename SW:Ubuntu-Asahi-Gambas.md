@@ -5,7 +5,7 @@ M1 Air上のUbuntu 22.10 Asahiで検証しています。
 
 https://gambas.sourceforge.net
 
-パッケージをインストールする間はrootで:
+パッケージをインストールする間はrootで実行。
 ```
 sudo su
 
@@ -34,7 +34,7 @@ git libssl-dev
 exit
 ```
 
-一般ユーザで:
+一般ユーザで実行。
 ```
 ./reconf-all
 

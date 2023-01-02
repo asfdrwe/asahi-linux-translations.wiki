@@ -56,7 +56,7 @@ sudo make install
 
 https://wiki.qemu.org/Documentation/Networking
 
-## ReactOS でのネットワク
+## ReactOS でのネットワーク
 
 https://reactos.org
 

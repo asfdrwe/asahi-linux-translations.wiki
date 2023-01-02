@@ -1,7 +1,7 @@
 2023/1/1時点の[SW:Ubuntu Asahi Qemu](https://github.com/AsahiLinux/docs/wiki/SW%3AUbuntu-Asahi-Gambas)の翻訳
 
 ---
-M1 Air上でUbuntu 22.10 Asahiを検証しました。
+M1 Air上のUbuntu 22.10 Asahiで検証しています。
 
 virt-managerもインストールしています。
 

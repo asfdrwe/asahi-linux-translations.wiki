@@ -51,7 +51,7 @@ Asahi Linux Minimal(最小ディスクサイズ以上、12GBで動作) をイン
 この環境には、iwdとNetworkManagerが付属しており、WiFiを設定することができます。
 が付属しています。Ethernet接続は、起動時に自動的に処理されるはずです。
 
-`etc/pacman.conf`内で `[asahi]` を `[asahi-dev]` に変更して `asahi-dev` リポジトリに切り替えてください。
+`/etc/pacman.conf`内で `[asahi]` を `[asahi-dev]` に変更して `asahi-dev` リポジトリに切り替えてください。
 
 rootで `pacman -Syu`(もしくは、 AsahiLinux Desktopをインストールした場合、`sudo pacman -Syu`) を
 実行して、システムをアップデートします。Asahi Linuxに再起動します。

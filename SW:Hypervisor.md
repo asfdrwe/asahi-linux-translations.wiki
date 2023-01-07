@@ -1,4 +1,6 @@
-2022/10/15時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2023/1/6時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+
+訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 
 ---
 # m1n1ハイパーバイザーでのmacOSの実行
@@ -11,7 +13,7 @@ Apple から入手した開発用カーネルを実行することができま�
 
 macOS のセカンドコピーをインストールするには、いくつかのステップを完了する必要があります:
 
-1. macOS パーティションにセカンドボリュームを作成: `sudo diskutil APFS addVolume disk4 APFS macOSTest -mountpoint /System/Volumes/macOSTest`。
+1. macOS パーティションにセカンドボリュームを作成: `diskutil apfs addVolume disk4 APFS macOSTest -mountpoint /Volumes/macOSTest``。
 disk4 とボリューム名 (つまり macOSTest) を特定のシステム/環境設定用に変更。 注意: このロールをシステムロールにしない。そうしないと、既存のシステム 
 (1TR内に有効なユーザーが存在しない) が混乱
 2. macOSをダウンロードしインストール。macOSの特定のバージョンのインストーラをダウンロードするにはコマンド`softwareupdate --fetch-full-installer --full-installer-version 12.3`を使用。12.3は必要なバージョンに置き換える。インストーラはアプリケーションフォルダ内にあり。保存したい場合はここからコピー。
@@ -51,7 +53,10 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 1. 1trに入り、ターミナルを起動
 2. boot policyでほとんどのセキュリティ機能を無効化。`bputil -nkcas`
 3. SIP を無効化 (bputilがリセットする): `csrutil disable`
-4. カスタムブートオブジェクトとしてm1n1をインストール
+4. カスタムブートオブジェクトとして[m1n1](https://github.com/asfdrwe/asahi-linux-translations/wiki/m1n1:%E3%83%A6%E3%83%BC%E3%82%B6%E3%82%AC%E3%82%A4%E3%83%89)m1n1をインストール
+```
+kmutil configure-boot -c build/m1n1.bin --raw --entry-point 2048 --lowest-virtual-address 0 -v /Volumes/macOSTest
+```
 
 ## m1n1 ハイパーバイザー下での開発用カーネルの起動
 

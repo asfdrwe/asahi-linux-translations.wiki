@@ -1,4 +1,4 @@
-2022/10/31時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2023/1/5時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## 目次
@@ -50,6 +50,8 @@ USE フラグを付けてコンパイルする必要があります。そうし�
 Asahi Linux Minimal(最小ディスクサイズ以上、12GBで動作) をインストールし、ネットワークの設定を行います。
 この環境には、iwdとNetworkManagerが付属しており、WiFiを設定することができます。
 が付属しています。Ethernet接続は、起動時に自動的に処理されるはずです。
+
+`etc/pacman.conf`内で `[asahi]` を `[asahi-dev]` に変更して `asahi-dev` リポジトリに切り替えてください。
 
 rootで `pacman -Syu`(もしくは、 AsahiLinux Desktopをインストールした場合、`sudo pacman -Syu`) を
 実行して、システムをアップデートします。Asahi Linuxに再起動します。

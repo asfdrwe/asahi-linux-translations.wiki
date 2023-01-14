@@ -1,6 +1,6 @@
 2023/1/10時点の[SW:Ubuntu Asahi Mesa](https://github.com/AsahiLinux/docs/wiki/SW:Ubuntu-Asahi-Mesa)の翻訳
 
-訳注:Asahi Linuxブログへのリンクは対応する日本語訳へ編くお
+訳注:Asahi Linuxブログへのリンクは対応する日本語訳へ変更
 
 ---
 アクセラレーテッドグラフィックス用です。Ubuntu 22.10 Asahi on M1 Airでテストしました。

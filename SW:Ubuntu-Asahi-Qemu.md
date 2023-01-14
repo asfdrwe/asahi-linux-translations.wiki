@@ -1,7 +1,11 @@
-2023/1/1時点の[SW:Ubuntu Asahi Qemu](https://github.com/AsahiLinux/docs/wiki/SW%3AUbuntu-Asahi-Gambas)の翻訳
+2023/1/11時点の[SW:Ubuntu Asahi Qemu](https://github.com/AsahiLinux/docs/wiki/SW%3AUbuntu-Asahi-Gambas)の翻訳
+
+訳注:wikiへのURLでのリンクは日本語wikiへのリンクに置き換え
 
 ---
 M1 Air上のUbuntu 22.10 Asahiで検証しています。
+
+他のUbuntu Asahiインストール情報は [SW:代替ディストリビューション](https://github.com/asfdrwe/asahi-linux-translations/wiki/SW:%E4%BB%A3%E6%9B%BF%E3%83%87%E3%82%A3%E3%82%B9%E3%83%88%E3%83%AA%E3%83%93%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3) 参照
 
 virt-managerもインストールしています。
 
@@ -56,7 +60,7 @@ sudo make install
 
 https://wiki.qemu.org/Documentation/Networking
 
-## ReactOS でのネットワーク
+##　ネットワーク対応 ReactOS x86 32bit
 
 https://reactos.org
 
@@ -85,3 +89,117 @@ qemu-system-i386 -m 3G -drive if=ide,index=0,media=disk,file=ReactOS.qcow2 \
 ```
 
 それから`./start.sh`を実行します。
+
+## ネットワーク対応 WinXP x86 32bit
+
+1) 80GBの拡張可能なハードディスクイメージを作成:
+```
+qemu-img create -f qcow2 winxp.qcow2 80G
+```
+2) winxp.isoからインストール開始
+
+`start.sh`を編集し`chmod +x start.sh`で実行可能にします。ここの `-m 4G` は 4 GB RAMの意味:
+```
+qemu-system-i386 -m 4G -drive if=ide,index=0,media=disk,file=winxp.qcow2 \
+-drive if=ide,index=2,media=cdrom,file=winxp.iso -boot order=d \
+-serial stdio -netdev user,id=n0 -device rtl8139,netdev=n0
+```
+3) インストール後、isoを外してブート
+```
+qemu-system-i386 -m 4G -drive if=ide,index=0,media=disk,file=winxp.qcow2 \
+-boot order=c \
+-serial stdio -netdev user,id=n0 -device rtl8139,netdev=n0
+```
+
+## ネットワーク対応　Win10 x86_64
+
+1) 80GBの拡張可能なハードディスクイメージを作成:
+```
+qemu-img create -f qcow2 win10.qcow2 80G
+```
+2) win10.isoからインストール開始
+
+`start.sh`を編集し`chmod +x start.sh`で実行可能にします。ここの `-m 4G` は 4 GB RAMの意味:
+```
+qemu-system-x86_64 -m 4G -drive if=ide,index=0,media=disk,file=win10.qcow2 \
+-drive if=ide,index=2,media=cdrom,file=win10.iso -boot order=d \
+-serial stdio -netdev user,id=n0 -device rtl8139,netdev=n0
+```
+3) インストール後、isoを外してブート
+```
+qemu-system-x86_64 -m 4G -drive if=ide,index=0,media=disk,file=win10.qcow2 \
+-boot order=c \
+-serial stdio -netdev user,id=n0 -device rtl8139,netdev=n0
+```
+
+## ネットワーク対応 Win11 x86_64
+
+1) 80GBの拡張可能なハードディスクイメージを作成:
+```
+qemu-img create -f qcow2 win11.qcow2 80G
+```
+2) win11.isoからインストール開始
+
+`start.sh`を編集し`chmod +x start.sh`で実行可能にします。ここの `-m 4G` は 4 GB RAMの意味、`-usbdevice tablet`はマウスをより正確に使えるようにする:
+```
+qemu-system-x86_64 -hda win11.qcow2 -cdrom win11.iso -boot d \
+-smp 2 -m 4G -usbdevice tablet \
+-serial stdio -netdev user,id=n0 -device rtl8139,netdev=n0
+```
+
+3) Win11インストール時
+
+a) バイパスレジストリキーを使用(訳注:インストール時のTPMチェックの無効化):
+
+https://blogs.oracle.com/virtualization/post/install-microsoft-windows-11-on-virtualbox
+
+b) UEFI と TPMの検討とそれを有効にする方法、未検証:
+
+- https://getlabsdone.com/how-to-install-windows-11-on-kvm/
+- https://getlabsdone.com/how-to-enable-tpm-and-secure-boot-on-kvm/
+- https://github.com/stefanberger/swtpm/wiki
+- https://www.reddit.com/r/AsahiLinux/comments/y7hplo/virtual_machines_on_asahi_linux/
+- https://that.guru/blog/uefi-secure-boot-in-libvirt/
+- https://www.reddit.com/r/AsahiLinux/comments/107m4nb/windows_vm_on_asahi_qemukvm_virtmanager/
+
+```
+sudo apt-get install dh-autoreconf libssl-dev \
+     libtasn1-6-dev pkg-config libtpms-dev \
+     net-tools iproute2 libjson-glib-dev \
+     libgnutls28-dev expect gawk socat \
+     libseccomp-dev make -y
+git clone https://github.com/stefanberger/swtpm
+cd swtpm
+./autogen.sh --with-openssl --prefix=/usr
+make -j4
+make -j4 check
+sudo make install
+```
+
+4) インストール後、isoを外してブート
+```
+qemu-system-x86_64 -hda win11.qcow2 -boot c \
+-smp 2 -m 8G -usbdevice tablet \
+-serial stdio -netdev user,id=n0 -device rtl8139,netdev=n0
+```
+
+## ネットワーク対応 Ubuntu x86_64
+
+1) 80GBの拡張可能なハードディスクイメージを作成::
+```
+qemu-img create -f qcow2 ubuntu.qcow2 80G
+```
+2) ubuntu.isoからインストール開始
+
+`start.sh`を編集し`chmod +x start.sh`で実行可能にします。ここの `-m 4G` は 4 GB RAMの意味:
+```
+qemu-system-x86_64 -m 4G -drive if=ide,index=0,media=disk,file=ubuntu.qcow2 \
+-drive if=ide,index=2,media=cdrom,file=ubuntu.iso -boot order=d \
+-serial stdio -netdev user,id=n0 -device rtl8139,netdev=n0
+```
+3) インストール後、isoを外してブート
+```
+qemu-system-x86_64 -m 4G -drive if=ide,index=0,media=disk,file=ubuntu.qcow2 \
+-boot order=c \
+-serial stdio -netdev user,id=n0 -device rtl8139,netdev=n0
+```

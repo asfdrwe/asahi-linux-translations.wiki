@@ -53,7 +53,7 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 1. 1trに入り、ターミナルを起動
 2. boot policyでほとんどのセキュリティ機能を無効化。`bputil -nkcas`
 3. SIP を無効化 (bputilがリセットする): `csrutil disable`
-4. カスタムブートオブジェクトとして[m1n1](https://github.com/asfdrwe/asahi-linux-translations/wiki/m1n1:%E3%83%A6%E3%83%BC%E3%82%B6%E3%82%AC%E3%82%A4%E3%83%89)m1n1をインストール
+4. カスタムブートオブジェクトとして[m1n1](https://github.com/asfdrwe/asahi-linux-translations/wiki/m1n1:%E3%83%A6%E3%83%BC%E3%82%B6%E3%82%AC%E3%82%A4%E3%83%89)をインストール
 ```
 kmutil configure-boot -c build/m1n1.bin --raw --entry-point 2048 --lowest-virtual-address 0 -v /Volumes/macOSTest
 ```

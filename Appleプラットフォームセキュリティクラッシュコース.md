@@ -2,8 +2,6 @@
 
 訳注: wikiへのリンクは対応する日本語訳へのリンクに書き換え。セキュリティモードの訳語は[Appleの文書](https://support.apple.com/ja-jp/guide/security/sec7d92dc49f/web)の訳語に従っています。
 
-(まだ作業中 2023/1/21)
-
 ---
 ## はじめに
 Apple Siliconプラットフォームは、適切に構成されたシステムを提供するために、1から設計されました。

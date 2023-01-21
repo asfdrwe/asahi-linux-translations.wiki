@@ -1,4 +1,4 @@
-2023/1/5時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2023/1/17時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## 目次
@@ -28,9 +28,6 @@ AsahiインストーラとAsahi Linux Minimal環境を利用して、秘伝の�
 
 この案内ではAsahi Linux のインストーラに慣れていることを前提にし、インストーラの使い方を説明することはありません。
 を使用する手順を説明しません。
-
-Asahi スクリプトを正しく動作させるためには、ESP を `/boot/efi` にマウントする必要があることに注意してください。
-よって、`/etc/fstab`にマウントし、そのままにしておくとよいでしょう。
 
 Portage オーバーレイを使ったことがない場合は、システムのメンテナンスに関する最後のセクションを何分かかけて読んでください。
 これをきちんと行わないと、重要なシステムアップデートを見逃したり、マシンを起動不能な状態に陥らせたりする可能性があります。

@@ -1,6 +1,7 @@
 2023/1/14時点の[Apple Platform Security Crash Course](https://github.com/AsahiLinux/docs/wiki/Apple-Platform-Security-Crash-Course)の翻訳
 
 訳注: wikiへのリンクは対応する日本語訳へのリンクに書き換え。
+まだ作業中
 
 ---
 ## はじめに

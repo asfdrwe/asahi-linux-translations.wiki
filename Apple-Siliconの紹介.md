@@ -1,4 +1,4 @@
-2022/3/25時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
+2023/1/27時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
 
 訳注:プロジェクトページへのリンクは対応する日本語訳ページへのリンクに置き換え
 
@@ -362,7 +362,7 @@ OSはADTを解析して、マシンおよびブート固有の重要な情報を
 | AVD      | SoC      | Apple Video Decoder                 | いいえ        | XNU内蔵    | OS           | OS          | ~40 KB
 | SECDIS   | SECDIS   | セキュアマイク/カメラ無効化FPGA \*5     | いいえ        | オンチップフラッシュ      | 自身         | 自身        | 設計上アップグレード不可
 | IPD      | IPD      | 入力機器 (タッチパッド/キーボード) \*5 | いいえ        | Preboot/フラッシュ \*6  | 自身         | 自身        | ~900 KB (~384 KB 圧縮)
-| MT       | DFR      | タッチバー (DFR) マルチタッチ \*7      | いいえ        | Preboot/フラッシュ? \*6 | 自身?        | 自身?       | ~60 KB
+| MT       | DFR      | タッチバー (DFR) マルチタッチ \*7      | いいえ        | Preboot | OS        | OS       | ~60 KB
 | XHCI     | ASM3142  | PCI xHCI USB コントローラ \*8         | いいえ        | XNU組み込み    | OS           | OS          | ~128 KB
 | WLAN     | WLBT     | Wi-Fi (Broadcom FullMAC)            | いいえ        | OSファイルシステム      | OS           | OS          | ~1.4 MB (~700 KB 圧縮)
 | BT       | WLBT     | Bluetooth (Broadcom)                | いいえ        | OSファイルシステム      | OS           | OS          | ~470 KB (~280 KB 圧縮)

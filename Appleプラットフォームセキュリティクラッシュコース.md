@@ -1,4 +1,4 @@
-2023/1/14時点の[Apple Platform Security Crash Course](https://github.com/AsahiLinux/docs/wiki/Apple-Platform-Security-Crash-Course)の翻訳
+2023/2/3時点の[Apple Platform Security Crash Course](https://github.com/AsahiLinux/docs/wiki/Apple-Platform-Security-Crash-Course)の翻訳
 
 訳注: wikiへのリンクは対応する日本語訳へのリンクに書き換え。セキュリティモードの訳語は[Appleの文書](https://support.apple.com/ja-jp/guide/security/sec7d92dc49f/web)の訳語に従っています。
 
@@ -172,8 +172,8 @@ Asahiのようなプロジェクトが不可避であることを、会社のど
 どんな状況でも、macOSのコンテナを汚染しようとしないことです。
 
 ### 私たちはどのようにこの契約を守っているか
-Asahi Linuxは、有効なOSとして認識されるような正しいファイル構造を持つ小さなAPFSコンテナを作成します。
+Asahi Linuxは、有効なOSとして認識されるような正しいファイル構造を持つ小さなAPFSコンテナとボリュームセットを作成します。
 そして、Appleのツールを使ってセキュリティを制限なしに設定し、m1n1をその署名されたブートオブジェクトとして登録します。
-私たちは*他のどの*APFSコンテナのセキュリティ設定も変更することはありませんし、今後も変更することはありません。
-AppleのセキュリティポリシーがAsahiコンテナに影響を与えることｍありません。
+私たちは*他のどの*OSボリュームのセキュリティ設定も変更することはありませんし、今後も変更することはありません。
+AppleのセキュリティポリシーがAsahiボリュームに影響を与えることはありません。
 詳しくは [[Apple Silicon MacでのオープンOSエコシステム]] をご覧ください。

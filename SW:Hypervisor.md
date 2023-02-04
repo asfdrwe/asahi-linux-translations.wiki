@@ -1,4 +1,4 @@
-2023/1/6時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2023/2/1時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 
@@ -93,6 +93,12 @@ m1n1 ハイパーバイザー下でmacOS が起動
 ``img4tool -e -o kernel.macho out.im4p``
 7. これで上記と同様の方法でmacOSを実行可能(デバッグDWARFはなし)
 ```python3 proxyclient/tools/run_guest.py <PATH_TO_EXTRACTED_MACHO> -- "debug=0x14e serial=3 apcie=0xfffffffe -enable-kprintf-spam wdt=-1"```
+
+## m1n1 ハイパーバイザツリーの更新
+ハイパーバイザー/m1n1 ABI は * 安定していません* 。上記のように新しい m1n1 ビルドをインストールした場合、時間を節約するために 
+`run_guest.py` を直接使用できます。ただし、m1n1 の git ツリーを更新したらすぐに、 `run_guest.py` の前に更新した m1n1 をビルドし
+`python tools/chainload.py -r ../build/m1n1.bin` を実行して、ABI が同期していることを確認しなければなりません。
+これを行わないと、ABIの不整合によるランダムなエラーやクラッシュが発生します。
 
 ## GDB/LLDBの使用
 `gdbserver` コマンドは GDB または LLDB に接続できるサーバーの実装を起動します。LLDBがより推奨されます。というのは

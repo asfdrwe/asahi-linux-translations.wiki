@@ -1,4 +1,4 @@
-2023/1/17時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2023/1/28時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## 目次
@@ -40,8 +40,6 @@ Portage オーバーレイを使ったことがない場合は、システムの
 
 * もし、[`asahi-audio`](https://github.com/chadmed/asahi-audio) パッケージを使用しているなら、PipeWire は `extra` と`gstreamer` 
 USE フラグを付けてコンパイルする必要があります。そうしないと、PipeWire が `libsndfile` とリンクされなくなり、 FIRのロードを停止します。
-
-* ツールチェインを clang/LLVM に変更する場合、`kmod` を gcc でビルドするように強制してください。 clangでビルドすると、システムが起動しなくなります。
 
 ## 手順1: Asahi Linux Minimalをセットアップ
 Asahi Linux Minimal(最小ディスクサイズ以上、12GBで動作) をインストールし、ネットワークの設定を行います。

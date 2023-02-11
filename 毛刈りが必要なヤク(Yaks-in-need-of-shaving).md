@@ -1,4 +1,4 @@
-2022/12/6時点の[Yaks in need of shaving](https://github.com/AsahiLinux/docs/wiki/Yaks-in-need-of-shaving)の翻訳
+2023/2/7時点の[Yaks in need of shaving](https://github.com/AsahiLinux/docs/wiki/Yaks-in-need-of-shaving)の翻訳
 
 訳注:『ヤクの毛刈り』の意味 https://ja.wiktionary.org/wiki/yak_shaving
 
@@ -16,3 +16,4 @@
 | I<sup>2</sup>C IRQ 対応 | **上流へ統合** |[PASemi I<sup>2</sup>C カーネルドライバ](https://github.com/AsahiLinux/linux/blob/asahi/drivers/i2c/busses/i2c-pasemi-core.c)はIRQ対応なし。トランザクションの完了を示す割り込みを単に待つのではなく、定期的にハードウェアをポーリングする必要があり、これは最適とは言えない。このすでに存在するドライバにIRQサポートを追加することは些細なはず| sven氏<br>amarioguy氏|
 | SSM3515ドライバ|**手付かず** | iMac のスピーカー対応には、[SSM3515](https://www.analog.com/en/products/ssm3515.html) スピーカーアンプ部用のドライバが必要。[ALSA System on Chip](https://www.kernel.org/doc/html/latest/sound/soc/index.html) フレームワークのコーデックドライバの正しいインターフェイスを持っていて、ほとんどはボリュームの設定、チップ内のすべての関連回路の電源投入要求、I2Sバスのサンプルフォーマットの設定のみがドライバに必要。この作業は主に、既存のコーデックドライバから定型文を取り込み、当該部分のレジスタマップの仕様を埋めることになるでしょう。全体として退屈で官僚的な仕事と言えるので、特別な興味を持っていてテストするためにiMacにアクセスできる場合のみ、この仕事を選んでください。私(povik)も相談に乗りますよ。| povik氏 |
 | Extend tipd driver | **手付かず** | 他の Apple Silicon 機器をリセットするための対応と、シリアルを有効にするためのサポートを [tipd](https://github.com/AsahiLinux/linux/blob/asahi/drivers/usb/typec/tipd/core.c) に追加。Mac では、USB 仕様の一部が、[TPS65982](https://www.ti.com/lit/ds/symlink/tps65982.pdf) と同様の (文書化されていない) CD321x チップによって実装。Apple は Type-C ポートにいくつかの [デバッグ機能](https://github.com/AsahiLinux/docs/wiki/HW:USB-PD) を追加。開発用の M1/M2 ホスト (実験対象は別の M1/M2 マシンに接続) で Linux を実行するときにこれらを利用するには、`tipd` ドライバを拡張する必要あり。| sven氏より提案 |
+| APFS 圧縮 | **手付かず** | marcan氏の示唆は [こちら](https://oftc.irclog.whitequark.org/asahi-dev/2022-12-04#31683297) - recoveryOSのAPFSボリュームを圧縮する方法を考え出せばより柔軟に対応できる可能性あり | |

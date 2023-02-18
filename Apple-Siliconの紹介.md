@@ -1,4 +1,4 @@
-2023/1/27時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
+2023/2/13時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
 
 訳注:プロジェクトページへのリンクは対応する日本語訳ページへのリンクに置き換え
 

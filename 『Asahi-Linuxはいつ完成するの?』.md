@@ -1,4 +1,4 @@
-2022/10/17時点の["When will Asahi Linux be done?"](https://github.com/AsahiLinux/docs/wiki/%22When-will-Asahi-Linux-be-done%3F%22)の翻訳
+2023/2/14時点の["When will Asahi Linux be done?"](https://github.com/AsahiLinux/docs/wiki/%22When-will-Asahi-Linux-be-done%3F%22)の翻訳
 
 ---
 
@@ -59,7 +59,7 @@ Asahi Linux がいつ『完成』するかはあなた以外には決められ�
 変更に依存します。コア SoC のビルディング ブロックは多くの新しいマシンで変更のない間はそのまま動作(Just Work<sup>TM</sup>)
 するでしょうし、他のものはまったく新しいドライバやリバース エンジニアリングによるさらなる作業を必要とするかもしれません。
 
-Appleは絶対に必要な場合にのみハードウェアに変更を加えるので、私たちを多少楽にしています。AICの一連のオリジナルは初期のiPhoneから
+Appleは絶対に必要な場合にのみハードウェアに変更を加えるので、私たちを多少楽にしています。AIC(Apple Interrupt Controller)の一連のオリジナルは初期のiPhoneから
 M1までずっと変わっていません。M1 ProとMaxで初めて搭載されたAIC2も、同じような、いやもっと長い寿命になると期待しています。
 一般的にハードウェアの変更は最初にハードウェアを立ち上げるのにかかった時間よりも短い時間で対応することができます。
 

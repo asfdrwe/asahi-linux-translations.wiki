@@ -1,0 +1,163 @@
+2023/3/9時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
+
+訳注: キーボードの問題を報告するときは翻訳元のwikiページに英語で行ってください。
+
+---
+つまるところ、Linux上でのMacのキーボードレイアウトは完全にめちゃくちゃです。私たちは直したいと思っています。
+*あなたの*レイアウトはどうなっているのか、一緒に考えてください。
+
+注意：これはMacBookの内蔵キーボードのみですが、Appleの外付けキーボードも対象となる可能性があります。サードパーティ製のキーボードの問題は報告しないでください。
+
+# 助ける方法
+
+最初に、Appleの公式文書に従って、キーボードレイアウトを[特定](https://support.apple.com/en-us/HT201794)してください。2つのことを知る必要があります。
+
+* キーボードの種類（ANSI、ISO、日本語）
+* 特定の国のレイアウト
+
+次に、キーボードのモデルが正しく選択されていることを確認します。キーボードの設定（KDE: System Settings → Input Devices → Keyboard → Hardware）で、
+正しいキーボードのモデルを選択する必要があります。
+
+* ANSI レイアウトの場合: **Apple | Apple Aluminium (ANSI)**
+* ISOレイアウトの場合: **Apple | Apple Aluminium (ISO)**
+* 日本語（JIS）レイアウトの場合: **Apple | Apple Aluminium (JIS)**
+
+最後に、言語に適したレイアウトを選択します。これは単なる言語タイプで*あるべき*なので、Mac特有のカスタマイズはキーボードモデルに基づいて適用されるはずです。
+しかしながら、複数の選択肢を試してみてください（例えば、ある言語には*Macintosh*のバリアントがあるかもしれず、事態を悪化させるかもしれません）。
+
+それから、以下のテンプレートを使ってレポートを追加してください（wikiページを編集して、テンプレート部分をコピーしてください）。もし、
+レイアウトがすでにリストアップされているにもかかわらず、異なる経験（たとえば、別のマシンで）をした場合、新しい*システム構成*サブセクションを
+追加し、そこにあなたが見た違いを記してください。
+
+動作するものや、キーキャップに印刷されているものと異なるもの、言語や地域特有の癖や注意すべき点、macOSが行う特別なこと、キーキャップに
+印刷されていない隠れた組み合わせで動作するもの、Apple以外のキーボードでWindowsや一般のLinuxデスクトップで行った経験との違いなど、
+できるだけ詳しく説明してください。将来正しいことをするために、できるだけ多くの情報が必要です。
+
+これは、macOSとLinuxのショートカットキー（例：OptionとCtrl）の*違い*についてではないことに注意してください。キーボードレイアウトの変更に
+よってLinuxデスクトップをmacOSに（正しく）エミュレートすることはできないからです。macOSとLinuxの一般的な違いではなく、
+地域のキーボードレイアウトの問題に関心があります。
+
+既知の問題：M2 MacBook Airマシンでは、現在、`hid_apple`ドライバの`iso_layout`種類のデフォルト動作が他のマシンと異なる場合があり、
+シフトの右と『1』の左にあるキーを入れ替えることができます。しかし、どちらのオプションもすべてのレイアウトに適しているわけではないので、
+これは特定のレイアウトにとって良いことかもしれないし悪いことかもしれません（これは私たちが修正したいことの1つです）。ただ、既存の
+機器依存の不整合には注意してください。これは次の安定したカーネルリリースで修正され、少なくとも機器間で一貫性を持たせる予定です。
+
+# レポート
+
+## (ANSI|ISO|JIS) - (レイアウト) - (機器)
+* XKBキーボードの最適なレイアウト/バリエーション：（あなたのレイアウト）
+
+(あなたのメモをこちらに)
+(訳注: レポートは翻訳元のwikiページにお願いします)
+
+### システム構成
+```
+Output of running:　(cd /sys/module/hid_apple/parameters/; grep . *; pacman -Q xkeyboard-config-asahi; uname -r; cat /proc/device-tree/model; echo; find /sys/devices -name country | xargs cat; dmesg | grep "Keyboard type")
+```
+
+## JIS - 日本語
+
+* XKBキーボードのベストレイアウト・バリアント：`Japanese/Japanese`
+
+正しいレイアウトタイプは、*Japanese*（デフォルトバリアント）だけです。*Japanese(Macintosh)*を選択しないでください。これは、
+パスワードの入力が不可能になる使い物にならない『かな』レイアウトです。
+
+すべてのキーは、キーキャップに印刷されているように正しくマッピングされています。
+
+IME（fcitx5＋mozc推奨）を使用しているならば、IMEのキーマッピングはおそらくデフォルトでは期待しているようには
+なっていないでしょう。IMEの設定で、『英数』（*Eisu toggle*）を『*Deactivate Input Method(入力方式を無効にする)*」に、
+『かな』（*Hiragana Katakana*）を『*Activate Input Method(入力方式を有効にする)*』にマッピングするのがよいかと思われます。
+
+日本語Macのキーボードには、＼（バックスラッシュ）キーがありません。*Advanced(詳細設定)* → *Configure keyboard options(キーボードオプションの設定)* → *Compatibility options(互換性オプション)* で、2つのオプションを選択できます。
+
+* *日本語アップルキーボード*はOADG109Aのバックスラッシュをエミュレート。一般的なPCのOADG109Aレイアウトのように、バックスラッシュをシフトしていない『_』キーに配置
+* *日本語アップルキーボード*はPC106のバックスラッシュをエミュレート。『¥』キーをバックスラッシュに変換
+
+\* 理論上はともかく、このオプションは今のところ壊れているような気がします。意図した動作なのですが...。
+
+### システム構成
+```
+fnmode:3
+iso_layout:-1
+swap_ctrl_cmd:0
+swap_fn_leftctrl:0
+swap_opt_cmd:0
+xkeyboard-config-asahi 2.35.1_3-1
+6.2.0-asahi-6-1-edge-ARCH
+Apple MacBook Pro (14-inch, M1 Pro, 2021)
+0f
+00
+```
+
+## ANSI - 韓国語 - M2 MBA
+* XKBキーボードのベストレイアウト・バリアント：`Korean`
+
+`iso_layout`を`-1`に設定すると、2021-03-15現在、`1`キーの隣にある`〜`/`＼`キー（`₩`の上に`〜`と刻印されている）が代わりに`<`/`>`として動作します。
+
+### システム構成
+```
+fnmode:3
+iso_layout:-1
+swap_fn_leftctrl:0
+swap_opt_cmd:0
+xkeyboard-config-asahi 2.35.1_3-1
+6.1.0-asahi-2-2-edge-ARCH
+Apple MacBook Air (13-inch, M2, 2022)
+0d
+00
+00
+00
+00
+00
+```
+
+## ISO - スイス - M1 Pro MBP
+* XKBキーボードのベストレイアウト・バリアント：『German (Switzerland)』
+
+『German (Switzerland,Macintosh）』もありますが、プレビューに失敗します。上記で特に問題は見つからなかったので、Macintoshの
+バリアントがあるメリットはわかりません。
+
+なお、スイスでは、4つの国語があります。ドイツ語、フランス語、イタリア語、ルマンシュ語です。ドイツ語とフランス語には、それぞれ
+XKBキーボードレイアウトバリアント（『French (Switzerland)』）がありますが、物理レイアウトは同じです。上記はドイツ語配列に適用され、
+フランス語配列についてあまりわかりません。
+
+### システム構成
+```
+fnmode:3
+iso_layout:-1
+swap_ctrl_cmd:0
+swap_fn_leftctrl:0
+swap_opt_cmd:0
+xkeyboard-config-asahi 2.35.1_3-1
+6.2.0-rc3-asahi-7-1-edge-ARCH
+Apple MacBook Pro (14-inch, M1 Pro, 2021)
+00
+00
+0d
+00
+```
+
+## ISO - フランス語 - M1 Pro MBP
+* XKBキーボードのベストレイアウト/バリアント: **Apple | Apple Aluminium (ISO)** バリアントなし
+
+バリアントを選択すると、間違ったマッピングになります。
+
+このテストは、Apple MacBook Pro (14-inch, M1 Pro, 2021)で、KDE, Wayland, xkeyboard-config-asahi を使って行われました。
+
+## ISO - ギリシャ語 - M1 Max MBP
+* XKBキーボードのベストレイアウト/バリアント: **US**及びに**Greek**
+
+§±キーは、`~ として機能します(両レイアウトとも)。
+
+`~キーは «» として機能します(両レイアウトとも)。
+
+```
+fmode:3
+iso_layout:-1
+swap_fn_leftctrl:0
+xkeyboard-config-asahi 2.35.1_3-1
+6.1.0-asahi-2-2-edge-ARCH
+Apple Macbook Pro (14-inch, M1 Max, 2021)
+0d
+00
+```

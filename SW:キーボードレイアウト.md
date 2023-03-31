@@ -1,4 +1,4 @@
-2023/3/9時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
+2023/3/27時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
 
 訳注: キーボードの問題を報告するときは翻訳元のwikiページに英語で行ってください。
 
@@ -137,6 +137,25 @@ Apple MacBook Pro (14-inch, M1 Pro, 2021)
 00
 ```
 
+## ISO - イタリア語 - MBP 16インチ M1 Pro
+* XKBキーボードのベストレイアウト/バリアント: **Italian**
+
+Gnomeを使っていて、イタリア語（Machinintosh）が存在しますが、完全に間違っていて、奇妙なqzertyレイアウトを使用しています。
+イタリア語レイアウトでは、alt gr機能がなく、右コマンドが左altとして動作しているようで、@, #, €, eccが打てないのです。
+
+```
+fnmode:3
+iso_layout:-1
+swap_ctrl_cmd:0
+swap_fn_leftctrl:0
+swap_opt_cmd:0
+xkeyboard-config-asahi 2.35.1_3-1
+6.2.0-asahi-11-1-edge-ARCH
+Apple MacBook Pro (16-inch, M1 Pro, 2021)
+0d
+00
+```
+
 ## ISO - フランス語 - M1 Pro MBP
 * XKBキーボードのベストレイアウト/バリアント: **Apple | Apple Aluminium (ISO)** バリアントなし
 
@@ -159,5 +178,29 @@ xkeyboard-config-asahi 2.35.1_3-1
 6.1.0-asahi-2-2-edge-ARCH
 Apple Macbook Pro (14-inch, M1 Max, 2021)
 0d
+00
+```
+
+## ANSI US - ポーランド語 - M1 Max MBP 2021
+
+* XKBキーボードのベストレイアウト/バリアント: pl
+
+起動時のキーボードモデルのデフォルトはGenericになります。
+
+発音記号付きの文字（ąćęłóćżź）は、正しいオプションキーで動作します： 正常
+特殊文字（数字＋シフト）：正常
+特殊文字の右から文字へ：正常
+バックチック／チルダ左から数字：正常
+
+### システム構成
+```
+fnmode:3
+iso_layout:-1
+swap_fn_leftctrl:0
+swap_opt_cmd:0
+xkeyboard-config-asahi 2.35.1_3-1
+6.1.0-rc6-asahi-4-1-ARCH
+Apple MacBook Pro (16-inch, M1 Max, 2021)
+21
 00
 ```

@@ -1,6 +1,6 @@
 2022/9/25時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
 
-訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。
+訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。Arch Linuxのwikiへのリンクは対応する日本語訳へのリンクに変更。
 
 ---
 U-Bootはm1n1の第2ステージのデフォルトペイロードで、Arch64開発者におなじみの標準的なプリブート環境を提供するために使われます。
@@ -66,6 +66,15 @@ Asahi内でこれを行う例として、`AsahiLinux/PKGBUILDs`リポジトリ�
 ```
 run bootcmd_usb0
 ```
+
+USBの読み込みに失敗した場合、次のようにすることでUSBを再起動する必要があるかもしれません：
+```
+usb start
+usb reset
+```
+
+USBを使ってリカバリ/『ライブCD』をロードする場合は、`/etc/mkinitcpio.conf`のMODULESに `usbhid xhci_hcd` があることを確認してください。
+また、ヒントやテクニックは[リムーバブルメディアに Arch Linux をインストール](https://wiki.archlinux.jp/index.php/%E3%83%AA%E3%83%A0%E3%83%BC%E3%83%90%E3%83%96%E3%83%AB%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E3%81%AB_Arch_Linux_%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を読んでください。
 
 ### その他の便利なU-Bootコマンド
 ```sh

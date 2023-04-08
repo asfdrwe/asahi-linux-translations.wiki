@@ -1,4 +1,4 @@
-2022/9/25時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
+2023/4/1時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。Arch Linuxのwikiへのリンクは対応する日本語訳へのリンクに変更。
 

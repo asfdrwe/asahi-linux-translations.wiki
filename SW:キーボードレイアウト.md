@@ -1,4 +1,4 @@
-2023/3/27時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
+2023/4/22時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
 
 訳注: キーボードの問題を報告するときは翻訳元のwikiページに英語で行ってください。
 
@@ -8,7 +8,7 @@
 
 注意：これはMacBookの内蔵キーボードのみですが、Appleの外付けキーボードも対象となる可能性があります。サードパーティ製のキーボードの問題は報告しないでください。
 
-# 助ける方法
+# 手伝う方法
 
 最初に、Appleの公式文書に従って、キーボードレイアウトを[特定](https://support.apple.com/en-us/HT201794)してください。2つのことを知る必要があります。
 
@@ -201,6 +201,35 @@ swap_opt_cmd:0
 xkeyboard-config-asahi 2.35.1_3-1
 6.1.0-rc6-asahi-4-1-ARCH
 Apple MacBook Pro (16-inch, M1 Max, 2021)
+21
+00
+```
+
+## ANSI US - 中国本土の句読点付き - dvorakに物理的にリマップ - M1 Pro MBP 2021
+
+* XKBキーボードのベストレイアウト/バリアント: zh-tw(Zhuyin/Chewing), en-us, ee, fi, ラテンアルファベットを使用する言語用のdvorakバリアント
+
+システムレイアウトが英語（Macintosh）で、英語（Dvorak, Macinstoh）のレイアウトを選択しようとすると、自動的に英語（Macintosh）fcitx5にフォールバックします,。
+
+English(US) - Englsh(Dvorak, Macintosh): 正常に動作
+
+Chewing(Chinese Taiwan): レイアウトをdvorakで選択しても問題なし、句読点もdvorakの対応位置にマッピング
+
+Estonian(Dvorak): äõöüを右opt + aoeuで通常のANSI dvorak句読点
+
+Finnish(Dvorak): öÖ = ;: ANSIでは、å = opt + o、デッドキーを使わないとäが打てない。opt + ; =¨ 超変
+
+### システム構成
+```
+fnmode:3
+iso_layout:-1
+swap_ctrl_cmd:0
+swap_fn_leftctrl:0
+swap_opt_cmd:0
+xkeyboard-config-asahi 2.35.1_3-1
+6.2.0-asahi-11-1-edge-ARCH
+Apple MacBook Pro (14-inch, M1 Pro, 2021)
+00
 21
 00
 ```

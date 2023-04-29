@@ -16,7 +16,11 @@ Asahi Linux docs wikiへようこそ!
 
 ## エンドユーザへ
 Asahi Linuxまだアルファ版の非常に初期段階であり、多くのハードウェアコンポーネントが
-はまだ機能していません! まずは[[機能対応]]のページをご覧ください。
-それでも試してみたいならば、アルファ版インストーラのブログ記事をご覧ください。
+はまだ機能していません! まずは[[機能対応]]のページをご覧ください。それでも試してみたいならば、アルファ版の
+インストーラーとより多くのデバイスとハードウェアへの対応を追加する次のアップデートに関するブログ記事をご覧ください。
 
-https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202203.md
+* https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202203.md
+* https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202207.md
+* https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202211.md
+* https://github.com/asfdrwe/asahi-linux-translations/blob/main/GPU202212.md
+* https://github.com/asfdrwe/asahi-linux-translations/blob/main/GPU202303.md

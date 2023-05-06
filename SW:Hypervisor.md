@@ -1,4 +1,4 @@
-2023/4/4時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2023/5/1時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 
@@ -46,7 +46,10 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 -r /System/Library/DriverExtensions \
 -x $(kmutil inspect -V release --no-header | grep -v "SEPHiber" | awk '{print " -b "$1; }')
 ```
+
 `-B`は出力ファイルを示し、カーネルキャッシュはホームディレクトリの`dev.kc.macho`に書き込まれます。
+
+`-k`はカーネルディレクトリ内のカーネルと一致する必要があります。
 
 ## セキュリティ機能を無効にしてmacOSボリュームを準備
 0. macOSボリュームをデフォルトのブート対象に設定

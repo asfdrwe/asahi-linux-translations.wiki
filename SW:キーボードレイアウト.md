@@ -1,4 +1,4 @@
-2023/4/22時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
+2023/5/2時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
 
 訳注: キーボードの問題を報告するときは翻訳元のwikiページに英語で行ってください。
 
@@ -179,6 +179,29 @@ xkeyboard-config-asahi 2.35.1_3-1
 Apple Macbook Pro (14-inch, M1 Max, 2021)
 0d
 00
+```
+
+## ISO - トルコ語 Q - M2 MBP
+* XKBキーボードのベストレイアウト/バリアント: Turkish または tr
+
+キーボードは非Macキーボードとほぼ同じように動作します。Alt Gr（右Alt）を必要とする組み合わせは、右Optionでのみ動作します。
+これはmacOSでの動作とは異なりますが、正常に動作する方法です。注意点として、『Alt Gr + A』は、通常『æ』を出力するのに『â』を出力してしまいます。
+
+The keyboard mostly works like it should on a non-Mac keyboard. Combinations that require Alt Gr (right Alt) only work with right Option, which is not how it works on macOS but it's the way it works normally. One caveat is that `Alt Gr + A` outputs â, when it normally should output æ.
+
+### システム構成
+```
+fnmode:3  
+iso_layout:-1  
+swap_ctrl_cmd:0  
+swap_fn_leftctrl:0  
+swap_opt_cmd:0  
+xkeyboard-config-asahi 2.35.1_3-1  
+6.2.0-asahi-11-1-edge-ARCH  
+Apple MacBook Pro (13-inch, M2, 2022)  
+00  
+00  
+0d
 ```
 
 ## ANSI US - ポーランド語 - M1 Max MBP 2021

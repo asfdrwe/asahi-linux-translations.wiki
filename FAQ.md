@@ -64,7 +64,7 @@ Mac MiniのHDMIは内部でDisplayPortポートに接続されています。
 ## キーボードのキーの2つが入れ替わっています
 これは一部のアップルキーボードに固有の性質です。この問題を解決するには、https://wiki.archlinux.jp/index.php/Apple_Keyboard をお読みください。
 
-# AsahiではなくmacOSにブートする状態のままです!
+## AsahiではなくmacOSにブートする状態のままです!
 OSXがデフォルトのブートメディアとして設定されている可能性が場合があります。シャットダウンし、電源ボタンを15秒間押したまま電源を入れ、
 One True Recovery（1TR）に入ります。Optionキーを押しつづけてAsahi Linuxを選択するか、設定ページに入ってOSXをアンロックし、
 ブートローダーを設定してAsahiに再起動させてください。

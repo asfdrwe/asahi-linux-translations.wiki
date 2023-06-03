@@ -1,4 +1,4 @@
-2023/5/1時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2023/5/30時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 
@@ -31,6 +31,21 @@ Montery 12.3 の InstallAssistant.pkg は [こちら](https://archive.org/detail
 
 アプリケーションフォルダ内の `Install macOS Monterey.app` が 12GB以下 であることを確認してください。
 
+### macadmin-scriptsを使用してインストーラを取得
+
+上記の方法はどちらも古いようです（2023-05-28T22:19:04Z時点）。
+
+https://github.com/munki/macadmin-scripts
+
+```
+git clone https://github.com/munki/macadmin-scripts.git
+cd macadmin-scripts
+python3 installinstallmacos.py
+```
+
+利用可能なインストーラーをリストアップしてくれます。12.3では使えません。最も新しく利用可能なインストーラは12.6です。
+上記のようにセカンドボリュームを作成し、取得したインストーラの.dmgファイルをダブルクリックします。
+
 ## macOS の開発用カーネルの取得と kernelcache の作成
 
 1. macOS開発者アカウントを作成（icloudアカウントが必要)
@@ -54,7 +69,7 @@ kmutil create -z -n boot -a arm64e -B ~/dev.kc.macho -V development \
 ## セキュリティ機能を無効にしてmacOSボリュームを準備
 0. macOSボリュームをデフォルトのブート対象に設定
 1. 1trに入り、ターミナルを起動
-2. boot policyでほとんどのセキュリティ機能を無効化。`bputil -nkcas`
+2. boot policyでほとんどのセキュリティ機能を無効化。`bputil -nkcas`。 UUIDを取得するために `diskutil info [disk name]` を使用
 3. SIP を無効化 (bputilがリセットする): `csrutil disable`
 4. カスタムブートオブジェクトとして[m1n1](https://github.com/asfdrwe/asahi-linux-translations/wiki/m1n1:%E3%83%A6%E3%83%BC%E3%82%B6%E3%82%AC%E3%82%A4%E3%83%89)をインストール
 ```

@@ -1,4 +1,4 @@
-2022/10/27時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
+2023/6/13時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
 
 ---
 網羅的な列挙と調査は[[HW:ARM System Registers Dumps]]を参照してください。
@@ -540,7 +540,10 @@ IPI処理との競合を避けるためクリア後にバリアー（ISB SY）�
 
 #### SYS_APL_PMC0-9_EL1
 
-パフォーマンスカウンタ。48ビット、ビット47がPMIのトリガー。
+パフォーマンスカウンタ。
+
+M1: 48ビット、 ビット47がPMIのトリガー。 M2: 64ビット、ビット63がPMIのトリガー。
+
 * PMC #0: 固定CPUサイクルカウント (有効時)
 * PMC #1: 固定命令カウント(有効時)
 

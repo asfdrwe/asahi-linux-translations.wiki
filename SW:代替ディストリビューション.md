@@ -1,4 +1,4 @@
-2023/6/16時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2023/7/7時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
 
 ---
 コミュニティメンバの何人かがApple Silicon Mac上で他のディストリビューションを使用するためにガイドとビルド済みアーティファクトを提供しています。
@@ -9,6 +9,8 @@
 |--------|------------|--------------------|
 | CentOS Stream | https://github.com/ericcurtin | https://github.com/ericcurtin/asahi-centosstream-builder |
 | Debian | https://thomas.glanzmann.de/ | https://git.zerfleddert.de/cgi-bin/gitweb.cgi/m1-debian/ |
+| deepin | https://github.com/deepin-community| https://github.com/deepin-community/deepin-m1 |
+| deepin | deepin M1 SIG | https://www.deepin.org/index/docs/sig/sig/deepin-m1/README |
 | Fedora | https://github.com/leifliddy| https://github.com/leifliddy/asahi-fedora-builder |
 | Fedora | Fedora Asahi SIG | https://fedoraproject.org/wiki/SIGs/Asahi |
 | Gentoo<br>(LiveCD メソッド) | IRC: chadmed (https://github.com/chadmed) | [[LiveCDを使ってGentooをインストール]] |

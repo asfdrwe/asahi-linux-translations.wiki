@@ -1,4 +1,4 @@
-2023/7/7時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2023/8/1時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
 
 ---
 コミュニティメンバの何人かがApple Silicon Mac上で他のディストリビューションを使用するためにガイドとビルド済みアーティファクトを提供しています。
@@ -15,6 +15,5 @@
 | Fedora | Fedora Asahi SIG | https://fedoraproject.org/wiki/SIGs/Asahi |
 | Gentoo<br>(LiveCD メソッド) | IRC: chadmed (https://github.com/chadmed) | [[LiveCDを使ってGentooをインストール]] |
 | NixOS | IRC: tpw_rules氏 (https://github.com/tpwrules) | https://github.com/tpwrules/nixos-m1/blob/main/docs/uefi-standalone.md |
-| Pop!_OS | IRC: Lucy氏 (https://github.com/Absolucy) | https://github.com/pop-os/asahi-pop |
 | Rocky Linux | https://github.com/leifliddy| https://github.com/leifliddy/asahi-rocky-builder |
 | Ubuntu | https://github.com/tobhe | https://github.com/tobhe/ubuntu-asahi |

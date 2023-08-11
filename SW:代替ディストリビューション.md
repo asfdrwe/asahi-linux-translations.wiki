@@ -1,4 +1,4 @@
-2023/8/1時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2023/8/7時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
 
 ---
 コミュニティメンバの何人かがApple Silicon Mac上で他のディストリビューションを使用するためにガイドとビルド済みアーティファクトを提供しています。
@@ -16,4 +16,5 @@
 | Gentoo<br>(LiveCD メソッド) | IRC: chadmed (https://github.com/chadmed) | [[LiveCDを使ってGentooをインストール]] |
 | NixOS | IRC: tpw_rules氏 (https://github.com/tpwrules) | https://github.com/tpwrules/nixos-m1/blob/main/docs/uefi-standalone.md |
 | Rocky Linux | https://github.com/leifliddy| https://github.com/leifliddy/asahi-rocky-builder |
-| Ubuntu | https://github.com/tobhe | https://github.com/tobhe/ubuntu-asahi |
+| Ubuntu | https://github.com/UbuntuAsahi | https://github.com/UbuntuAsahi/ubuntu-asahi |
+

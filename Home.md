@@ -1,6 +1,6 @@
 [Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の非公式日本語翻訳です。
 
-以下2023/8/4時点の[Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の翻訳
+以下2023/9/6時点の[Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の翻訳
 
 訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 
@@ -26,3 +26,4 @@ Asahi Linuxは現在作業中です。多くのハードウェアコンポーネ
 * [Asahi LinuxでVulkanへの道を拓く](https://github.com/asfdrwe/asahi-linux-translations/blob/main/GPU202303.md)
 * [Asahi LinuxでのOpenGL 3.1](https://github.com/asfdrwe/asahi-linux-translations/blob/main/GPU202306.md)
 * [新しいフラッグシップディストリビューション: Fedora Asahi Remix](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202308.md)
+* :fr: [Mac M1 / M2にAsahi Linuxをインストールする方法（ネイティブモードのLinux）](https://www.macplanete.com/macos/49170/comment-installer-asahi-linux-sur-mac-m1-m2)

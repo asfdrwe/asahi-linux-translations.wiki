@@ -1,4 +1,4 @@
-2023/4/1時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
+2023/9/20時点の[U Boot](https://github.com/AsahiLinux/docs/wiki/U-Boot)の翻訳
 
 訳注: このページの内容は失敗するとM1 Macが起動しなくなったりリカバリーできなくなる可能性があります。Arch Linuxのwikiへのリンクは対応する日本語訳へのリンクに変更。
 
@@ -48,7 +48,7 @@ U-Boot のビルドをインストールするには m1n1 の新しい第2ステ
 `/boot/efi/m1n1/boot.bin` のバックアップを作成し、m1n1、DTB、U-Boot を連結します。これはrootで実行する必要があります。
 
 ```sh
-cat build/m1n1.bin /path/to/dtbs/*.dtb /path/to/uboot/u-boot-nodtb.bin > /boot/efi/m1n1/boot.bin
+cat build/m1n1.bin /path/to/dtbs/*.dtb <(gzip -c /path/to/uboot/u-boot-nodtb.bin) > /boot/efi/m1n1/boot.bin
 ```
 
 ### パッケージメンテナ用の重要な注意事項

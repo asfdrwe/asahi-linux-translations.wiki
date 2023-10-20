@@ -1,4 +1,4 @@
-2023/7/8時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
+2023/10/17時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
 
 訳注: キーボードの問題を報告するときは翻訳元のwikiページに英語で行ってください。
 
@@ -136,6 +136,25 @@ Apple MacBook Pro (14-inch, M1 Pro, 2021)
 00
 0d
 00
+```
+
+## ISO - ドイツ / オーストリア - M1 Air 2020
+* XKBキーボードのベストレイアウト/バリアント: "German (Austria)"
+
+何も問題はなく、すべて期待通り動作します。
+
+### システム構成
+```
+fnmode:2
+iso_layout:-1
+swap_ctrl_cmd:0
+swap_fn_leftctrl:1
+swap_opt_cmd:1
+xkeyboard-config-asahi 2.35.1_3-1
+6.5.0-asahi-15-1-edge-ARCH
+Apple MacBook Air (M1, 2020)
+00
+0d
 ```
 
 ## ISO - イタリア語 - MBP 16インチ M1 Pro

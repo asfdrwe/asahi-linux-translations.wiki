@@ -1,4 +1,4 @@
-2023/5/30時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
+2023/10/20時点の[SW:Hypervisor](https://github.com/AsahiLinux/docs/wiki/SW:Hypervisor)の翻訳
 
 訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 
@@ -19,7 +19,8 @@ disk4 とボリューム名 (つまり macOSTest) を特定のシステム/環�
 2. macOSをダウンロードしインストール。macOSの特定のバージョンのインストーラをダウンロードするにはコマンド`softwareupdate --fetch-full-installer --full-installer-version 12.3`を使用。12.3は必要なバージョンに置き換える。インストーラはアプリケーションフォルダ内にあり。保存したい場合はここからコピー。
 そうでない場合は、一度インストールすると自動的に削除される
 
-残念ながら、AppleのCDNは限られたバージョン用のフルインストーラパッケージしか保持しておらず、12.3はもうありません。
+残念ながら、AppleのCDNは限られたバージョン用のフルインストーラパッケージしか保持しておらず、12.3はもうありません。注：現在、ファームウェアのバージョンは
+13.5となっており、通常通り利用できます。12.3をインストールする必要はありません。
 
 ### アーカイブされたInstallAssistant.pkgの使用
 
@@ -30,21 +31,6 @@ Montery 12.3 の InstallAssistant.pkg は [こちら](https://archive.org/detail
 しかし、コマンドラインからインストールすると、次のように正しくインストールされるようです：`sudo installer -pkg 12.3\ 21E230\ \(Release\).pkg -target /`
 
 アプリケーションフォルダ内の `Install macOS Monterey.app` が 12GB以下 であることを確認してください。
-
-### macadmin-scriptsを使用してインストーラを取得
-
-上記の方法はどちらも古いようです（2023-05-28T22:19:04Z時点）。
-
-https://github.com/munki/macadmin-scripts
-
-```
-git clone https://github.com/munki/macadmin-scripts.git
-cd macadmin-scripts
-python3 installinstallmacos.py
-```
-
-利用可能なインストーラーをリストアップしてくれます。12.3では使えません。最も新しく利用可能なインストーラは12.6です。
-上記のようにセカンドボリュームを作成し、取得したインストーラの.dmgファイルをダブルクリックします。
 
 ## macOS の開発用カーネルの取得と kernelcache の作成
 

@@ -18,13 +18,13 @@
 
 ユーザ向け
 * [[問題があるソフトウェア]]
-* [[SW:代替ディストリビューション]]
+* [[代替ディストリビューション|SW:代替ディストリビューション]]
 
 開発者むけ
 * [[毛刈りが必要なヤク(Yaks-in-need-of-shaving)]] (**助っ人募集！**)
 * [[テザーブートセットアップ(開発者向け)]]
 * [[m1n1:ユーザガイド]] ブートローダー
-* [[SW:Hypervisor]]
+* [[Hypervisor|SW:Hypervisor]]
 * [[U-Boot]]
 * [[DeviceTree bindings|SW:DT-bindings]]
 * [[Apple Silicon MacでのオープンOSエコシステム]]

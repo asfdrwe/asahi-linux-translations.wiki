@@ -1,9 +1,13 @@
-2023/11/3時点の[macOS Sonoma Boot Failures](https://github.com/AsahiLinux/docs/wiki/macOS-Sonoma-Boot-Failures)の翻訳
+2023/11/9時点の[macOS Sonoma Boot Failures](https://github.com/AsahiLinux/docs/wiki/macOS-Sonoma-Boot-Failures)の翻訳
 
 訳注: Appleの英語版公式サイトへのリンクは対応する日本語版サイトへのリンクに変更
 
 ---
 ## 何が起きていますか?
+
+**更新 2023年11月09日:  Appleはこのバグの修正を謳ったVentura 13.6.2をリリースしました。現時点では、これはシングルブートのVentura
+ユーザーに影響する最悪の状況（このドキュメントの最後のセクションを参照）を回避するための暫定的な修正であり、完全な修正ではないと思われます。
+マルチブートユーザーやAsahi Linuxユーザー（より少ない程度ですが）はまだ同様の影響を受けています。Sonoma 14.2 リリース（で、主要な/完全な修正が行われることを期待しています現在ベータ版で、ベータ 1 ではまだ修正されていません）。**
 
 **更新：Asahi インストーラとブートローダ m1n1とasahi-nvram に変更を加えました。現時点では、Asahi をインストールした場合や
 Asahiインストール済みの場合でも、シングルブートマシンで通常の素のSonomaアップグレードと比較して、新たな危険が生じることはないと考えています。**
@@ -105,9 +109,7 @@ Asahi Linuxのインストーラーを再度実行して、System RecoveryOSパ�
 電源ボタンを高速で「タップ＆ホールド」するジェスチャーを行います（一度押してから離し、それから押し続けます）。
 
 **更新：Asahi Linuxで立ち往生している場合（上記の手順でmacOSに切り替えるためのブートピッカーにたどり着けないが、代わりに機器が正常にAsahiに
-起動する場合）、[asahi-nvram](https://github.com/WhatAmISupposedToPutHere/asahi-nvram)を使ってLinuxから直接Sonomaに切り替えることで
-問題を解決することができるはずです**。このプロセスで助けが必要な場合は、
-遠慮なく[Ask Asahi](https://discussion.fedoraproject.org/c/neighbors/asahi/asahi-help/94)で質問してください。
+起動する場合）、`asahi-bless` (Fedoraで提供)を使ってLinuxから直接Sonomaに切り替えることで問題を解決できるでしょう**。
 
 それでもうまくいかない場合は、残念ながら DFU モードに頼るしかありません。詳しくは次のセクションを参照してください。
 

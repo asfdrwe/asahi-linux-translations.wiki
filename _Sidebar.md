@@ -1,8 +1,12 @@
+機能対応:
+* [[M1シリーズ機能対応]]
+* [[M2シリーズ機能対応]]
+* [[M3シリーズ機能対応]]
+
 プロジェクト関連:
 * [[用語集]]
 * [[FAQ]]
 * [[『Asahi-Linuxはいつ完成するの?』]]
-* [[機能対応]]
 * [[プロジェクト:リファレンス]]
 * [最新の変更(翻訳元ページのリンク)](https://github.com/AsahiLinux/docs/wiki/_history)
 
@@ -22,5 +26,5 @@
 * [[m1n1:ユーザガイド]] ブートローダー
 * [[SW:Hypervisor]]
 * [[U-Boot]]
-* [[SW:DT-bindings]]
+* [[DeviceTree bindings|SW:DT-bindings]]
 * [[Apple Silicon MacでのオープンOSエコシステム]]

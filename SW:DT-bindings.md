@@ -1,4 +1,4 @@
-2022/7/31時点の[SW:DT bindings](https://github.com/AsahiLinux/docs/wiki/SW%3ADT-bindings)の翻訳
+2023/11/17時点の[SW:DT bindings](https://github.com/AsahiLinux/docs/wiki/SW%3ADT-bindings)の翻訳
 
 ---
 ### PMGR

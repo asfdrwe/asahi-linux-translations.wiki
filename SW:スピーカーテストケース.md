@@ -4,4 +4,4 @@
 * [Laufey - From The Start](https://www.youtube.com/watch?v=lSD_L-xic9o) - bankstownの良いテストケース。ベースとギターが本当に動作に圧力を掛ける
 * [J.Geco - Chicken Song](https://www.youtube.com/watch?v=msSc7Mv0QHY) - Konrad氏がThinkPad X13sのスピーカーにダメージを与えたと発言。うまくいっているようだが確実に何かある
 * [I Won The Loudness War](https://www.youtube.com/watch?v=WSg_6Osx-eE) - スピーカー拷問。Asahiの開発者でAppleCareを持っていない限り、stream volumeを100％にクランクしてはいけない。これは何かを破損することは*想定*されていないが、真剣に、このリスクは開発者に残せ
-* [可愛くてごめん feat. ちゅーたん／HoneyWorks](https://www.youtube.com/watch?v=K4xLi8IF1FM) - 雑なベースで、しばらくするとYouTubeのノーマライズ音量でもspeakersafetydが多少制限（J313の場合）。おそらくbankstownと200Hzの帯域に当たりすぎてクリッピングしているの可能性？
+* [可愛くてごめん feat. ちゅーたん／HoneyWorks](https://www.youtube.com/watch?v=K4xLi8IF1FM) - 雑なベース、しばらくするとYouTubeのノーマライズ音量でもspeakersafetydが多少制限（J313の場合）。おそらくbankstownと200Hzの帯域に当たりすぎてクリッピングしているの可能性？

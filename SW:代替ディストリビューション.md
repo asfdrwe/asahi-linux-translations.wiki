@@ -1,4 +1,4 @@
-2023/8/7時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2023/11/21時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
 
 ---
 コミュニティメンバの何人かがApple Silicon Mac上で他のディストリビューションを使用するためにガイドとビルド済みアーティファクトを提供しています。
@@ -7,6 +7,8 @@
 
 | ディストリビューション | メンテナ | インストールガイド |
 |--------|------------|--------------------|
+| Alpine Linux | IRC: mps (https://arvanta.net/alpine) | https://arvanta.net/alpine/install-alpine-m1/ |
+| AOSC OS | https://github.com/AOSC-Dev | https://aosc.io/downloads/asahi |
 | CentOS Stream | https://github.com/ericcurtin | https://github.com/ericcurtin/asahi-centosstream-builder |
 | Debian | https://thomas.glanzmann.de/ | https://git.zerfleddert.de/cgi-bin/gitweb.cgi/m1-debian/ |
 | deepin | https://github.com/deepin-community| https://github.com/deepin-community/deepin-m1 |
@@ -17,4 +19,3 @@
 | NixOS | IRC: tpw_rules氏 (https://github.com/tpwrules) | https://github.com/tpwrules/nixos-m1/blob/main/docs/uefi-standalone.md |
 | Rocky Linux | https://github.com/leifliddy| https://github.com/leifliddy/asahi-rocky-builder |
 | Ubuntu | https://github.com/UbuntuAsahi | https://github.com/UbuntuAsahi/ubuntu-asahi |
-

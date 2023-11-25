@@ -1,4 +1,4 @@
-2023/11/10時点の[SW:Speakers](https://github.com/AsahiLinux/docs/wiki/SW:Speakers)の翻訳
+2023/11/23時点の[SW:Speakers](https://github.com/AsahiLinux/docs/wiki/SW:Speakers)の翻訳
 
 訳注1: 英語版Wikipediaへのリンクは対応する日本語Wikipediaへのリンクに変更
 
@@ -100,9 +100,9 @@ DSP処理に加えて、世界初（私たちが知る限り）のオープン�
 - [speakersafetyd](https://github.com/asahilinux/speakersafetyd)
 - [bankstown](https://github.com/chadmed/bankstown/)
 - [LSP plug-ins](https://lsp-plug.in/) (LV2版)
-- PipeWire 0.3.84。パッケージルールに従い `asahi-audio`がファイルを置けるよういくつか空のディレクトリを作成する必要あり([こちら](https://src.fedoraproject.org/rpms/pipewire/commits/rawhide)を参照) 
+- PipeWire 0.3.85。パッケージルールに従い `asahi-audio`がファイルを置けるよういくつか空のディレクトリを作成する必要あり([こちら](https://src.fedoraproject.org/rpms/pipewire/commits/rawhide)を参照) 
 - PipeWire `module-filter-chain-lv2` (ディストリビューションによっては別パッケージや別フラグになる可能性あり)
-- WirePlumber 0.4.15 に [未公開パッチ](https://gitlab.freedesktop.org/pipewire/wireplumber/-/merge_requests/558)を当てたもの。このパッチを当てずにスピーカーを有効にしない。生のスピーカーデバイスが表示されたままになり、混乱を招くだけでなく、他の場所でバグを引き起こす可能性あり。WirePlumberパッケージにパッチを追加するか、次のリリースまで待機
+- WirePlumber 0.4.16
 
 正しいデプロイ順は asahi-audio/speakersafetyd → (メタパッケージなどユーザーがこれらのインストールに使用するもの)　→ kernel です。
 asahi-audioの前にカーネルを先に入れると、機能しないスピーカー機器（speakersafetydがない場合）や機能するが音が悪いDSPのない生の

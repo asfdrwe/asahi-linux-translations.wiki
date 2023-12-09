@@ -1,4 +1,4 @@
-2023/11/23時点の[SW:Speakers](https://github.com/AsahiLinux/docs/wiki/SW:Speakers)の翻訳
+2023/12/2時点の[SW:Speakers](https://github.com/AsahiLinux/docs/wiki/SW:Speakers)の翻訳
 
 訳注1: 英語版Wikipediaへのリンクは対応する日本語Wikipediaへのリンクに変更
 
@@ -24,11 +24,6 @@ Linuxラップトップ・プラットフォームの中で最高のスピーカ
 
 スピーカーDSPは現在、Fedora Asahi Remixのみ対応していますが（急ピッチで進んでいます）、他のディストリビューションでも、事態が落ち着けば、
 比較的苦もなくこの作業を統合できるはずです(下のセクションを参照）。
-
-## 既知の制限
-
-デフォルトのスケジューラの制限により、DSP処理で電力を使いすぎます。Uclamp対応は今後のPipewireリリースで有効になり、DSP処理の消費電力を
-大幅に削減できるはずです。場合によってはオーディオ再生中のバッテリー寿命が2倍になることさえあります。
 
 ## 既知のバグ
 

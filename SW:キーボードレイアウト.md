@@ -1,4 +1,4 @@
-2023/10/17時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
+2023/12/18時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
 
 訳注: キーボードの問題を報告するときは翻訳元のwikiページに英語で行ってください。
 
@@ -174,6 +174,18 @@ xkeyboard-config-asahi 2.35.1_3-1
 Apple MacBook Pro (16-inch, M1 Pro, 2021)
 0d
 00
+```
+
+## ISO - イタリア語 - MBP 14インチ M2 Pro
+* ベストハードウェアモデル: **Apple|Apple**
+* XKBキーボードのベストレイアウト/バリアント: **Italian**
+
+```
+fnmode:3
+iso_layout:-1
+swap_ctrl_cmd:0
+swap_fn_leftctrl:0
+swap_opt_cmd:0
 ```
 
 ## ISO - フランス語 - M1 Pro MBP

@@ -96,17 +96,8 @@ DSP処理に加えて、世界初（私たちが知る限り）のオープン�
 スピーカーが爆発する可能性があります。
 
 ## ディストリビューション統合メモ
-必要なもの:
-- 最新のAsahi kernel(タグasahi-6.5-25移行)
-- [alsa-ucm-conf-asahi](https://github.com/AsahiLinux/alsa-ucm-conf-asahi)
-- [asahi-audio](https://github.com/asahilinux/asahi-audio)
-- [speakersafetyd](https://github.com/asahilinux/speakersafetyd)
-- [bankstown](https://github.com/chadmed/bankstown/)
-- [LSP plug-ins](https://lsp-plug.in/) (LV2版)
-- PipeWire 0.3.85。パッケージルールに従い `asahi-audio`がファイルを置けるよういくつか空のディレクトリを作成する必要あり([こちら](https://src.fedoraproject.org/rpms/pipewire/commits/rawhide)を参照) 
-- PipeWire `module-filter-chain-lv2` (ディストリビューションによっては別パッケージや別フラグになる可能性あり)
-- WirePlumber 0.4.16
+必要なものは[asahi-audio](https://github.com/AsahiLinux/asahi-audio)の[README.md](https://github.com/AsahiLinux/asahi-audio/blob/main/README.md)に従ってください。
 
-正しいデプロイ順は asahi-audio/speakersafetyd → (メタパッケージなどユーザーがこれらのインストールに使用するもの)　→ kernel です。
-asahi-audioの前にカーネルを先に入れると、機能しないスピーカー機器（speakersafetydがない場合）や機能するが音が悪いDSPのない生の
+正しいデプロイ順は asahi-audio/speakersafetyd → (メタパッケージなどユーザーがこれらのインストールに使用するもの)　→ kernel です。 
+asahi-audioの前にカーネルを先に入れると、機能しないスピーカー機器（speakersafetydがない場合）や機能するが音が悪いDSPのない生の 
 スピーカー機器（speakersafetydがインストールされている場合）をユーザーが手にすることになります。

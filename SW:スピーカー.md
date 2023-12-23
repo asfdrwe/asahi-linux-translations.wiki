@@ -1,4 +1,4 @@
-2023/12/2時点の[SW:Speakers](https://github.com/AsahiLinux/docs/wiki/SW:Speakers)の翻訳
+2023/12/22時点の[SW:Speakers](https://github.com/AsahiLinux/docs/wiki/SW:Speakers)の翻訳
 
 訳注1: 英語版Wikipediaへのリンクは対応する日本語Wikipediaへのリンクに変更
 
@@ -12,6 +12,14 @@ Asahi Fedora Remix でスピーカーの対応を順次有効にしています�
 現在対応しているモデル
 
 * M1 MacBook Air 13" (J313)
+* MacBook Air (13インチ, M1, 2020)
+* MacBook Air (13インチ, M2, 2022)
+* MacBook Air (15インチ, M2, 2023)
+* MacBook Pro (13インチ, M1/M2, 2020/2022)
+* MacBook Pro (14インチ, M1/M2 Pro/Max, 2021/2023)
+* MacBook Pro (16インチ, M1/M2 Pro/Max, 2021/2023)
+* Mac mini (M1/M2/M2 Pro, 2020/2023)
+* Mac Studio (M1/M2 Max/Ultra, 2022/2023)
 
 Linux オーディオ・スタックのすべての部分にわたって、多くの人々が関与する複数年にわたる開発努力によって適切なスピーカー対応が行われました。
 Linuxラップトップ・プラットフォームの中で最高のスピーカー対応を提供したいと考えており、それはLinuxデスクトップ・オーディオを

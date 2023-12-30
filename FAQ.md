@@ -1,4 +1,4 @@
-2023/12/14時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
+2023/12/27時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
 
 訳注: Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリンクへ置き換え
@@ -15,7 +15,15 @@ Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリ�
 
 ## どのようにインストールしますか？
 
-アルファリリースのブログの記事をご覧ください: https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202203.md
+手順はウェブサイトをご覧ください: https://asahilinux.org/
+
+(訳注: 
+macOSから
+```
+curl https://alx.sh | sh
+```
+としてください。その他文書の日本語訳は https://github.com/asfdrwe/asahi-linux-translations
+)
 
 ## どのようにアンインストールするかと失敗したインストールをクリーンアップをどのようにしますか？
 
@@ -58,7 +66,7 @@ Mac MiniのHDMIは内部でDisplayPortポートに接続されています。
 
 ## 新機能やアップデートを取得するために再インストールする必要がありますか？
 
-いいえ！`pacman -Syu` を使ってシステムをアップグレードするだけです。カーネルアップデートは再起動が必要です。
+いいえ！`dnf upgrade` を使ってシステムをアップグレードするだけです。カーネルアップデートは再起動が必要です。
 `needrestart` のようなツールを使って、古いサービスや古いカーネルが動いていないかどうか調べてください。 
 
 ## キーボードのキーの2つが入れ替わっています
@@ -75,6 +83,9 @@ Xorgの使用を中止し、Waylandに切り替えてください。Xorgは主�
 Apple Silicon機器に存在するような最新のディスプレイハードウェアとは相容れないものです。Xorgとその独自性に時間を費やすための開発枠がありません。
 ディストリビューションや下流のデスクトップ環境ではすでにXorgへの対応が終了しています。望む限りXorgを使い続けるのは自由ですが、『起動して
 基本的なデスクトップを正しく表示する』以上の対応をするつもりはありません。
+
+[Fedora Asahi Remix](https://asahilinux.org/fedora/) (フラグシップリファレンスディストリビューション)はこのような理由により
+箱から出したらすぐWayland専用になっています。
 
 ## 画面録画が遅いです
 

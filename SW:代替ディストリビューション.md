@@ -1,6 +1,9 @@
-2023/11/21時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2023/12/26時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+
+訳注: Asahi Linux公式サイトへのリンクは対応する日本語訳へのリンクに変更
 
 ---
+主な対応ディストリビューションは[Fedora Asahi Remix](https://github.com/asfdrwe/asahi-linux-translations/blob/main/fedora.md)ですが、
 コミュニティメンバの何人かがApple Silicon Mac上で他のディストリビューションを使用するためにガイドとビルド済みアーティファクトを提供しています。
 これらの成果がここにリストされています。これらはユーザ提供であり、Asahi Linuxプロジェクトはサポートや互換性や機能性や安全性に関するあらゆる保証を
 提供していません。
@@ -14,7 +17,6 @@
 | deepin | https://github.com/deepin-community| https://github.com/deepin-community/deepin-m1 |
 | deepin | deepin M1 SIG | https://www.deepin.org/index/docs/sig/sig/deepin-m1/README |
 | Fedora | https://github.com/leifliddy| https://github.com/leifliddy/asahi-fedora-builder |
-| Fedora | Fedora Asahi SIG | https://fedoraproject.org/wiki/SIGs/Asahi |
 | Gentoo<br>(LiveCD メソッド) | IRC: chadmed (https://github.com/chadmed) | [[LiveCDを使ってGentooをインストール]] |
 | NixOS | IRC: tpw_rules氏 (https://github.com/tpwrules) | https://github.com/tpwrules/nixos-m1/blob/main/docs/uefi-standalone.md |
 | Rocky Linux | https://github.com/leifliddy| https://github.com/leifliddy/asahi-rocky-builder |

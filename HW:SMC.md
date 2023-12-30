@@ -1,4 +1,4 @@
-2022/6/6時点の[HW:SMC](https://github.com/AsahiLinux/docs/wiki/HW:SMC)の翻訳
+2023/12/26時点の[HW:SMC](https://github.com/AsahiLinux/docs/wiki/HW:SMC)の翻訳
 
 ---
 SMCは、温度センサー、電圧/電力計、バッテリーの状態、ファンの状態、LCDバックライトや蓋スイッチなどへのアクセスを制御するハードウェアです。
@@ -59,7 +59,7 @@ https://github.com/corellium/linux-m1/blob/master/drivers/hwmon/apple-m1-smc.c �
 * `PSTR`: システム全体の消費電力(W)
 * `SBA?`: システムのバッテリー情報
 * `SBA1`: 電池セル1の電圧 (mV)
-* `SBA2`: バッテリーセル3の電圧 (mV)
+* `SBA2`: バッテリーセル 2 の電圧 (mV)
 * `SBA3`: バッテリーセル 3 の電圧 (mV)
 * `SBAV`: 電池電圧 (mV) (`SBA1`、`SBA2`、`SBA3` の合計、`B0AV` と同じだが `flt` として表示)
 * `SBAR`: 電池残量 (mAh) (`B0RM` と同じだが、`flt` として表示)

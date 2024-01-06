@@ -3,7 +3,7 @@
 訳注: Asahi Linux公式サイトへのリンクは対応する日本語訳へのリンクに変更
 
 ---
-主な対応ディストリビューションは[Fedora Asahi Remix](https://github.com/asfdrwe/asahi-linux-translations/blob/main/fedora.md)ですが、
+主対応ディストリビューションは[Fedora Asahi Remix](https://github.com/asfdrwe/asahi-linux-translations/blob/main/fedora.md)ですが、
 コミュニティメンバの何人かがApple Silicon Mac上で他のディストリビューションを使用するためにガイドとビルド済みアーティファクトを提供しています。
 これらの成果がここにリストされています。これらはユーザ提供であり、Asahi Linuxプロジェクトはサポートや互換性や機能性や安全性に関するあらゆる保証を
 提供していません。

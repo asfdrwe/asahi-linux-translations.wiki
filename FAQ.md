@@ -1,4 +1,4 @@
-2023/12/27時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
+2024/1/13時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
 
 訳注: Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリンクへ置き換え
@@ -58,11 +58,6 @@ APFS ファイルシステムが破損しており (インストーラが原因�
 
 Disk Utilityは使わないでください。どうしようもなくて、本当にシンプルなパーティションセットアップにしか使えません。代わりに
 コマンドラインでパーティションを管理する方法は [[パーティション分割のチートシート]] をご覧ください。
-
-### HDMIはMac Miniでは使えるのに、MacBookでは使えないのはなぜですか？
-
-MacBookのHDMIは内部でThunderboltポートに接続されています
-Mac MiniのHDMIは内部でDisplayPortポートに接続されています。
 
 ## 新機能やアップデートを取得するために再インストールする必要がありますか？
 

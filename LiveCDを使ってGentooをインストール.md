@@ -60,8 +60,8 @@ rootで `pacman -Syu`(もしくは、 AsahiLinux Desktopをインストールし
 このリポジトリは Apple Silicon で起動するための LiveCD のセットアップを自動化するものです。これをどこかにcloneして、ディレクトリに入ります。
 
 ## 手順3: 最新のLiveCDを入手
-[Gentooダウンロードサイト](https://www.gentoo.org/downloads/)から最新の install-arm64-minimal イメージを入手します。これを行うには、おそらく `links' のようなテキストベースの
-ウェブブラウザをインストールするのが最も簡単でしょう。
+[Gentooダウンロードサイト](https://www.gentoo.org/downloads/)から最新の install-arm64-minimal イメージを入手します。
+これを行うには、おそらく `links` のようなテキストベースのウェブブラウザをインストールするのが最も簡単でしょう。
 このイメージを `asahi-gentoosupport` を clone したディレクトリに `install.iso` という名前で保存します。
 このとき、 `install.iso` という名前でなければなりません。
 

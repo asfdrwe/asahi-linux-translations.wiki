@@ -26,3 +26,4 @@ Asahi Linuxは現在作業中です。多くのハードウェアコンポーネ
 * [Asahi LinuxでVulkanへの道を拓く](https://github.com/asfdrwe/asahi-linux-translations/blob/main/GPU202303.md)
 * [Asahi LinuxでのOpenGL 3.1](https://github.com/asfdrwe/asahi-linux-translations/blob/main/GPU202306.md)
 * [新しいフラッグシップディストリビューション: Fedora Asahi Remix](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202308.md)
+* [Fedora Asahi Remixの新機能](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202401.md)

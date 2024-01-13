@@ -1,4 +1,4 @@
-2023/1/28時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2024/1/8時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## 目次
@@ -33,6 +33,7 @@ Portage オーバーレイを使ったことがない場合は、システムの
 これをきちんと行わないと、重要なシステムアップデートを見逃したり、マシンを起動不能な状態に陥らせたりする可能性があります。
 
 ## 重要な前提条件
+* initramfs のビルドに `genkernel` を使用しないでください。対応 initramfs ジェネレータは `dracut` だけです。後でインストールする `asahi-configs`  パッケージが `dracut` をシームレスに動作させるために必要な設定ファイルを提供します。
 
 * カーネルをアップグレードする際には、initramfs を構築するために `genkernel` に `--all-ramdisk-modules` を渡す**必要があります**
   ブートに必要なソフト依存がいくつかあるので、initramfs にすべてのモジュールを入れなかった場合、システムがブートできない状態になります。
@@ -40,6 +41,8 @@ Portage オーバーレイを使ったことがない場合は、システムの
 
 * もし、[`asahi-audio`](https://github.com/chadmed/asahi-audio) パッケージを使用しているなら、PipeWire は `extra` と`gstreamer` 
 USE フラグを付けてコンパイルする必要があります。そうしないと、PipeWire が `libsndfile` とリンクされなくなり、 FIRのロードを停止します。
+
+* 現在、この『ピボット』メソッドは非推奨のALARM Minimalイメージからのみ動作します。この方法が動かなくなったときのために『適切な』Gentooインストーラーと起動可能なLiveCDの両方を開発中です。`asahi-gentoosupport`はFedoraからのピボットに対応するように更新されませんし、また、これを自分で行おうとした場合への対応もありません。
 
 ## 手順1: Asahi Linux Minimalをセットアップ
 Asahi Linux Minimal(最小ディスクサイズ以上、12GBで動作) をインストールし、ネットワークの設定を行います。

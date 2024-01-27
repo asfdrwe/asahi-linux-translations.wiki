@@ -1,4 +1,6 @@
-2022/3/18時点の[Distro:Differences from Arch Linux ARM](https://github.com/AsahiLinux/docs/wiki/Distro:Differences-from-Arch-Linux-ARM)の翻訳
+2024/1/23時点の[Distro:Differences from Arch Linux ARM](https://github.com/AsahiLinux/docs/wiki/Distro:Differences-from-Arch-Linux-ARM)の翻訳
+
+訳注: 英語版wikiへのリンクは対応する日本語版wikiへのリンクに変更。
 
 ---
 Asahi Linux プロジェクトはApple Silicon機器向けのLinux対応の最新版を紹介することを目的とした設定済みの OS イメージを提供しています。
@@ -51,13 +53,14 @@ Arch Linux ARM の軽量版リミックスです。
 ### [linux-asahi](https://github.com/AsahiLinux/PKGBUILDs/tree/main/linux-asahi)
 
 私たちのメインカーネルパッケージです。通常、[AsahiLinux/linux](https://github.com/AsahiLinux/linux) の `asahi` ブランチから
-ビルドされます。頻繁に更新され、しばしば最先端のカーネル (linux-next) をベースにしています。カーネルの設定は
- [こちら](https://github.com/AsahiLinux/PKGBUILDs/blob/main/linux-asahi/config)です。
+ビルドされます。頻繁に更新され、しばしば最先端のカーネル (linux-next) をベースにしています。リファレンスカーネルの設定は
+ [こちら](https://github.com/asfdrwe/asahi-linux-translations/wiki/%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9Asahi%E3%82%AB%E3%83%BC%E3%83%8D%E3%83%AB%E6%A7%8B%E6%88%90)です。
 
 このカーネルは外部デバイスを使えるようにするためにUSB デバイスドライバの多くの品揃えして構築していますが、Apple マシンで
 役立つのは PCI/SPI/I²C/SPMI/etc ドライバのみです (PCI ドライバは Thunderbolt が動けば有効になります)。Apple 以外の
-システムで起動することは想定していません (ただし virtio ドライバはあるので、qemu VM で試したい人がいれば動くかもしれません。
-もしこれが必要で動かない場合は IRC でshoutしてください)。
+システムで起動することは想定していません。
+
+[Asahiを含むようにカーネル構成を変更することに関するメモ](https://github.com/asfdrwe/asahi-linux-translations/wiki/%E3%83%87%E3%82%A3%E3%82%B9%E3%83%88%E3%83%AA%E3%83%93%E3%83%A5%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%90%91%E3%81%91%E3%82%AB%E3%83%BC%E3%83%8D%E3%83%AB%E6%A7%8B%E6%88%90%E3%83%A1%E3%83%A2)
 
 ほとんどのドライバはモジュールとしてビルドされていますが、モジュール化できないコアなもの、`apple_wdt`、
 フレームバッファを早期に動作させるための `simpledrm` の依存関係などは別です (注: これは、DCP ドライバがほとんどのユーザにとって 

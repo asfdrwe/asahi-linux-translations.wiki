@@ -1,11 +1,11 @@
-2024/1/8時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2024/4/1時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## 目次
 - [はじめに](#はじめに)
 - [前提](#重要な前提条件)
 - [インストール](#手順1-asahi-linux-minimalをセットアップ)
-  * [手順1: Asahi Linux Minimalをセットアップ](#手順1-asahi-linux-minimalをセットアップ)
+  * [手順1: Fedora Asahi Remixをセットアップ](#手順1-Fedora-Asahi-Remixをセットアップ)
   * [手順2: asahi-gentoosupportをclone](#手順2-asahi-gentoosupportをclone)
   * [手順3: 最新のLiveCDを入手](#手順3-最新のlivecdを入手)
   * [手順4: Gentoo LiveCDを起動するためにシステムを準備](#手順4-gentoo-livecdを起動するためにシステムを準備)
@@ -39,46 +39,36 @@ Portage オーバーレイを使ったことがない場合は、システムの
   ブートに必要なソフト依存がいくつかあるので、initramfs にすべてのモジュールを入れなかった場合、システムがブートできない状態になります。
   もちろん、これは実際に initramfs を使用する場合にのみ適用されます。
 
-* もし、[`asahi-audio`](https://github.com/chadmed/asahi-audio) パッケージを使用しているなら、PipeWire は `extra` と`gstreamer` 
-USE フラグを付けてコンパイルする必要があります。そうしないと、PipeWire が `libsndfile` とリンクされなくなり、 FIRのロードを停止します。
+## 手順1: Fedora Asahi Remixをセットアップ
+Fedora Asahi Remixのお好みのフレーバーをインストールしてください。このインストールをGentooに変えますので、*実際に*
+必要なディスク容量を与えてください。
 
-* 現在、この『ピボット』メソッドは非推奨のALARM Minimalイメージからのみ動作します。この方法が動かなくなったときのために『適切な』Gentooインストーラーと起動可能なLiveCDの両方を開発中です。`asahi-gentoosupport`はFedoraからのピボットに対応するように更新されませんし、また、これを自分で行おうとした場合への対応もありません。
+`dnf upgrade --refresh` を root で実行してシステムをアップデートし、再起動してください。
 
-## 手順1: Asahi Linux Minimalをセットアップ
-Asahi Linux Minimal(最小ディスクサイズ以上、12GBで動作) をインストールし、ネットワークの設定を行います。
-この環境には、iwdとNetworkManagerが付属しており、WiFiを設定することができます。
-が付属しています。Ethernet接続は、起動時に自動的に処理されるはずです。
-
-`/etc/pacman.conf`内で `[asahi]` を `[asahi-dev]` に変更して `asahi-dev` リポジトリに切り替えてください。
-
-rootで `pacman -Syu`(もしくは、 AsahiLinux Desktopをインストールした場合、`sudo pacman -Syu`) を
-実行して、システムをアップデートします。Asahi Linuxに再起動します。
-
-`pacman -S git`または`sudo pacman -S git` を実行して、Git をインストールします。
+`dnf install git` を実行して、Git をインストールします。
 
 ## 手順2: [`asahi-gentoosupport`](https://github.com/chadmed/asahi-gentoosupport)をclone
 このリポジトリは Apple Silicon で起動するための LiveCD のセットアップを自動化するものです。これをどこかにcloneして、ディレクトリに入ります。
 
 ## 手順3: 最新のLiveCDを入手
 [Gentooダウンロードサイト](https://www.gentoo.org/downloads/)から最新の install-arm64-minimal イメージを入手します。
-これを行うには、おそらく `links` のようなテキストベースのウェブブラウザをインストールするのが最も簡単でしょう。
-このイメージを `asahi-gentoosupport` を clone したディレクトリに `install.iso` という名前で保存します。
-このとき、 `install.iso` という名前でなければなりません。
+`asahi-gentoospport` をクローンしたディレクトリにこのイメージを  `install.iso` という名前で保存してください。
+`install.iso` という名前でなければなりません。
 
 ## 手順4: Gentoo LiveCDを起動するためにシステムを準備
 `asahi-gentoos support`ディレクトリの中で `./genstrap.sh` を実行してください。これは自動的にシステムとLiveCDイメージの起動の準備をします。
 * LiveCDからSquashFSを抽出
-* Linux-asahi` カーネルモジュールとファームウェアを注入
+* 正しいカーネルモジュールとファームウェアを注入
 * SquashFSをinitramfsで包む
 * インストーラの GRUB メニューエントリを追加
 
 ## 手順5: Live Imageで再起動
 マシンを再起動します。GRUBメニューが表示されたら、Gentoo Live Install Environmentを選択します。これで標準的なLiveCDが起動します。
-ここから通常通りGentooをインストールし、カーネルとブートローダをインストールするタイミングで停止してください。
+ここから通常通りもしくはGentoo ハンドブックに従ってGentooをインストールし、カーネルとブートローダをインストールするタイミングで停止してください。
 
 **注**: Asahi Linuxが設定したEFIシステムパーティションを含め、システム上の他の**どの**パーティションも絶対に**変更しないでください**。
-Asahi Linuxで設定したEFIシステムパーティションは自由に変更できます。
-スワップ領域を追加するために縮小するなど、Asahi Linux の **root** ファイルシステムだったパーティションに対して、何をすることも自由です。
+Fedora Asahi Remixで設定したEFIシステムパーティションは自由に変更できます。
+スワップ領域を追加するために縮小するなど、Fedora の **root** ファイルシステムだったパーティションに対して、何をすることも自由です。
 だけれども、APFSパーティションやAsahi EFIシステムパーティションは絶対に削除**しないでください**。
 警告しました...
 
@@ -87,12 +77,8 @@ Asahi Linuxで設定したEFIシステムパーティションは自由に変更
 実行しプロンプトに従います。このあとは以下のとおりです:
 
 * カーネル、ブートツール、(おそらく) パッチされたパッケージを提供する Asahi Overlay をインストール
-* Apple Silicon 機器が正しく機能するために必要なブートツールとファームウェアをインストール
-* Asahi Linux のカーネルソースを `asahi-sources` としてマージし、標準の `gentoo-sources` パッケージを置き換え
-* 実行中のカーネルの設定を `/usr/src/linux/.config` にコピー
-* カーネルを自動でビルド
-
-Kbuild は特定の Kconfig オプションについて質問するかもしれません。今はそのデフォルトを受け入れてください。
+* `sys-apps/asahi-meta` パッケージをインストール。これによりdist-kernel を含む起動に必要な Asahi 固有のいいものすべてが取り込まれる
+* GRUBをインストールしアップデート
 
 これによりGRUB、カーネル、ブートツールを自分で設定するのを省くことができます。
 このような機器ではGRUBやカーネルやブートツールを自分で設定するのは少し面倒で、起動できない Linux セットアップを残ってしまうかもしれません。
@@ -127,8 +113,9 @@ root# update-m1n1
 をカーネルアップグレード後に*毎回*実行してください。
 
 ### Asahi オーバーレイの同期
-Asahi 固有のアップデートを受け取るためには、Asahi オーバーレイが同期していることを確認しなければなりません。デフォルトでは
-Portage はこれを行わないでしょう。`emerge --sync` または `emerge-webrsync` に加えて、次のコマンドを実行する必要があります。
+Asahi 固有のアップデートを受け取るためには、Asahi オーバーレイが同期していることを確認しなければなりません。
+Portage は、`emerge --sync` を使用した場合はこれを行いますが、`emerge-webrsync` を使用した場合はこれを行いません。
+手動でオーバーレイを同期するために次のコマンドを実行してください。
 
 ```bash
 root# emaint -r asahi sync

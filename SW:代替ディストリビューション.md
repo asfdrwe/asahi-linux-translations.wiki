@@ -1,4 +1,4 @@
-2024/2/13時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2024/6/時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
 
 訳注: Asahi Linux公式サイトへのリンクは対応する日本語訳へのリンクに変更
 
@@ -20,4 +20,5 @@
 | Gentoo<br>(LiveCD メソッド) | IRC: chadmed (https://github.com/chadmed) | [[LiveCDを使ってGentooをインストール]] |
 | NixOS | IRC: tpw_rules氏 (https://github.com/tpwrules) | https://github.com/tpwrules/nixos-apple-silicon/blob/main/docs/uefi-standalone.md |
 | Rocky Linux | https://github.com/leifliddy| https://github.com/leifliddy/asahi-rocky-builder |
-| Ubuntu | https://github.com/UbuntuAsahi | https://github.com/UbuntuAsahi/ubuntu-asahi |
+| Ubuntu | https://github.com/UbuntuAsahi | https://ubuntuasahi.org/ |
+| Void Linux | https://gitlab.com/slimjimsoftware/vai | https://gitlab.com/slimjimsoftware/vai |

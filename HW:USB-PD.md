@@ -1,11 +1,11 @@
-2021/10/12時点の[HW:USB PD](https://github.com/AsahiLinux/docs/wiki/HW%3AUSB-PD/)の翻訳
+2024/7/3時点の[HW:USB PD](https://github.com/AsahiLinux/docs/wiki/HW%3AUSB-PD/)の翻訳
 
 ---
 ## はじめに
 
 AppleはカスタムUSB-PDメッセージを使用してデバッグなどの目的でType-Cポートのピンの多重化を制御しています。USB-PDの通信はポートのCCxライン（ポート方向によってCC1またはCC2）で行われます。
 
-情報を提供してくれたt8012devの皆さんに感謝します。 https://blog.t8012.dev/ace-part-1/ を参照してください。Apple M1 Mac(2020)のコントローラはCD3217 『Ace2』です。
+情報を提供してくれたt8012devの皆さんに感謝します。 https://web.archive.org/web/20211023034503/https://blog.t8012.dev/ace-part-1/ を参照してください。Apple M1 Mac(2020)のコントローラはCD3217 『Ace2』です。
 
 予備知識として[USB-PD spec](https://www.usb.org/document-library/usb-power-delivery)を参照すると良いでしょう。
 

@@ -1,17 +1,15 @@
-2024/4/1時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2024/8/8時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## 目次
 - [はじめに](#はじめに)
 - [前提](#重要な前提条件)
 - [インストール](#手順1-asahi-linux-minimalをセットアップ)
-  * [手順1: Fedora Asahi Remixをセットアップ](#手順1-Fedora-Asahi-Remixをセットアップ)
-  * [手順2: asahi-gentoosupportをclone](#手順2-asahi-gentoosupportをclone)
-  * [手順3: 最新のLiveCDを入手](#手順3-最新のlivecdを入手)
-  * [手順4: Gentoo LiveCDを起動するためにシステムを準備](#手順4-gentoo-livecdを起動するためにシステムを準備)
-  * [手順5: Live Imageで再起動](#手順5-live-imageで再起動)
-  * [手順6: Asahiのサポートファイルをインストール](#手順6-asahiのサポートファイルをインストール)
-  * [手順7: 楽しんでください！](#手順7-楽しんでください！)
+  * [手順1: Asahi U-Boot 環境をセットアップ](#手順1-Asahi-U-Boot-環境をセットアップ)
+  * [手順2: Gentoo Asahi LiveCD イメージを入手](#手順2-Gentoo-Asahi-LiveCD-イメージを入手)
+  * [手順3: LiveCD にブート](#手順3-LiveCDにブート)
+  * [手順4: Asahiのサポートファイルをインストール](#手順4-asahiのサポートファイルをインストール)
+  * [手順5: 楽しんでください！](#手順5-楽しんでください！)
 - [メンテナンス](#メンテナンス)
   * [U-Bootとm1n1のアップデート](#u-bootとm1n1のアップデート)
   * [カーネルのアップグレード](#カーネルのアップグレード)
@@ -19,8 +17,7 @@
 
 ## はじめに
 Apple SiliconへのGentooのインストールは通常のamd64マシンにインストールするのと差はありません。
-AsahiインストーラとAsahi Linux Minimal環境を利用して、秘伝のタレバージョンのGentoo LiveCDをブートストラップします。
-これによってハンドブックにかなり忠実に従うことができます。
+Apple Silicon 機器で起動できるようにカスタマイズされている以外標準のGentoo arm64とほとんど同じLiveCDイメージがあります。
 
 ハンドブックからの唯一大きくずれているのは、chadmed氏の[`asahi-gentoos support`](https://github.com/chadmed/asahi-gentoosupport) パッケージを
 使用して、カーネル、GRUB、オーバーレイ、m1n1、U-Boot のインストールを自動化したことです。もちろん、手動でインストールすることも可能ですが、
@@ -33,22 +30,26 @@ Portage オーバーレイを使ったことがない場合は、システムの
 これをきちんと行わないと、重要なシステムアップデートを見逃したり、マシンを起動不能な状態に陥らせたりする可能性があります。
 
 ## 重要な前提条件
-* initramfs のビルドに `genkernel` を使用しないでください。対応 initramfs ジェネレータは `dracut` だけです。後でインストールする `asahi-configs`  パッケージが `dracut` をシームレスに動作させるために必要な設定ファイルを提供します。
+* initramfs のビルドに `genkernel` を使用しないでください。対応 initramfs ジェネレータは `dracut` だけです。
+後でインストールする `asahi-configs`  パッケージが `dracut` をシームレスに動作させるために必要な設定ファイルを提供します。
 
-* カーネルをアップグレードする際には、initramfs を構築するために `genkernel` に `--all-ramdisk-modules` を渡す**必要があります**
-  ブートに必要なソフト依存がいくつかあるので、initramfs にすべてのモジュールを入れなかった場合、システムがブートできない状態になります。
-  もちろん、これは実際に initramfs を使用する場合にのみ適用されます。
+* U-BootのUSBスタックは、控えめに言っても素晴らしいものではありません。さまざまなUSBスティックやキーボードが、U-Bootで
+きちんと動作しないことがあるかもしれません。残念ながら、今のところこれについてはどうすることもできず、
+動作するUSBデバイスが見つかるまで、いろいろなUSBデバイスを試してみるしかないでしょう。
 
-## 手順1: Fedora Asahi Remixをセットアップ
-Fedora Asahi Remixのお好みのフレーバーをインストールしてください。このインストールをGentooに変えますので、*実際に*
-必要なディスク容量を与えてください。
+## 手順1: Asahi-U-Boot-環境をセットアップ
+Asahi インストーラーを使って、最小限の m1n1 + U-boot UEFI 環境をセットアップします。インストーラーに
+Gentooシステムに必要な空き容量を残してください。Fedora Asahi Remixの最小インストールオプションを使う方が簡単かもしれません。
+今回はそれを使いませんが、ルートファイルシステム用に領域が確保されていることが保証されます。
 
-`dnf upgrade --refresh` を root で実行してシステムをアップデートし、再起動してください。
+以後Asahiのインストールが完全に『完了』していることが前提になります。
 
-`dnf install git` を実行して、Git をインストールします。
+## 手順2: Gentoo Asahi LiveCD イメージを入手
+Apple Silicon 機器で起動できるように少しカスタマイズしたGentoo LiveCDを作っています。最新のものは以下にあります。
+https://chadmed.au/pub/gentoo/install-arm64-asahi-latest.iso
 
-## 手順2: [`asahi-gentoosupport`](https://github.com/chadmed/asahi-gentoosupport)をclone
-このリポジトリは Apple Silicon で起動するための LiveCD のセットアップを自動化するものです。これをどこかにcloneして、ディレクトリに入ります。
+LiveCDは標準的なGentooリリースエンジニアリングツールを使ってビルドされています。Catalystの仕様ファイルは以下にあります。
+https://github.com/chadmed/gentoo-asahi-releng
 
 ## 手順3: 最新のLiveCDを入手
 [Gentooダウンロードサイト](https://www.gentoo.org/downloads/)から最新の install-arm64-minimal イメージを入手します。

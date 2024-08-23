@@ -26,7 +26,7 @@ ADTより:
      * ビット [11:14] は ダイid
 
 `cpus/cpu<n>[reg]`のクラスタ id は、おそらく CPU の起動用のみです。
-A11では、クラスタ id フィールドは P(訳注:高性能コア, Performance) と E(訳注:高効率コア, Efficient) の 
+A11では、クラスタ id フィールドは P と E (訳注:高性能コア(Performance)と高効率コア(Efficient)) の 
 CPU に対して両方とも0であり、ADT の`/cpus/cpu<n>[cluster-id]`プロパティと衝突していました。
 
 For old firmwares, `/cpus/cpu<n>[cpu-impl-reg]` may not exist, in this case

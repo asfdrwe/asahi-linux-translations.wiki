@@ -1,4 +1,4 @@
-2023/6/22時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
+2024/8/24時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
 
 ---
 網羅的な列挙と調査は[[HW:ARM System Registers Dumps]]を参照してください。
@@ -673,10 +673,11 @@ AArch64のFEAT_AFT機能が同様の対応を実装しているが、標準化�
 #### MIDR_EL1 (ARM標準)
 
 * [15:4] PartNum
+  * 1: Alcatraz (A7 / H6P)
   * 2: Fiji (A8 / H7P)
   * 3: Capri (A8X / H7G)
-  * 4: Maui (A9 / H8P)
-  * 5: Elba (A9X / H8G)
+  * 4: Malta / Elba (TSMC A9(X) / H8P / H8G)
+  * 5: Maui (Sansung A9 / H8P)
   * 6: Cayman (A10 / H9P)
   * 7: Myst (A10X / H9G)
   * 8: Skye Monsoon (A11 / H10 p-core)

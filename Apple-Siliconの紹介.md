@@ -1,4 +1,4 @@
-2023/11/3時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
+2024/8/29時点の[Introduction to Apple Silicon](https://github.com/AsahiLinux/docs/wiki/Introduction-to-Apple-Silicon)の翻訳
 
 訳注:プロジェクトページへのリンクは対応する日本語訳ページへのリンクに置き換え
 
@@ -347,10 +347,10 @@ OSはADTを解析して、マシンおよびブート固有の重要な情報を
 
 | 名称    | Chip     |         説明               | 暗号化 | ストレージ            | 何によってロードされるか    | 何によって開始されるか  | 大きさ(約)           |
 | -------- | -------- | ----------------------------------- | --------- | ------------------ | ------------ | ----------- | ------------------------- | 
-| iBoot1   | SoC (AP) | 第一段階ブートローダー              | はい       | NOR                | SecureROM    | SecureROM   | ~600-1000 KB (圧縮)
-| iBoot2   | SoC (AP) | 第ニ段階ブートローダー             | はい       | Preboot            | iBoot1       | iBoot1      | ~450-800 KB (圧縮)
-| SMC      | SoC\*1   | システム管理コントローラー        | はい \*2   | iBoot1内蔵 | iBoot1       | iBoot1      | ~200 KB (圧縮)
-| PMU      | PMU      | 電源管理ユニット               | はい \*2   | iBoot1内蔵 | iBoot1       | iBoot1      | ~10 KB
+| iBoot1   | SoC (AP) | 第一段階ブートローダー              | いいえ \2*    | NOR                | SecureROM    | SecureROM   | ~600-1000 KB (圧縮)
+| iBoot2   | SoC (AP) | 第ニ段階ブートローダー              | いいえ \2*    | Preboot            | iBoot1       | iBoot1      | ~450-800 KB (圧縮)
+| SMC      | SoC\*1   | システム管理コントローラー        | いいえ \*2   | iBoot1 内蔵 | iBoot1       | iBoot1      | ~200 KB (圧縮)
+| PMU      | PMU      | 電源管理ユニット               | いいえ \*2   | iBoot1 内蔵 | iBoot1       | iBoot1      | ~10 KB
 | SEP      | SoC      | セキュアエンクレーブプロセッサ            | はい       | iSC                | iBoot1+OS    | iBoot1+OS   | ~7.5 MB
 | ANS      | SoC      | NVMeコントオーラー                 | いいえ        | NOR                | iBoot1       | iBoot1+2+OS | ~800 KB (圧縮)
 | CIO      | SoC      | Type-C/Thunderbolt I/O              | いいえ        | NOR                | iBoot1       | OS          | ~170 KB

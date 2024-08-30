@@ -29,9 +29,6 @@ ADTより:
 A11では、クラスタ id フィールドは P と E (訳注:高性能コア(Performance)と高効率コア(Efficient)) の 
 CPU に対して両方とも0であり、ADT の`/cpus/cpu<n>[cluster-id]`プロパティと衝突していました。
 
-For old firmwares, `/cpus/cpu<n>[cpu-impl-reg]` may not exist, in this case
-`/arm-io/reg[2*n+2]` can be used to find the location to write the start address.
-
 古いファームウェアでは、`/cpus/cpu<n>[cpu-impl-reg]`は存在しない可能性があり、
 その場合、`arm-io/reg[2*n+2]`を使用して開始アドレスを書き込む場所を見つけることができます。
 

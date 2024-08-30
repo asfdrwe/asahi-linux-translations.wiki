@@ -1,4 +1,4 @@
-2023/8/26時点の[Apple Platform Security Crash Course](https://github.com/AsahiLinux/docs/wiki/Apple-Platform-Security-Crash-Course)の翻訳
+2024/8/31時点の[Apple Platform Security Crash Course](https://github.com/AsahiLinux/docs/wiki/Apple-Platform-Security-Crash-Course)の翻訳
 
 訳注: wikiへのリンクは対応する日本語訳へのリンクに書き換え。セキュリティモードの訳語は[Appleの文書](https://support.apple.com/ja-jp/guide/security/sec7d92dc49f/web)の訳語に従っています。
 
@@ -40,7 +40,7 @@ Appleがフルセキュリティモードで提供しているmacOSの保証を�
 
 ## システムデータの完全性
 このプラットフォームは、システムデータの完全性を検証し、維持するために多大な努力を払っています。すべてのシステムファイルは、
-最低でもAppleによって署名され、ハッシュ化されています。sepOSやiBootなどの重要なファームウェアコンポーネントは暗号化もされています。
+最低でもAppleによって署名され、ハッシュ化されています。sepOS(や古いバージョンではiBoot)などの重要なファームウェアコンポーネントは暗号化もされています。
 システムは、これらのコンポーネントの実行を許可する前に、すべてのコンポーネントの整合性を検証します。これらのコンポーネントのいずれかが
 何らかの理由で検証に失敗した場合、システムは起動に失敗し、ユーザーに機器を復元するよう指示します。
 

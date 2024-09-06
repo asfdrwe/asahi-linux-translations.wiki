@@ -1,4 +1,4 @@
-2024/8/8時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
+2024/8/31時点の[Installing Gentoo with LiveCD](https://github.com/AsahiLinux/docs/wiki/Installing-Gentoo-with-LiveCD)の翻訳
 
 ---
 ## 目次
@@ -46,7 +46,7 @@ Gentooシステムに必要な空き容量を残してください。Fedora Asah
 
 ## 手順2: Gentoo Asahi LiveCD イメージを入手
 Apple Silicon 機器で起動できるように少しカスタマイズした Gentoo LiveCD を作っています。最新のものは以下にあります。
-https://chadmed.au/pub/gentoo/install-arm64-asahi-latest.iso
+https://chadmed.au/pub/gentoo/
 
 LiveCD は標準的な Gentoo リリースエンジニアリングツールを使ってビルドされています。Catalyst の仕様ファイルは以下にあります。
 https://github.com/chadmed/gentoo-asahi-releng

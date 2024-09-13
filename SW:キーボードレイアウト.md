@@ -1,4 +1,4 @@
-2023/12/18時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
+2024/9/12時点の[SW:Keyboard-Layouts](https://github.com/AsahiLinux/docs/wiki/SW:Keyboard-Layouts)の翻訳
 
 訳注: キーボードの問題を報告するときは翻訳元のwikiページに英語で行ってください。
 
@@ -287,4 +287,37 @@ Apple MacBook Pro (14-inch, M1 Pro, 2021)
 00
 21
 00
+```
+
+## ISO - 国際版英語 - M1 Air
+* ベストハードウェアモデル: **Apple|Apple Aluminum (ISO)**
+* XKBキーボードのベストレイアウト/バリアント: **English (US)**
+
+* My original keyboard is ISO German with stickers for International English. Working correctly in Mac OS.
+* Looks like https://www.apple.com/uk/shop/product/MK2A3Z/A/magic-keyboard-international-english
+* Preview works for "English (US)", not for any of the English international variants.
+* Difference 1 with English (US): Key between Shift and Z is ~` on physical keyboard but types < > in Fedora.
+* Difference 2 with English (US): Key in top left next to 1 is +- § on physical keyboard but types ~` in Fedora.
+
+* 自身のオリジナルキーボードはISO Germanで、国際版英語用のシールを貼付。Mac OSでは正常に動作
+* https://www.apple.com/uk/shop/product/MK2A3Z/A/magic-keyboard-international-english のように見える
+* プレビューは 『English (US)』で機能し、国際版英語のバリエーションでは機能せず
+* English (US) との違い1： Shift と Z の間のキーは物理キーボードでは ~` だが、Fedora では < > を入力
+* English (US) との違い2： 左上の 1 の隣のキーは、物理キーボードでは +- § だが、Fedora では ~` を入力
+
+### システム構成
+```
+fnmode:3
+iso_layout:-1
+swap_ctrl_cmd:0
+swap_fn_leftctrl:0
+swap_opt_cmd:0
+warning: database file for 'core' does not exist (use '-Sy' to download)
+warning: database file for 'community' does not exist (use '-Sy' to download)
+warning: database file for 'extra' does not exist (use '-Sy' to download)
+error: package 'xkeyboard-config-asahi' was not found
+6.10.6-401.asahi.fc40.aarch64+16k
+Apple MacBook Air (M1, 2020)
+00
+0d
 ```

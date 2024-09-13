@@ -1,4 +1,4 @@
-2024/8/23時点の[HW:SMP spin up](https://github.com/AsahiLinux/docs/wiki/HW%3ASMP-spin-up)の翻訳
+2024/9/13時点の[HW:SMP spin up](https://github.com/AsahiLinux/docs/wiki/HW%3ASMP-spin-up)の翻訳
 
 ---
 ## SMP スピンアップ
@@ -25,9 +25,7 @@ ADTより:
      * ビット [8:10] は クラスタid
      * ビット [11:14] は ダイid
 
-`cpus/cpu<n>[reg]`のクラスタ id は、おそらく CPU の起動用のみです。
-A11では、クラスタ id フィールドは P と E (訳注:高性能コア(Performance)と高効率コア(Efficient)) の 
-CPU に対して両方とも0であり、ADT の`/cpus/cpu<n>[cluster-id]`プロパティと衝突していました。
+A11 はクラスタを適切に取り扱っておらず、 高性能コアと高効率コアの CPU 両方とも 0 としています。高効率コアは 0-3 で、高性能コア は 4-5です。
 
 古いファームウェアでは、`/cpus/cpu<n>[cpu-impl-reg]`は存在しない可能性があり、
 その場合、`arm-io/reg[2*n+2]`を使用して開始アドレスを書き込む場所を見つけることができます。

@@ -293,12 +293,6 @@ Apple MacBook Pro (14-inch, M1 Pro, 2021)
 * ベストハードウェアモデル: **Apple|Apple Aluminum (ISO)**
 * XKBキーボードのベストレイアウト/バリアント: **English (US)**
 
-* My original keyboard is ISO German with stickers for International English. Working correctly in Mac OS.
-* Looks like https://www.apple.com/uk/shop/product/MK2A3Z/A/magic-keyboard-international-english
-* Preview works for "English (US)", not for any of the English international variants.
-* Difference 1 with English (US): Key between Shift and Z is ~` on physical keyboard but types < > in Fedora.
-* Difference 2 with English (US): Key in top left next to 1 is +- § on physical keyboard but types ~` in Fedora.
-
 * 自身のオリジナルキーボードはISO Germanで、国際版英語用のシールを貼付。Mac OSでは正常に動作
 * https://www.apple.com/uk/shop/product/MK2A3Z/A/magic-keyboard-international-english のように見える
 * プレビューは 『English (US)』で機能し、国際版英語のバリエーションでは機能せず

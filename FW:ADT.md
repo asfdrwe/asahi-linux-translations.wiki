@@ -67,7 +67,7 @@ im4pファイルを下記ディレクトリからコピーしてください。M
 img4tool -e DeviceTree.j274ap.im4p -o j274.bin
 ```
 
-img4libと同じことをするために、以下を実行します。
+img4libで同様の処理をするために、以下を実行します。
 
 ```
 img4 -i DeviceTree.j274ap.im4p -o j274.bin

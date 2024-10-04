@@ -1,4 +1,4 @@
-2022/12/22時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
+2024/9/28時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
 
 ---
 
@@ -25,6 +25,18 @@ cd m1n1/proxyclient ; python -m m1n1.adt --retrieve dt.bin
 これにより、生の（バイナリの）ADTを含む『dt.bin』というファイルが書き込まれ、デコードされたADTが表示されます。
 
 ### オプション2: macOS im4pファイル経由 (注意: これらはブート時にiBootによって埋められる詳細が欠落)
+### img4lib
+xerub氏の img4lib を入手します
+
+```
+git clone https://github.com/xerub/img4lib
+cd img4lib
+make -C lzfse
+make
+make install
+```
+
+### img4tool
 tihmstar氏の img4tool を入手します (作者のlibgeneralに加え autoconf, automate, libtool, pkg-config, openssl, libelist-2.0 も必要です)。
 
 ```
@@ -40,6 +52,7 @@ make
 make install
 ```
 
+### Device Tree ファイルを取得
 im4pファイルを下記ディレクトリからコピーしてください。Machine 'j' モデルの詳細については、[[デバイス]]を参照してください。
 
 `/System/Volumes/Preboot/[UUID]/restore/Firmware/all_flash/DeviceTree.{model}.im4p`
@@ -53,6 +66,13 @@ im4pファイルを下記ディレクトリからコピーしてください。M
 ```
 img4tool -e DeviceTree.j274ap.im4p -o j274.bin
 ```
+
+img4libと同じことをするために、以下を実行します。
+
+```
+img4 -i DeviceTree.j274ap.im4p -o j274.bin
+```
+
 
 ### オプション3：macOSより
 

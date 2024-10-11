@@ -1,4 +1,4 @@
-2024/8/24時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
+2024/10/11時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
 
 ---
 網羅的な列挙と調査は[[HW:ARM System Registers Dumps]]を参照してください。
@@ -43,6 +43,7 @@ Linuxのフォーマットを使用:
 #define SYS_APL_EHID11_EL1          sys_reg(3, 0, 15, 11, 1)
 
 /* Uh oh */
+#define SYS_APL_HID12_EL?           sys_reg(3, 0, 15, 12, 0)
 #define SYS_APL_HID13_EL?           sys_reg(3, 0, 15, 14, 0)
 #define SYS_APL_HID14_EL?           sys_reg(3, 0, 15, 15, 0)
 

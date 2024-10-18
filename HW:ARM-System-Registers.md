@@ -1,4 +1,4 @@
-2024/10/11時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
+2024/10/18時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
 
 ---
 網羅的な列挙と調査は[[HW:ARM System Registers Dumps]]を参照してください。
@@ -350,6 +350,7 @@ Linuxのフォーマットを使用:
 * [19] LDREX Fill Replyを有効化
 * [33] LDQ RTRが古いLST Rel Cmplを待機
 * [34] Cdp Reply Purged Trans を無効化
+* [52] すべての SPR SYNC に対して MMU をパージ 
 
 ### ACC/CYC レジスタ
 

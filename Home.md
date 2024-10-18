@@ -27,3 +27,6 @@ Asahi Linuxは現在作業中です。多くのハードウェアコンポーネ
 * [Asahi LinuxでのOpenGL 3.1](https://github.com/asfdrwe/asahi-linux-translations/blob/main/GPU202306.md)
 * [新しいフラッグシップディストリビューション: Fedora Asahi Remix](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202308.md)
 * [Fedora Asahi Remixの新機能](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202401.md)
+* [M1 が OpenGL 4.6 に準拠](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202402.md)
+* [M1 の Vulkan 1.3 が1ヶ月で登場](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202406.md)
+* [Asahi Linux での AAA ゲーミング](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202410.md)

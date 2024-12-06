@@ -1,4 +1,4 @@
-2024/11/9時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
+2024/11/30時点の[FW:ADT](https://github.com/AsahiLinux/docs/wiki/FW:ADT)の翻訳
 
 ---
 
@@ -37,7 +37,7 @@ make install
 ```
 
 ### img4tool
-tihmstar氏の img4tool を入手します (作者のlibgeneralに加え autoconf, automate, libtool, pkg-config, openssl, libelist-2.0 も必要です)。
+tihmstar氏の img4tool を入手します (作者のlibgeneralに加え autoconf, automake, libtool, pkg-config, openssl, libplist-2.0 も必要です)。
 
 ```
 git clone https://github.com/tihmstar/libgeneral.git

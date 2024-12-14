@@ -1,7 +1,6 @@
 2024/12/10時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
 
-訳注: Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
-Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリンクへ置き換え
+訳注: Asahi Linux内のページへのリンクは対応する日本語訳に置き換え、Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリンクへ置き換え
 
 ---
 

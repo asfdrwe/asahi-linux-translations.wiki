@@ -1,4 +1,4 @@
-2024/11/6時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
+2024/12/10時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
 
 訳注: Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリンクへ置き換え
@@ -95,7 +95,7 @@ GPUドライバがインストールされていることを確認してくだ�
 将来完全に機能しなくなるでしょう。GPUテクスチャを正しく共有し、CPUエンコード用に読み出しを最適化するディスプレイコンポジターと録画アプリを
 使用する必要があります。KDEのKWinとOBSは、KDEのスタンドアローンのSpectacleスクリーンショット・録画アプリと同様に、うまく動作することが知られています。
 
-## Chromium / VS Code / Slack / ARMCord / その他のElectronアプリまたはChromeベースのブラウザが、アップデート後にレンダリングできなくなりました
+## Chromium / VS Code / Slack / Discord / その他のElectronアプリまたはChromeベースのブラウザが、アップデート後にレンダリングできなくなりました
 これは、[Electron](https://github.com/electron/electron/issues/40366)などのすべての Chromium ベースの
 フレームワークに影響する [Chromium 上流のバグ](https://bugs.chromium.org/p/chromium/issues/detail?id=1442633) です。
 シェーダーキャッシュを手動で削除する必要があります（例えば：`~/.config/Slack/GPUCache`）。修正がバックポートされ、

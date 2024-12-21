@@ -1,6 +1,6 @@
 [Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の非公式日本語翻訳です。
 
-以下2024/1/13時点の[Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の翻訳
+以下2024/12/21時点の[Asahi Linuxのdocsのwiki](https://github.com/asahilinux/docs/wiki)の翻訳
 
 訳注:Asahi Linux内のページへのリンクは対応する日本語訳に置き換え
 
@@ -31,3 +31,4 @@ Asahi Linuxは現在作業中です。多くのハードウェアコンポーネ
 * [M1 が OpenGL 4.6 に準拠](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202402.md)
 * [M1 の Vulkan 1.3 が1ヶ月で登場](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202406.md)
 * [Asahi Linux での AAA ゲーミング](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202410.md)
+* [ゲームを超えて: muvmによる X11 ブリッジ](https://github.com/asfdrwe/asahi-linux-translations/blob/main/PROGRESS202412.md)

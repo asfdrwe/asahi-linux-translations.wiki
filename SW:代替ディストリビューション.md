@@ -1,4 +1,4 @@
-2024/6/時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2024/12/23時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
 
 訳注: Asahi Linux公式サイトへのリンクは対応する日本語訳へのリンクに変更
 
@@ -12,6 +12,7 @@
 |--------|------------|--------------------|
 | Alpine Linux | IRC: mps (https://arvanta.net/alpine) | https://arvanta.net/alpine/install-alpine-m1/ |
 | AOSC OS | https://github.com/AOSC-Dev | https://aosc.io/downloads/asahi |
+| Arch Linux ARM | https://github.com/asahi-alarm/ | https://github.com/asahi-alarm/asahi-alarm |
 | CentOS Stream | https://github.com/ericcurtin | https://github.com/ericcurtin/asahi-centosstream-builder |
 | Debian | https://thomas.glanzmann.de/ | https://git.zerfleddert.de/cgi-bin/gitweb.cgi/m1-debian/ |
 | deepin | https://github.com/deepin-community| https://github.com/deepin-community/deepin-m1 |

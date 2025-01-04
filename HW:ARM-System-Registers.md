@@ -679,7 +679,7 @@ AArch64のFEAT_AFT機能が同様の対応を実装しているが、標準化�
   * 2: Fiji (A8 / H7P)
   * 3: Capri (A8X / H7G)
   * 4: Malta / Elba (TSMC A9(X) / H8P / H8G)
-  * 5: Maui (Sansung A9 / H8P)
+  * 5: Maui (Samsung A9 / H8P)
   * 6: Cayman (A10 / H9P)
   * 7: Myst (A10X / H9G)
   * 8: Skye Monsoon (A11 / H10 p-core)

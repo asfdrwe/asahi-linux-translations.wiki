@@ -1,4 +1,4 @@
-2024/12/10時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
+2025/1/7時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
 
 訳注: Asahi Linux内のページへのリンクは対応する日本語訳に置き換え、Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリンクへ置き換え
 
@@ -31,6 +31,11 @@ curl https://alx.sh | sh
 ## Asahi Linux をデュアルブートできますか？
 
 はい！インストーラーはすでにデュアルブートするよう設定します。macOS を自身で消去することもできますが、*お勧めしません*。
+
+## Asahi Linuxを純粋にUSBドライブから起動できますか？
+
+いいえ、残念ながらできません。Apple Silicon のハードウェアは USB ストレージからの起動に全く対応していません。内部ストレージに変更を加えずに
+USB からブートすることは、物理的に完全に不可能です。これはセキュリティ上の理由から設計されています。
 
 ## ディスクの空き容量が 40GB以上 あるのですが、インストーラが足りないと言っています！
 

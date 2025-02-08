@@ -1,4 +1,4 @@
-2025/1/7時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
+2025/2/5時点の[FAQ](https://github.com/AsahiLinux/docs/wiki/FAQ)の翻訳
 
 訳注: Asahi Linux内のページへのリンクは対応する日本語訳に置き換え、Arch Linux wikiへのリンクは対応する日本語Arch Linux wikiへのリンクへ置き換え
 
@@ -89,6 +89,11 @@ Apple Silicon機器に存在するような最新のディスプレイハード�
 
 [Fedora Asahi Remix](https://asahilinux.org/fedora/) (フラグシップリファレンスディストリビューション)はこのような理由により
 箱から出したらすぐWayland専用になっています。
+
+## スクリーンリーダーソフトウェアやその他のアクセシビリティ機能がデフォルトで動作しない
+
+2025年2月現在、アクセシビリティ機能はデフォルトで有効になっており、インストール後すぐにロック画面で利用できるようになるはずです。
+これは以下のように実装されています [https://pagure.io/fedora-asahi/calamares-firstboot-config/pull-request/5](https://pagure.io/fedora-asahi/calamares-firstboot-config/pull-request/5)。
 
 ## 画面録画が遅いです
 

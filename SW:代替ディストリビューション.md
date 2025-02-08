@@ -1,4 +1,4 @@
-2024/12/23時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
+2025/2/1時点の[SW:Alternative Distros](https://github.com/AsahiLinux/docs/wiki/SW:Alternative-Distros)の翻訳
 
 訳注: Asahi Linux公式サイトへのリンクは対応する日本語訳へのリンクに変更
 
@@ -22,4 +22,4 @@
 | NixOS | IRC: tpw_rules氏 (https://github.com/tpwrules) | https://github.com/tpwrules/nixos-apple-silicon/blob/main/docs/uefi-standalone.md |
 | Rocky Linux | https://github.com/leifliddy| https://github.com/leifliddy/asahi-rocky-builder |
 | Ubuntu | https://github.com/UbuntuAsahi | https://ubuntuasahi.org/ |
-| Void Linux | https://gitlab.com/slimjimsoftware/vai | https://gitlab.com/slimjimsoftware/vai |
+| Void Linux | https://voidlinux.org/news/2025/02/new-images.html | https://docs.voidlinux.org/installation/guides/arm-devices/apple-silicon.html |

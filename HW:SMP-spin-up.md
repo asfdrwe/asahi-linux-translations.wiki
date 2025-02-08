@@ -1,4 +1,4 @@
-2024/9/13時点の[HW:SMP spin up](https://github.com/AsahiLinux/docs/wiki/HW%3ASMP-spin-up)の翻訳
+2025/2/7時点の[HW:SMP spin up](https://github.com/AsahiLinux/docs/wiki/HW%3ASMP-spin-up)の翻訳
 
 ---
 ## SMP スピンアップ
@@ -9,7 +9,7 @@ ADTより:
     * CPUスタートブロック + 0x54000
     * CPU スタートブロックはこのレジスタに対して機器依存のオフセットが存在
         * 0x30000 A7-A8(X)
-        * 0xd4000 A9(X)-A11
+        * 0xd4000 for A9(X)-A11, T2
         * 0x54000 M1 シリーズ
         * 0x34000 M2 及びに M3
         * 0x28000 M2 Pro/Max

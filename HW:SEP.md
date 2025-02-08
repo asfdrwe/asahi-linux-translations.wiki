@@ -1,4 +1,4 @@
-2024/11/14時点の[HW:SEP](https://github.com/AsahiLinux/docs/wiki/HW:SEP)の翻訳
+2025/2/4時点の[HW:SEP](https://github.com/AsahiLinux/docs/wiki/HW:SEP)の翻訳
 
 ---
 過去のコミュニティでの調査とSEPの掘り下げに基づいたSEPに関するいくつかのメモです。Asahi Linux 上の SEP をトレースしたい人のための TODO も加えています。
@@ -9,7 +9,7 @@ Asahi をトレースする人への注意事項
 
 ロードされる SEP ファームウェアをコントロールすることはできないので、Linux 自体にとって重要な部分は、他の ASC と同様、AP と SEP 間の通信プロトコルだけです。
 xART/Gigalocker の作成とプロビジョニングフローを理解するために、新しいユーザーを作成すると、そのユーザーのために新しい暗号鍵が用意されます。
-また、言うまでもないことですが、トレースは Asahi Linux のファームウェアと同じmacOSのバージョンで行う必要があります(2024/11/13時点でバージョン13.5)。
+また、言うまでもないことですが、トレースは Asahi Linux のファームウェアと同じmacOSのバージョンで行う必要があります(2024/11/13時点でバージョン13.5)。- 完全に正しいわけではありません。SEPファームウェアは、デバイスにインストールされた最大バージョンのmacosによって決定されますが、プロトコルは後方互換性があります。
 
 トレースのTODO
 
@@ -21,6 +21,7 @@ xART/Gigalocker の作成とプロビジョニングフローを理解するた�
 その他の質問
 
 - デバッグエンドポイントがエンドポイントが起動したことを AP に通知するとき、『DATA』 フィールドの値が 0x2020202、0x10101、0x0、または 0x2020404 になる
+- これは入力と出力のページ単位でのバッファサイズ。なぜ2倍になっているのかは不明
 - エンドポイントのセットアップ中に、SEPの共有メモバッファの最初の32ビットワードの下位バイトが02から1fに変更。コンフィギュレーション・ビットなのか、macOS や SEP OS が変更している?
 
 コプロセッサ情報：
@@ -53,10 +54,10 @@ T8112 ASC SEP メールボックスのベース： 0x25E400000 (実際のメー�
 | 0x12 | Secure/SEP Key Store | SEP 暗号化・復号操作と鍵管理 |
 | 0x13 | xART manager | xARTsとgigalockersとkeybagsの管理(SKSを開始するの必要)needed for SKS to start) |
 | 0x14 | hibe (トレーサーより) | ハイバネーション関連 | 
-| 0x15 | pnon (トレーサー名) | 目的不明 |
+| 0x15 | pnon (トレーサー名) | ブートポリシー関連。いずれはマシン所有者の認証情報のハンドオフのために必要だが、今は無視してもよい |
 | 0x17 | skdl | CoreKDL。KDL は kext deny list の略で、FairPlay に関連し、HDCP や Apple Pay にも関連するかも |
 | 0x18 | stac | AppleTrustedAccessory拡張にリンク、おそらく『Secure/SEP Trusted Accessory Connection』 | 
-| 0xFD | Debug | デバックエンドポイント、XNUにイベントを送る？debug endpoint, signals some events to XNU? |
+| 0xFD | Debug(?) | 発見的なエンドポイント、エンドポイントリストとOOLバッファサイズを返す |
 | 0xFE | Boot254 |  保護されたメモリ領域にセットアップされる IMG4 で SEP が SEPOS にブートするように SEP に信号を送信 |
 | 0xFF | Boot255 | ブートを進めるためにBootTZ0メッセージ経由でSEPに信号を送信 |
 

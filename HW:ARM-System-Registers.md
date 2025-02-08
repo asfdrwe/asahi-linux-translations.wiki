@@ -1,4 +1,4 @@
-2024/12/30時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
+2025/2/7時点の[HW:ARM System Registers](https://github.com/AsahiLinux/docs/wiki/HW%3AARM-System-Registers)の翻訳
 
 ---
 網羅的な列挙と調査は[[HW:ARM System Registers Dumps]]を参照してください。
@@ -675,13 +675,13 @@ AArch64のFEAT_AFT機能が同様の対応を実装しているが、標準化�
 #### MIDR_EL1 (ARM標準)
 
 * [15:4] PartNum
-  * 1: Alcatraz (A7 / H6P)
-  * 2: Fiji (A8 / H7P)
-  * 3: Capri (A8X / H7G)
-  * 4: Malta / Elba (TSMC A9(X) / H8P / H8G)
-  * 5: Maui (Samsung A9 / H8P)
-  * 6: Cayman (A10 / H9P)
-  * 7: Myst (A10X / H9G)
+  * 1: Alcatraz Cyclone (A7 / H6P)
+  * 2: Fiji Typhoon (A8 / H7P)
+  * 3: Capri Typhoon (A8X / H7G)
+  * 4: Malta / Elba Twister (TSMC A9 / A9X / H8P / H8G)
+  * 5: Maui Twister (Samsung A9 / H8P)
+  * 6: Cayman / Gibraltar Hurricane-Zephyr (A10 / T2 / H9P / H9M Fusion core)
+  * 7: Myst Hurricane-Zephyr (A10X / H9G Fusion core)
   * 8: Skye Monsoon (A11 / H10 p-core)
   * 9: Skye Mistral (A11 / H10 e-core)
   * 11: Cyprus Vortex (A12 / H11P p-core)
